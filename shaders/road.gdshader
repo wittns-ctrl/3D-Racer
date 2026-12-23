@@ -7,8 +7,8 @@ group_uniforms asphalt;
 uniform sampler2D color_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D roughness_map : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
-// How many metres one copy of the texture covers.
-uniform float texture_size = 3.0;
+// How many metres one copy of the texture covers. The real surface is 2 m wide.
+uniform float texture_size = 2.0;
 uniform vec3 tint : source_color = vec3(0.93, 0.965, 1.0);
 uniform float brightness : hint_range(0.5, 12.0) = 5.0;
 uniform float bumpiness : hint_range(0.0, 2.0) = 1.0;
