@@ -1,11 +1,14 @@
 extends CanvasLayer
-## Shows the lap times. Leave Lap Timer empty on maps without a track.
+## Shows the speed and the lap times.
 
+@export var car: Car
+## Leave this empty on maps without a track, to hide the lap times.
 @export var lap_timer: LapTimer
 
 ## How long the "lap finished" message stays on screen, in seconds.
 const MESSAGE_TIME: float = 4.0
 
+@onready var _speedometer: Speedometer = $Speedometer
 @onready var _lap_panel: Control = $LapPanel
 @onready var _lap_label: Label = $LapPanel/Rows/Lap
 @onready var _current_label: Label = $LapPanel/Rows/Current
@@ -16,6 +19,7 @@ const MESSAGE_TIME: float = 4.0
 
 
 func _ready() -> void:
+	_speedometer.car = car
 	_message.hide()
 	_message_timer.timeout.connect(_message.hide)
 	_lap_panel.visible = lap_timer != null

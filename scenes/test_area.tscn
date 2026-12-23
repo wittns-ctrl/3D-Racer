@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/follow_camera.gd" id="camera"]
 [ext_resource type="Shader" path="res://shaders/ground_grid.gdshader" id="grid"]
 [ext_resource type="PackedScene" path="res://scenes/daylight.tscn" id="daylight"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("grid")
@@ -146,3 +147,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 0, 23.74)
 
 [node name="Cone30" parent="Cones" instance=ExtResource("cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.26, 0, 28.5)
+
+[node name="Hud" parent="." node_paths=PackedStringArray("car") instance=ExtResource("hud")]
+car = NodePath("../Car")

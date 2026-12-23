@@ -68,5 +68,6 @@ script = ExtResource("10")
 car = NodePath("../Car")
 track = NodePath("../Track")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("lap_timer") instance=ExtResource("11")]
+[node name="Hud" parent="." node_paths=PackedStringArray("car", "lap_timer") instance=ExtResource("11")]
+car = NodePath("../Car")
 lap_timer = NodePath("../LapTimer")

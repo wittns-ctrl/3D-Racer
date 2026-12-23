@@ -1,0 +1,63 @@
+class_name Speedometer
+extends Control
+## A round speedometer with a needle and a number. Set the car on the HUD.
+
+## The number at the end of the dial.
+@export_range(60.0, 400.0, 20.0, "suffix:km/h") var dial_max: float = 160.0
+@export_range(10.0, 50.0, 10.0, "suffix:km/h") var number_spacing: float = 20.0
+## How quickly the needle follows the speed. Lower = lazier.
+@export_range(1.0, 40.0, 1.0) var needle_smoothing: float = 14.0
+
+const START_ANGLE: float = deg_to_rad(140.0)
+const END_ANGLE: float = deg_to_rad(400.0)
+const FACE_COLOR := Color(0.04, 0.05, 0.07, 0.6)
+const MARK_COLOR := Color(0.85, 0.88, 0.92)
+const NEEDLE_COLOR := Color(0.95, 0.2, 0.15)
+
+var car: Car
+
+var _shown_speed: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if car == null:
+		return
+	var speed := car.linear_velocity.length() * 3.6
+	_shown_speed = lerpf(_shown_speed, speed, 1.0 - exp(-needle_smoothing * delta))
+	queue_redraw()
+
+
+func _draw() -> void:
+	var centre := size / 2.0
+	var radius := minf(size.x, size.y) / 2.0
+	var font := get_theme_default_font()
+
+	draw_circle(centre, radius, FACE_COLOR, true, -1.0, true)
+	draw_arc(centre, radius - 6.0, START_ANGLE, END_ANGLE, 64, Color(MARK_COLOR, 0.35), 3.0, true)
+	draw_arc(centre, radius - 6.0, START_ANGLE, _get_angle(_shown_speed), 64, NEEDLE_COLOR, 4.0, true)
+
+	var mark := 0.0
+	while mark <= dial_max:
+		var direction := Vector2.from_angle(_get_angle(mark))
+		draw_line(centre + direction * (radius - 16.0), centre + direction * (radius - 7.0),
+				MARK_COLOR, 2.0, true)
+		_draw_centred(font, centre + direction * (radius - 32.0), str(roundi(mark)), 14, MARK_COLOR)
+		mark += number_spacing
+
+	var needle := Vector2.from_angle(_get_angle(_shown_speed))
+	draw_line(centre - needle * 10.0, centre + needle * (radius - 46.0), NEEDLE_COLOR, 4.0, true)
+	draw_circle(centre, 7.0, NEEDLE_COLOR, true, -1.0, true)
+
+	_draw_centred(font, centre + Vector2(0.0, radius * 0.48), str(roundi(_shown_speed)), 40, Color.WHITE)
+	_draw_centred(font, centre + Vector2(0.0, radius * 0.76), "km/h", 14, MARK_COLOR)
+
+
+func _get_angle(speed: float) -> float:
+	return lerpf(START_ANGLE, END_ANGLE, clampf(speed / dial_max, 0.0, 1.0))
+
+
+func _draw_centred(font: Font, middle: Vector2, text: String, font_size: int, color: Color) -> void:
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var drop := (font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0
+	draw_string(font, middle + Vector2(-width / 2.0, drop), text,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
