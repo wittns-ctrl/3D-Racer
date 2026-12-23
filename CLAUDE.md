@@ -19,11 +19,13 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Before committing, run the project from the terminal and fix errors and warnings.
 
 ## Layout
-- `scenes/`: `main` (test area), `car`, `cone`, `ramp`
+- `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
+  cones), `daylight`, `car`, `cone`, `ramp`
 - `scripts/`: one script per behaviour
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
-- `shaders/`: ground grid
+- `materials/track/`: road, curbs, barriers and grass
+- `shaders/`: road, curbs, grass, sky and test grid
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
@@ -37,9 +39,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
 - `scenes/daylight.tscn` holds the sky, sun and tonemapping. Every map should use
   it. The Sun is aligned with the sun in the HDRI, so if you turn one, turn both.
+- `scripts/track.gd` builds the whole circuit from the Track node's path, in the
+  editor and in the game. Never save its generated children into the scene.
+- The road surface is at height 0, and the grass is drawn 3 cm lower.
+- PNGs made with ImageMagick can carry a gAMA tag that makes Godot change their
+  values. Remove it from normal and roughness maps.
 
 ## Commands
 - Play: `godot --path .`
+- Play the old test area: `godot --path . scenes/test_area.tscn`
 - Open the editor: `godot -e --path .`
 - Import and check for errors: `godot --headless --path . --import`
 - Short run without a window: `godot --headless --path . --quit-after 300`

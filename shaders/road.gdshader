@@ -1,0 +1,87 @@
+shader_type spatial;
+// Asphalt with painted lines. UV.x is metres from the middle of the road,
+// and UV.y is metres along it.
+#include "noise.gdshaderinc"
+
+group_uniforms asphalt;
+uniform sampler2D color_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D roughness_map : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+// How many metres one copy of the texture covers.
+uniform float texture_size = 3.0;
+uniform vec3 tint : source_color = vec3(0.93, 0.965, 1.0);
+uniform float brightness : hint_range(0.5, 12.0) = 5.0;
+uniform float bumpiness : hint_range(0.0, 2.0) = 1.0;
+
+group_uniforms lines;
+uniform vec3 paint_color : source_color = vec3(0.86, 0.86, 0.82);
+uniform float half_width = 5.0;
+uniform float dash_spacing = 9.0;
+uniform float dash_length = 3.0;
+uniform float start_line = 40.0;
+
+varying vec2 place;
+
+void vertex() {
+	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+	// The road is flat, so the texture directions are the same everywhere.
+	NORMAL = vec3(0.0, 1.0, 0.0);
+	TANGENT = vec3(1.0, 0.0, 0.0);
+	BINORMAL = vec3(0.0, 0.0, -1.0);
+}
+
+// 1.0 inside a band and 0.0 outside, with a smooth edge.
+float band(float value, float centre, float width) {
+	float blur = fwidth(value);
+	return 1.0 - smoothstep(width * 0.5 - blur * 0.5, width * 0.5 + blur * 0.5, abs(value - centre));
+}
+
+void fragment() {
+	// Two copies of the texture, at different sizes and angles, are mixed in
+	// random patches. That hides the repeating pattern.
+	const float angle = 0.65;
+	mat2 turn = mat2(vec2(cos(angle), sin(angle)), vec2(-sin(angle), cos(angle)));
+	vec2 uv_a = place / texture_size;
+	vec2 uv_b = turn * place / (texture_size * 1.37) + 0.37;
+	float patch_mix = smoothstep(0.35, 0.65, noise(place * 0.23));
+
+	vec3 color = mix(texture(color_map, uv_a).rgb, texture(color_map, uv_b).rgb, patch_mix);
+	float rough = mix(texture(roughness_map, uv_a).r, texture(roughness_map, uv_b).r, patch_mix);
+	vec2 bump_a = texture(normal_map, uv_a).rg * 2.0 - 1.0;
+	vec2 bump_b = texture(normal_map, uv_b).rg * 2.0 - 1.0;
+	// Turn the second copy's bumps back to match the first. V points down in
+	// textures but up in normal maps, which reverses the direction.
+	bump_b = turn * bump_b;
+	vec2 bump = mix(bump_a, bump_b, patch_mix);
+
+	// Large, soft light and dark areas, as on a real old road.
+	float wear = layered_noise(place * 0.09);
+	color *= tint * brightness * mix(0.78, 1.2, wear);
+
+	// Darker, smoother strips where most tyres run.
+	float lane = abs(abs(UV.x) - half_width * 0.5);
+	float tyres = band(lane, 0.8, 0.1) + exp(-pow((lane - 0.8) / 0.45, 2.0));
+	tyres = clamp(tyres, 0.0, 1.0) * (0.5 + 0.5 * noise(vec2(UV.x * 1.5, UV.y * 0.06)));
+	color *= 1.0 - 0.28 * tyres;
+	rough -= 0.10 * tyres;
+
+	// Painted lines: solid at both edges, dashed in the middle.
+	float paint = band(abs(UV.x), half_width - 0.35, 0.15);
+	float along = mod(UV.y, dash_spacing);
+	paint = max(paint, band(UV.x, 0.0, 0.12) * band(along, dash_spacing * 0.5, dash_length));
+
+	// Chequered start line.
+	float in_start = band(UV.y, start_line, 1.5) * step(abs(UV.x), half_width - 0.45);
+	vec2 square = floor(vec2(UV.x, UV.y - start_line + 0.75) / 0.5);
+	paint = mix(paint, mod(square.x + square.y, 2.0), in_start);
+	color = mix(color, vec3(0.02), in_start * 0.8);
+
+	// Old paint is thin and chipped.
+	paint *= mix(0.55, 1.0, smoothstep(0.15, 0.55, noise(place * 5.0) * 0.6 + noise(place * 21.0) * 0.4));
+
+	ALBEDO = mix(color, paint_color * 0.75, paint);
+	ROUGHNESS = clamp(mix(rough, 0.6, paint), 0.0, 1.0);
+	SPECULAR = 0.4;
+	NORMAL_MAP = vec3(bump * 0.5 + 0.5, 1.0);
+	NORMAL_MAP_DEPTH = bumpiness * mix(1.0, 0.4, paint);
+}

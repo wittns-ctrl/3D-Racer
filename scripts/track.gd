@@ -1,0 +1,350 @@
+@tool
+class_name Track
+extends Path3D
+## Builds a road along this path: asphalt, curbs, barriers and grass.
+## To change the route, select this node in the editor and drag its points.
+## The road rebuilds itself. The path must stay flat and end where it starts.
+
+@export_group("Road")
+## Width of the asphalt.
+@export_range(4.0, 20.0, 0.5, "suffix:m") var road_width: float = 10.0
+@export var road_material: ShaderMaterial
+
+@export_group("Curbs")
+@export_range(0.2, 2.0, 0.1, "suffix:m") var curb_width: float = 1.0
+@export_range(0.0, 0.15, 0.01, "suffix:m") var curb_height: float = 0.05
+## Corners tighter than this radius get curbs.
+@export_range(10.0, 200.0, 1.0, "suffix:m") var curb_radius: float = 75.0
+@export var curb_material: Material
+
+@export_group("Barriers")
+## Gap between the edge of the road and the barrier.
+@export_range(1.0, 20.0, 0.5, "suffix:m") var barrier_gap: float = 4.0
+@export var barrier_material: Material
+
+@export_group("Grass")
+## Grass tufts per square metre. Lower this if the game runs slowly.
+@export_range(0.0, 20.0, 0.5) var grass_density: float = 8.0
+## How far from the edge of the road grass grows.
+@export_range(1.0, 40.0, 1.0, "suffix:m") var grass_reach: float = 16.0
+## Grass further away than this is hidden.
+@export_range(10.0, 150.0, 5.0, "suffix:m") var grass_view_distance: float = 60.0
+@export var grass_material: ShaderMaterial
+
+## Distance between road slices.
+const STEP: float = 2.0
+const POST_SPACING: int = 2
+const GRASS_CHUNK: int = 12
+const GRASS_CELL: float = 0.5
+## Cross-section of a metal guard rail: (towards the road, height).
+const RAIL_PROFILE: Array[Vector2] = [
+	Vector2(0.00, 0.42), Vector2(0.08, 0.47), Vector2(0.08, 0.53), Vector2(0.01, 0.58),
+	Vector2(0.08, 0.63), Vector2(0.08, 0.69), Vector2(0.00, 0.74),
+]
+
+var _points: PackedVector3Array
+var _rights: PackedVector3Array
+## How tightly the road turns at each slice. Positive = left, 1 / radius.
+var _bends: PackedFloat32Array
+## Curb size from 0 to 1 at each slice, for the left and right side.
+var _curbs_left: PackedFloat32Array
+var _curbs_right: PackedFloat32Array
+var _slice_length: float
+var _generated: Node3D
+var _rebuild_queued: bool = false
+
+
+func _ready() -> void:
+	build()
+	if Engine.is_editor_hint():
+		curve_changed.connect(_queue_rebuild)
+
+
+## Length of one lap in metres.
+func get_lap_length() -> float:
+	return curve.get_baked_length()
+
+
+func build() -> void:
+	if _generated != null:
+		_generated.free()
+	_generated = Node3D.new()
+	_generated.name = "Generated"
+	add_child(_generated)
+	if curve == null or curve.get_baked_length() < 50.0:
+		return
+	_measure()
+	_build_road()
+	_build_curbs()
+	_build_barriers()
+	_build_grass()
+
+
+## Waits a moment, so dragging a point doesn't rebuild on every tiny move.
+func _queue_rebuild() -> void:
+	if _rebuild_queued:
+		return
+	_rebuild_queued = true
+	await get_tree().create_timer(0.4).timeout
+	_rebuild_queued = false
+	build()
+
+
+func _measure() -> void:
+	var length := curve.get_baked_length()
+	var count := int(length / STEP)
+	_slice_length = length / count
+	_points.resize(count)
+	_rights.resize(count)
+	_bends.resize(count)
+	for i in count:
+		_points[i] = curve.sample_baked(i * _slice_length, true)
+	for i in count:
+		var forward := (_points[(i + 1) % count] - _points[i - 1]).normalized()
+		_rights[i] = forward.cross(Vector3.UP).normalized()
+	for i in count:
+		var before := _rights[i - 1]
+		var after := _rights[(i + 1) % count]
+		_bends[i] = before.signed_angle_to(after, Vector3.UP) / (2.0 * _slice_length)
+	_curbs_left = _get_curb_sizes(1.0)
+	_curbs_right = _get_curb_sizes(-1.0)
+
+
+## Curbs go on the inside of a corner, and taper off at both ends.
+func _get_curb_sizes(turn_direction: float) -> PackedFloat32Array:
+	var count := _points.size()
+	var sizes := PackedFloat32Array()
+	sizes.resize(count)
+	for i in count:
+		sizes[i] = 1.0 if _bends[i] * turn_direction > 1.0 / curb_radius else 0.0
+	for pass_number in 3:
+		var smooth := sizes.duplicate()
+		for i in count:
+			smooth[i] = (sizes[i - 1] + sizes[i] + sizes[(i + 1) % count]) / 3.0
+		sizes = smooth
+	return sizes
+
+
+## A point beside the road. Positive offset is to the right.
+func _beside(slice: int, offset: float, height: float) -> Vector3:
+	var i := slice % _points.size()
+	return _points[i] + _rights[i] * offset + Vector3.UP * height
+
+
+func _build_road() -> void:
+	var half := road_width / 2.0
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in _points.size():
+		_add_quad(tool, i, Vector2(-half, 0.0), Vector2(half, 0.0),
+				Vector2(-half, 0.0), Vector2(half, 0.0))
+	tool.generate_normals()
+	_add_mesh("Road", tool.commit(), road_material)
+	if road_material != null:
+		road_material.set_shader_parameter("half_width", half)
+		# Fit a whole number of dashes into the lap, so there is no odd one.
+		var length := curve.get_baked_length()
+		road_material.set_shader_parameter("dash_spacing", length / roundf(length / 9.0))
+
+
+func _build_curbs() -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half := road_width / 2.0
+	var count := _points.size()
+	for i in count:
+		for side: float in [-1.0, 1.0]:
+			var sizes := _curbs_left if side < 0.0 else _curbs_right
+			var a := sizes[i]
+			var b := sizes[(i + 1) % count]
+			if a <= 0.0 and b <= 0.0:
+				continue
+			# Slopes up from the road, then drops to the grass.
+			var profile: Array[Vector2] = [
+				Vector2(0.0, 0.0), Vector2(0.75, 1.0), Vector2(0.9, 1.0), Vector2(1.0, -0.8)]
+			for p in profile.size() - 1:
+				var size := Vector2(curb_width * side, curb_height)
+				var inner_a := Vector2(half * side, 0.002) + profile[p] * size * a
+				var outer_a := Vector2(half * side, 0.002) + profile[p + 1] * size * a
+				var inner_b := Vector2(half * side, 0.002) + profile[p] * size * b
+				var outer_b := Vector2(half * side, 0.002) + profile[p + 1] * size * b
+				if side < 0.0:
+					_add_quad(tool, i, outer_a, inner_a, outer_b, inner_b)
+				else:
+					_add_quad(tool, i, inner_a, outer_a, inner_b, outer_b)
+	tool.generate_normals()
+	var mesh := tool.commit()
+	if mesh.get_surface_count() == 0:
+		return
+	_add_mesh("Curbs", mesh, curb_material)
+
+	var body := StaticBody3D.new()
+	body.name = "CurbCollision"
+	var collision := CollisionShape3D.new()
+	collision.shape = mesh.create_trimesh_shape()
+	body.add_child(collision)
+	_generated.add_child(body)
+
+
+func _build_barriers() -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var posts: Array[Transform3D] = []
+	var body := StaticBody3D.new()
+	body.name = "BarrierCollision"
+	var bounce := PhysicsMaterial.new()
+	bounce.friction = 0.2
+	body.physics_material_override = bounce
+	var distance := road_width / 2.0 + barrier_gap
+
+	for side: float in [-1.0, 1.0]:
+		for i in _points.size():
+			for p in RAIL_PROFILE.size() - 1:
+				var low := Vector2(side * (distance - RAIL_PROFILE[p].x), RAIL_PROFILE[p].y)
+				var high := Vector2(side * (distance - RAIL_PROFILE[p + 1].x), RAIL_PROFILE[p + 1].y)
+				if side < 0.0:
+					_add_quad(tool, i, low, high, low, high)
+				else:
+					_add_quad(tool, i, high, low, high, low)
+
+			var here := _beside(i, side * distance, 0.0)
+			var next := _beside(i + 1, side * distance, 0.0)
+			var facing := Basis.looking_at(next - here, Vector3.UP)
+			if i % POST_SPACING == 0:
+				posts.append(Transform3D(facing, _beside(i, side * (distance + 0.08), 0.35)))
+
+			# A thick, simple box is more reliable to hit than the thin rail.
+			var box := BoxShape3D.new()
+			box.size = Vector3(1.0, 1.2, here.distance_to(next) + 0.1)
+			var collision := CollisionShape3D.new()
+			collision.shape = box
+			var middle := (here + next) / 2.0 + _rights[i] * side * 0.42 + Vector3.UP * 0.6
+			collision.transform = Transform3D(facing, middle)
+			body.add_child(collision)
+
+	tool.generate_normals()
+	_add_mesh("Rails", tool.commit(), barrier_material)
+	_generated.add_child(body)
+
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.1, 0.8, 0.12)
+	post_mesh.material = barrier_material
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = post_mesh
+	multimesh.instance_count = posts.size()
+	for i in posts.size():
+		multimesh.set_instance_transform(i, posts[i])
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "Posts"
+	instance.multimesh = multimesh
+	_generated.add_child(instance)
+
+
+func _build_grass() -> void:
+	if grass_density <= 0.0:
+		return
+	var half := road_width / 2.0
+	var count := _points.size()
+	var random := RandomNumberGenerator.new()
+	random.seed = 7
+
+	# Remember where the road is, so no grass grows on another part of it.
+	var road_cells: Dictionary[Vector2i, bool] = {}
+	for i in count:
+		for forward in 4:
+			var centre := _points[i].lerp(_points[(i + 1) % count], forward / 4.0)
+			var offset := -half - curb_width * _curbs_left[i]
+			while offset < half + curb_width * _curbs_right[i]:
+				road_cells[_get_cell(centre + _rights[i] * offset)] = true
+				offset += GRASS_CELL * 0.8
+
+	if grass_material != null:
+		grass_material.set_shader_parameter("fade_start", grass_view_distance * 0.5)
+		grass_material.set_shader_parameter("fade_end", grass_view_distance)
+
+	var tuft := _make_tuft(random)
+	var per_slice := int(grass_density * _slice_length * grass_reach)
+	for first in range(0, count, GRASS_CHUNK):
+		for side: float in [-1.0, 1.0]:
+			var sizes := _curbs_left if side < 0.0 else _curbs_right
+			var origin := _beside(first + GRASS_CHUNK / 2, side * (half + grass_reach / 2.0), -0.03)
+			var data := PackedFloat32Array()
+			for i in range(first, mini(first + GRASS_CHUNK, count)):
+				for n in per_slice:
+					var offset := half + 0.15 + curb_width * sizes[i] + random.randf() * grass_reach
+					var spot := _beside(i, side * offset, -0.03)
+					spot += _rights[i].cross(Vector3.UP) * (random.randf() - 0.5) * _slice_length
+					if road_cells.has(_get_cell(spot)):
+						continue
+					var turn := random.randf() * TAU
+					var wide := random.randf_range(0.8, 1.3)
+					var tall := random.randf_range(0.6, 1.3)
+					var c := cos(turn) * wide
+					var s := sin(turn) * wide
+					var local := spot - origin
+					data.append_array([c, 0.0, s, local.x, 0.0, tall, 0.0, local.y, -s, 0.0, c, local.z])
+			if data.is_empty():
+				continue
+			var multimesh := MultiMesh.new()
+			multimesh.transform_format = MultiMesh.TRANSFORM_3D
+			multimesh.mesh = tuft
+			multimesh.instance_count = data.size() / 12
+			multimesh.buffer = data
+			var instance := MultiMeshInstance3D.new()
+			instance.multimesh = multimesh
+			instance.material_override = grass_material
+			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			instance.position = origin
+			instance.visibility_range_end = grass_view_distance + 20.0
+			_generated.add_child(instance)
+
+
+func _get_cell(spot: Vector3) -> Vector2i:
+	return Vector2i(floori(spot.x / GRASS_CELL), floori(spot.z / GRASS_CELL))
+
+
+## A small bunch of bent, pointed blades.
+func _make_tuft(random: RandomNumberGenerator) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for blade in 11:
+		var angle := random.randf() * TAU
+		var root := Vector3(random.randf_range(-0.26, 0.26), 0.0, random.randf_range(-0.26, 0.26))
+		var across := Vector3(cos(angle), 0.0, sin(angle)) * 0.015
+		var lean := Vector3(-sin(angle), 0.0, cos(angle)) * random.randf_range(0.02, 0.09)
+		var height := random.randf_range(0.08, 0.2)
+		var middle := root + lean * 0.35 + Vector3.UP * height * 0.6
+		var top := root + lean + Vector3.UP * height
+		var corners := [root - across, root + across, middle - across * 0.7, middle + across * 0.7]
+		for v: Array in [[corners[0], 0.0], [corners[1], 0.0], [corners[2], 0.6],
+				[corners[1], 0.0], [corners[3], 0.6], [corners[2], 0.6],
+				[corners[2], 0.6], [corners[3], 0.6], [top, 1.0]]:
+			tool.set_normal(Vector3.UP)
+			tool.set_uv(Vector2(0.0, v[1]))
+			tool.add_vertex(v[0])
+	return tool.commit()
+
+
+## Adds a strip from one slice to the next. Each corner is (offset, height).
+func _add_quad(tool: SurfaceTool, slice: int,
+		left_a: Vector2, right_a: Vector2, left_b: Vector2, right_b: Vector2) -> void:
+	var start := slice * _slice_length
+	var end := start + _slice_length
+	var corners := [
+		[_beside(slice, left_a.x, left_a.y), Vector2(left_a.x, start)],
+		[_beside(slice + 1, left_b.x, left_b.y), Vector2(left_b.x, end)],
+		[_beside(slice + 1, right_b.x, right_b.y), Vector2(right_b.x, end)],
+		[_beside(slice, right_a.x, right_a.y), Vector2(right_a.x, start)],
+	]
+	for corner: int in [0, 1, 2, 0, 2, 3]:
+		tool.set_uv(corners[corner][1])
+		tool.add_vertex(corners[corner][0])
+
+
+func _add_mesh(mesh_name: String, mesh: Mesh, material: Material) -> void:
+	var instance := MeshInstance3D.new()
+	instance.name = mesh_name
+	instance.mesh = mesh
+	instance.material_override = material
+	_generated.add_child(instance)

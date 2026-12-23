@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/car.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/ramp.tscn" id="ramp"]
+[ext_resource type="PackedScene" path="res://scenes/cone.tscn" id="cone"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="camera"]
+[ext_resource type="Shader" path="res://shaders/ground_grid.gdshader" id="grid"]
+[ext_resource type="PackedScene" path="res://scenes/daylight.tscn" id="daylight"]
+
+[sub_resource type="ShaderMaterial" id="ground_material"]
+shader = ExtResource("grid")
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_material")
+size = Vector2(500, 500)
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(500, 2, 500)
+
+[node name="TestArea" type="Node3D"]
+
+[node name="Daylight" parent="." instance=ExtResource("daylight")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("ground_shape")
+
+[node name="Car" parent="." instance=ExtResource("car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="FollowCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3, -6)
+current = true
+fov = 70.0
+far = 600.0
+script = ExtResource("camera")
+target = NodePath("../Car")
+
+[node name="Ramps" type="Node3D" parent="."]
+
+[node name="RampLow" parent="Ramps" instance=ExtResource("ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 45)
+size = Vector3(7, 1.4, 11)
+
+[node name="RampMedium" parent="Ramps" instance=ExtResource("ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 45)
+size = Vector3(7, 2.4, 11)
+
+[node name="RampSteep" parent="Ramps" instance=ExtResource("ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, 45)
+size = Vector3(7, 3.6, 10)
+
+[node name="Cones" type="Node3D" parent="."]
+
+[node name="Cone1" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="Cone2" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
+
+[node name="Cone3" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 54)
+
+[node name="Cone4" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 66)
+
+[node name="Cone5" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 78)
+
+[node name="Cone6" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 90)
+
+[node name="Cone7" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 102)
+
+[node name="Cone8" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 114)
+
+[node name="Cone9" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 20)
+
+[node name="Cone10" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+
+[node name="Cone11" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 26)
+
+[node name="Cone12" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 26)
+
+[node name="Cone13" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 32)
+
+[node name="Cone14" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 32)
+
+[node name="Cone15" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 38)
+
+[node name="Cone16" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 38)
+
+[node name="Cone17" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 44)
+
+[node name="Cone18" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 44)
+
+[node name="Cone19" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0, 35)
+
+[node name="Cone20" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.26, 0, 41.5)
+
+[node name="Cone21" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 0, 46.26)
+
+[node name="Cone22" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 48)
+
+[node name="Cone23" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, 46.26)
+
+[node name="Cone24" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.74, 0, 41.5)
+
+[node name="Cone25" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 35)
+
+[node name="Cone26" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.74, 0, 28.5)
+
+[node name="Cone27" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, 23.74)
+
+[node name="Cone28" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 22)
+
+[node name="Cone29" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 0, 23.74)
+
+[node name="Cone30" parent="Cones" instance=ExtResource("cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.26, 0, 28.5)
