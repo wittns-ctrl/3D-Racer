@@ -1,12 +1,16 @@
 extends CanvasLayer
-## Shows the speed and the lap times.
+## Shows the speed, the lap times, the countdown, the player's place and the map.
 
 @export var car: Car
 ## Leave this empty on maps without a track, to hide the lap times.
 @export var lap_timer: LapTimer
+## Leave this empty on maps without a race.
+@export var race: Race
 
 ## How long the "lap finished" message stays on screen, in seconds.
 const MESSAGE_TIME: float = 4.0
+## How long GO! stays on screen, in seconds.
+const GO_TIME: float = 1.0
 
 @onready var _speedometer: Speedometer = $Speedometer
 @onready var _lap_panel: Control = $LapPanel
@@ -16,6 +20,11 @@ const MESSAGE_TIME: float = 4.0
 @onready var _best_label: Label = $LapPanel/Rows/Best
 @onready var _message: Label = $Message
 @onready var _message_timer: Timer = $MessageTimer
+@onready var _countdown: Label = $Countdown
+@onready var _place_panel: Control = $PlacePanel
+@onready var _place_label: Label = $PlacePanel/Row/Place
+@onready var _of_label: Label = $PlacePanel/Row/Of
+@onready var _map: MiniMap = $MiniMap
 
 
 func _ready() -> void:
@@ -25,32 +34,50 @@ func _ready() -> void:
 	_lap_panel.visible = lap_timer != null
 	if lap_timer != null:
 		lap_timer.lap_finished.connect(_on_lap_finished)
+	_countdown.visible = race != null
+	_place_panel.visible = race != null
+	_map.visible = race != null
+	if race != null:
+		_map.show_track(race.track, race.player)
 
 
 func _process(_delta: float) -> void:
+	if race != null:
+		_show_race()
 	if lap_timer == null:
 		return
-	if lap_timer.lap_number == 0:
+	_last_label.text = "Last  %s" % _format_optional(lap_timer.last_time)
+	_best_label.text = "Best  %s" % _format_optional(lap_timer.best_time)
+	if car.has_finished:
+		return
+	if race != null:
+		_lap_label.text = "Lap %d of %d" % [race.get_player_lap(), race.laps]
+	elif lap_timer.lap_number == 0:
 		_lap_label.text = "Cross the line"
 	else:
 		_lap_label.text = "Lap %d" % lap_timer.lap_number
-	_current_label.text = _format_time(lap_timer.current_time)
-	_last_label.text = "Last  %s" % _format_optional(lap_timer.last_time)
-	_best_label.text = "Best  %s" % _format_optional(lap_timer.best_time)
+	_current_label.text = TextFormat.time(lap_timer.current_time)
+
+
+func _show_race() -> void:
+	_place_label.text = TextFormat.place(race.get_player_place())
+	_of_label.text = "of %d" % race.standings.size()
+	if car.has_finished:
+		_lap_label.text = "Finished"
+
+	if not race.has_started():
+		var number := ceili(race.time_to_start)
+		_countdown.text = str(number) if number <= race.countdown_from else ""
+	else:
+		_countdown.text = "GO!" if race.race_time < GO_TIME else ""
 
 
 func _on_lap_finished(lap_time: float, is_best: bool) -> void:
-	_message.text = ("Best lap!  %s" if is_best else "Lap time  %s") % _format_time(lap_time)
+	_message.text = ("Best lap!  %s" if is_best else "Lap time  %s") % TextFormat.time(lap_time)
 	_message.show()
 	_message_timer.start(MESSAGE_TIME)
 
 
 func _format_optional(seconds: float) -> String:
-	return "-:--.---" if seconds == 0.0 else _format_time(seconds)
+	return "-:--.---" if seconds == 0.0 else TextFormat.time(seconds)
 
-
-## Turns 83.456 into "1:23.456".
-func _format_time(seconds: float) -> String:
-	var thousandths := roundi(seconds * 1000.0)
-	return "%d:%02d.%03d" % [
-		thousandths / 60000, thousandths / 1000 % 60, thousandths % 1000]

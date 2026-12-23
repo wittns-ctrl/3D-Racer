@@ -5,9 +5,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Goals
 - Done: one drivable car, a realistic road circuit, lap timer, speedometer,
-  engine and crash sounds, slippery grass, a pause menu, three opponents, and the
-  first test area.
-- Later, only when asked: menus, more tracks and cars.
+  engine and crash sounds, slippery grass, a pause menu, three opponents, a race
+  with countdown, places, laps, results and a map, and the first test area.
+- Later, only when asked: main menu, more tracks and cars.
 
 ## Rules
 - Build only what was asked for. Suggest extras; don't add them.
@@ -24,7 +24,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Layout
 - `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
-  cones), `daylight`, `hud`, `pause_menu`,
+  cones), `daylight`, `hud`, `pause_menu`, `results_screen`,
   `car`, `opponent` (inherits `car`), `cone`, `ramp`
 - `scripts/`: one script per behaviour
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
@@ -61,7 +61,11 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
   owner's best lap was 26.98 s; the opponents lap in 27.7, 28.5 and 29.7 s.
 - Side offsets on the track are positive to the right.
-- Every car is in the `cars` group. Opponents wait until the player accelerates.
+- Every car is in the `cars` group.
+  `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
+  `has_finished` on the player's car, which then brakes by itself.
+- The number of laps is on the Race node in `main.tscn`. Maps without a Race node
+  leave `race` empty on the Hud, which hides the countdown, place and map.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).
 - `crash_sound.gd` reacts to sudden speed changes while the car's body touches
   something. The crash and scrape sounds were generated for this project.

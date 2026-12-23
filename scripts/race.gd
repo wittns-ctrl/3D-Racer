@@ -1,0 +1,120 @@
+class_name Race
+extends Node
+## Runs the race: holds the cars for the countdown, works out who is ahead, and
+## notes when each car finishes. The HUD and the results screen show what it says.
+
+signal player_finished
+
+@export var track: Track
+@export var player: Car
+## Number of laps to win.
+@export_range(1, 50, 1) var laps: int = 3
+## The countdown starts from this number.
+@export_range(1, 10, 1) var countdown_from: int = 3
+## Quiet moment before the countdown, so nobody is surprised.
+@export_range(0.0, 5.0, 0.1, "suffix:s") var countdown_delay: float = 1.0
+
+
+## What the race knows about one car.
+class Racer:
+	var car: Car
+	## Metres driven past the start line. Negative on the grid. Driving
+	## backwards takes metres away, so it can't be used to cheat.
+	var distance: float = 0.0
+	var last_along: float = 0.0
+	## Race time at the finish, or 0.0 while still racing.
+	var finish_time: float = 0.0
+
+
+## Every car, with the leader first.
+var standings: Array[Racer] = []
+## Seconds until GO. Zero or less once the race is on.
+var time_to_start: float = 0.0
+## Seconds since GO.
+var race_time: float = 0.0
+
+var _player_racer: Racer
+
+
+func _ready() -> void:
+	add_to_group("restartable")
+	for car: Car in get_tree().get_nodes_in_group("cars"):
+		var racer := Racer.new()
+		racer.car = car
+		standings.append(racer)
+		if car == player:
+			_player_racer = racer
+	# Every car starts on the grid, so this works out the first standings too.
+	restart()
+
+
+func restart() -> void:
+	time_to_start = countdown_from + countdown_delay
+	race_time = 0.0
+	for racer in standings:
+		racer.car.held = true
+		racer.car.has_finished = false
+		racer.finish_time = 0.0
+		# Read where it starts from, as the car may not have been put back yet.
+		racer.last_along = track.get_along(racer.car.get_start_position())
+		var lap := track.get_lap_length()
+		racer.distance = wrapf(racer.last_along - track.start_line, -lap / 2.0, lap / 2.0)
+	_sort()
+
+
+func _physics_process(delta: float) -> void:
+	if time_to_start > 0.0:
+		time_to_start -= delta
+		if time_to_start <= 0.0:
+			for racer in standings:
+				racer.car.held = false
+		return
+
+	race_time += delta
+	for racer in standings:
+		_follow(racer, delta)
+	_sort()
+
+
+func has_started() -> bool:
+	return time_to_start <= 0.0
+
+
+## 1 for the leader.
+func get_player_place() -> int:
+	return standings.find(_player_racer) + 1
+
+
+## The lap the player is on, from 1 to the number of laps.
+func get_player_lap() -> int:
+	return clampi(floori(_player_racer.distance / track.get_lap_length()) + 1, 1, laps)
+
+
+func _follow(racer: Racer, delta: float) -> void:
+	var lap := track.get_lap_length()
+	var along := track.get_along(racer.car.global_position)
+	var step := wrapf(along - racer.last_along, -lap / 2.0, lap / 2.0)
+	racer.last_along = along
+	racer.distance += step
+
+	var past_finish := racer.distance - laps * lap
+	if racer.finish_time == 0.0 and past_finish >= 0.0:
+		# The line was crossed part-way through this step. Work out when.
+		var late := clampf(past_finish / step, 0.0, 1.0) * delta if step > 0.0 else 0.0
+		racer.finish_time = race_time - late
+		if racer == _player_racer:
+			player.has_finished = true
+			_sort()
+			player_finished.emit()
+
+
+func _sort() -> void:
+	standings.sort_custom(_is_ahead)
+
+
+func _is_ahead(a: Racer, b: Racer) -> bool:
+	if a.finish_time > 0.0 and b.finish_time > 0.0:
+		return a.finish_time < b.finish_time
+	if a.finish_time > 0.0 or b.finish_time > 0.0:
+		return a.finish_time > 0.0
+	return a.distance > b.distance

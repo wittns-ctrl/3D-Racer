@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
 [ext_resource type="PackedScene" path="res://scenes/opponent.tscn" id="opponent"]
+[ext_resource type="Script" path="res://scripts/race.gd" id="race"]
+[ext_resource type="PackedScene" path="res://scenes/results_screen.tscn" id="results"]
 [ext_resource type="Material" path="res://materials/car/paint_yellow.tres" id="yellow"]
 [ext_resource type="Material" path="res://materials/car/paint_blue.tres" id="blue"]
 [ext_resource type="Material" path="res://materials/car/paint_white.tres" id="white"]
@@ -62,29 +64,32 @@ grass_material = ExtResource("9")
 track = NodePath("../Track")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -114)
 
-[node name="OpponentYellow" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+[node name="OpponentYellow" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -96)
-waits_for = NodePath("../Car")
 pace = 0.98
 reaction_time = 0.25
 track = NodePath("../Track")
 paint = ExtResource("yellow")
+driver_name = "Yellow"
+map_color = Color(1, 0.72, 0.05, 1)
 
-[node name="OpponentBlue" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+[node name="OpponentBlue" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -102)
-waits_for = NodePath("../Car")
 pace = 0.95
 reaction_time = 0.35
 track = NodePath("../Track")
 paint = ExtResource("blue")
+driver_name = "Blue"
+map_color = Color(0.12, 0.4, 1, 1)
 
-[node name="OpponentWhite" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+[node name="OpponentWhite" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -108)
-waits_for = NodePath("../Car")
 pace = 0.91
 reaction_time = 0.3
 track = NodePath("../Track")
 paint = ExtResource("white")
+driver_name = "White"
+map_color = Color(0.95, 0.95, 0.95, 1)
 
 [node name="FollowCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 2.65, -120)
@@ -99,8 +104,17 @@ script = ExtResource("10")
 car = NodePath("../Car")
 track = NodePath("../Track")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("car", "lap_timer") instance=ExtResource("11")]
+[node name="Race" type="Node" parent="." node_paths=PackedStringArray("track", "player")]
+script = ExtResource("race")
+track = NodePath("../Track")
+player = NodePath("../Car")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("car", "lap_timer", "race") instance=ExtResource("11")]
 car = NodePath("../Car")
 lap_timer = NodePath("../LapTimer")
+race = NodePath("../Race")
+
+[node name="ResultsScreen" parent="." node_paths=PackedStringArray("race") instance=ExtResource("results")]
+race = NodePath("../Race")
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause")]

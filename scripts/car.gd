@@ -48,6 +48,10 @@ extends VehicleBody3D
 @export_group("Looks")
 ## The colour of the car. Leave empty for the model's own red paint.
 @export var paint: Material
+## The name shown in the race results.
+@export var driver_name: String = "You"
+## The colour of this car's dot on the map.
+@export var map_color: Color = Color(0.85, 0.1, 0.08)
 
 @export_group("Reset")
 ## How far above its current place the car is dropped when you reset it.
@@ -60,6 +64,10 @@ const STOPPED_SPEED: float = 0.8
 
 ## How hard the engine is being asked to work, from 0 to 1. Used by the sound.
 var throttle: float = 0.0
+## Kept still on the grid. The driver can only rev the engine.
+var held: bool = false
+## The race is over for this car, so it brakes to a stop by itself.
+var has_finished: bool = false
 
 ## What the driver is doing. Pedals go from 0 to 1. Steering goes from -1 (right)
 ## to 1 (left).
@@ -85,6 +93,8 @@ func _physics_process(delta: float) -> void:
 		_place_car(_start_transform)
 
 	_read_controls(delta)
+	if has_finished:
+		_stop_after_finish()
 	_update_steering(delta)
 	_update_engine_and_brakes()
 	_update_grass()
@@ -99,6 +109,18 @@ func _read_controls(_delta: float) -> void:
 	# In Godot, a positive steering angle turns left.
 	steer_input = Input.get_axis("steer_right", "steer_left")
 	handbrake_input = Input.is_action_pressed("handbrake")
+
+
+## Takes over the pedals after the finish. The driver can still steer.
+func _stop_after_finish() -> void:
+	var is_moving := get_forward_speed() > STOPPED_SPEED * 2.0
+	accelerate_input = 0.0
+	brake_input = 0.4 if is_moving else 0.0
+	handbrake_input = not is_moving
+
+
+func get_start_position() -> Vector3:
+	return _start_transform.origin
 
 
 ## Puts the car back where it started.
@@ -168,15 +190,20 @@ func _update_engine_and_brakes() -> void:
 	if push < 0.0:
 		throttle = brake_input
 
+	var handbrake := handbrake_input
+	if held:
+		push = 0.0
+		handbrake = true
+
 	for wheel in _front_wheels:
 		wheel.brake = braking
 		wheel.wheel_friction_slip = front_grip
 
 	for wheel in _rear_wheels:
 		# The handbrake cuts the engine, because a pushed wheel ignores its brake.
-		wheel.engine_force = 0.0 if handbrake_input else push
-		wheel.brake = maxf(braking, handbrake_strength) if handbrake_input else braking
-		wheel.wheel_friction_slip = handbrake_grip if handbrake_input else rear_grip
+		wheel.engine_force = 0.0 if handbrake else push
+		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
+		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
 
 
 ## Takes grip away from each wheel that is on the grass, and slows the car.

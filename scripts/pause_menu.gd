@@ -6,6 +6,9 @@ extends CanvasLayer
 @onready var _restart_button: Button = $Shade/Centre/Panel/Rows/Restart
 @onready var _quit_button: Button = $Shade/Centre/Panel/Rows/Quit
 
+## The button that was chosen before pausing, on the results screen for example.
+var _chosen_before: Control
+
 
 func _ready() -> void:
 	hide()
@@ -21,11 +24,15 @@ func _input(event: InputEvent) -> void:
 
 
 func _set_paused(paused: bool) -> void:
+	if paused:
+		_chosen_before = get_viewport().gui_get_focus_owner()
 	get_tree().paused = paused
 	visible = paused
 	if paused:
 		# Lets the arrow keys and the gamepad choose a button straight away.
 		_resume_button.grab_focus()
+	elif _chosen_before != null:
+		_chosen_before.grab_focus()
 
 
 func _restart() -> void:

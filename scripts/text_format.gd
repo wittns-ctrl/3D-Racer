@@ -1,0 +1,20 @@
+class_name TextFormat
+## Turns numbers into text for the screen.
+
+
+## Turns 83.456 into "1:23.456".
+static func time(seconds: float) -> String:
+	var thousandths := roundi(seconds * 1000.0)
+	return "%d:%02d.%03d" % [
+		thousandths / 60000, thousandths / 1000 % 60, thousandths % 1000]
+
+
+## Turns 1 into "1st", 2 into "2nd" and so on.
+static func place(number: int) -> String:
+	var ending := "th"
+	if number % 100 < 11 or number % 100 > 13:
+		match number % 10:
+			1: ending = "st"
+			2: ending = "nd"
+			3: ending = "rd"
+	return "%d%s" % [number, ending]

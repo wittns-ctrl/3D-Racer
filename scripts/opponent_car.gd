@@ -5,8 +5,6 @@ extends Car
 ## round other cars.
 
 @export_group("Opponent")
-## Waits on the grid until this car accelerates. Leave empty to start at once.
-@export var waits_for: Car
 ## How fast this driver is. 1 = as fast as they dare, 0.8 = easy to beat.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.95
 ## Seconds before this driver reacts at the start.
@@ -22,6 +20,12 @@ const CAR_LENGTH: float = 4.7
 const TOUCHING_WIDTH: float = 2.2
 ## Room left between the middles of two cars when passing.
 const PASSING_WIDTH: float = 2.9
+## Room kept to a car alongside.
+const SIDE_ROOM: float = 2.6
+## A car this close behind, to one side, counts as alongside.
+const BLIND_SPOT: float = 5.0
+## Speed for squeezing round a stopped car, in m/s.
+const CREEP_SPEED: float = 3.0
 ## How quickly the car moves across the road to pass, in m/s.
 const PASSING_SPEED: float = 4.5
 
@@ -104,7 +108,7 @@ func _read_controls(delta: float) -> void:
 
 
 func _wait_for_start(delta: float) -> void:
-	if waits_for == null or waits_for.accelerate_input > 0.0 or _waited > 0.0:
+	if not held:
 		_waited += delta
 		_racing = _waited > reaction_time
 
@@ -129,6 +133,9 @@ func _avoid_cars(along: float, speed: float, delta: float) -> float:
 	var my_offset := track.get_side_offset(global_position, along)
 	var wanted_dodge := 0.0
 	var nearest := INF
+	# How far to the left and right there is room, between cars alongside.
+	var left_limit := -INF
+	var right_limit := INF
 	for other: Car in get_tree().get_nodes_in_group("cars"):
 		if other == self or other.global_position.distance_to(global_position) > 100.0:
 			continue
@@ -137,23 +144,44 @@ func _avoid_cars(along: float, speed: float, delta: float) -> float:
 		var other_offset := track.get_side_offset(other.global_position, other_along)
 		var other_speed := other.linear_velocity.dot(global_basis.z)
 		var closing := speed - other_speed
-		if ahead < -CAR_LENGTH or ahead > 9.0 + maxf(closing, 0.0) * 2.4:
+		if ahead < -CAR_LENGTH - BLIND_SPOT or ahead > 9.0 + maxf(closing, 0.0) * 2.4:
 			continue
+
+		if ahead < CAR_LENGTH * 1.1:
+			# Alongside: never move into it. A car straight behind can look
+			# after itself.
+			if other_offset - my_offset > TOUCHING_WIDTH * 0.7:
+				right_limit = minf(right_limit, other_offset - SIDE_ROOM)
+			elif my_offset - other_offset > TOUCHING_WIDTH * 0.7:
+				left_limit = maxf(left_limit, other_offset + SIDE_ROOM)
 
 		# In the way: slow down to the other car's speed before reaching it.
 		if ahead > CAR_LENGTH * 0.7 and absf(my_offset - other_offset) < TOUCHING_WIDTH:
 			var gap := maxf(ahead - CAR_LENGTH - 1.0, 0.0)
 			var follow := maxf(other_speed, 0.0)
-			safe_speed = minf(safe_speed, sqrt(follow * follow + expected_braking * gap))
+			var limit := sqrt(follow * follow + expected_braking * gap)
+			# If the way round is free, roll slowly instead of stopping behind it.
+			var planned := _line.get_offset(other_along) + _dodge
+			if absf(planned - other_offset) >= TOUCHING_WIDTH:
+				limit = maxf(limit, CREEP_SPEED)
+			safe_speed = minf(safe_speed, limit)
 
-		if absf(ahead) < nearest:
-			nearest = absf(ahead)
+		if ahead > CAR_LENGTH * 0.7 and ahead < nearest:
+			nearest = ahead
 			# Judge the room where the other car is, as the line moves from side to
 			# side. Further back, there is still time to choose either side.
 			var line_offset := _line.get_offset(other_along)
 			var from := my_offset if ahead < CAR_LENGTH * 2.0 else line_offset
 			wanted_dodge = _get_passing_offset(line_offset, from, other_offset) - line_offset
 
+	var line_here := _line.get_offset(along + CAR_LENGTH)
+	var wanted := line_here + wanted_dodge
+	if left_limit > right_limit:
+		# A car on both sides: stay in the middle of the gap.
+		wanted = (left_limit + right_limit) / 2.0
+	else:
+		wanted = clampf(wanted, left_limit, right_limit)
+	wanted_dodge = wanted - line_here
 	_dodge = move_toward(_dodge, wanted_dodge, PASSING_SPEED * delta)
 	return safe_speed
 
