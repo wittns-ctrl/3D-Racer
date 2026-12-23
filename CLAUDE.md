@@ -21,6 +21,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 ## Layout
 - `scenes/`: `main` (test area), `car`, `cone`, `ramp`
 - `scripts/`: one script per behaviour
+- `materials/car/`: car paint, glass, metal and so on. The model uses these files
+  through its import settings, so edit them here
 - `shaders/`: ground grid
 - `assets/`: downloaded models, sky and textures (keep their license files)
 

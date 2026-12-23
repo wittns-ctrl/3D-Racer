@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cars/la_ferrari/textures/Vehicle_Exterior_mm_misc_baseColor.png" id="1"]
+
+[resource]
+resource_name = "trim"
+albedo_texture = ExtResource("1")
+metallic_specular = 0.45
+roughness = 0.5
+texture_filter = 5

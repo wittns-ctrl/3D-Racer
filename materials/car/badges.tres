@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cars/la_ferrari/textures/Vehicle_Exterior_mm_badges_baseColor.png" id="1"]
+
+[resource]
+resource_name = "badges"
+albedo_texture = ExtResource("1")
+transparency = 2
+alpha_scissor_threshold = 0.5
+metallic = 0.3
+roughness = 0.3
+texture_filter = 5
