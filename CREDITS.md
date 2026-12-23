@@ -44,7 +44,8 @@ CC0 doesn't require credit. It is given here as a thank you.
 
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, shaders and scripts were made for
+The road, curbs, barriers, grass, cones, ramps, engine sounds, shaders and
+scripts were made for
 this project and use no other downloaded assets.
 
 ## Engine

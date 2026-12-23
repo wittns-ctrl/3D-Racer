@@ -29,6 +29,14 @@ extends VehicleBody3D
 ## Rear tyre grip while the handbrake is held. Lower = bigger slides.
 @export_range(0.1, 10.0, 0.05) var handbrake_grip: float = 0.9
 
+@export_group("Grass")
+## The track to check for grass. Leave empty on maps without grass.
+@export var track: Track
+## Tyre grip and braking on grass, compared with the road. 1 = the same, 0.4 = very slippery.
+@export_range(0.1, 1.0, 0.05) var grass_grip: float = 0.4
+## How strongly grass slows the car down. 0 = not at all.
+@export_range(0.0, 2.0, 0.05) var grass_drag: float = 0.3
+
 @export_group("Steering")
 ## How far the front wheels turn when the car is slow.
 @export_range(5.0, 60.0, 0.5, "suffix:°") var low_speed_angle: float = 32.0
@@ -67,6 +75,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_steering(delta)
 	_update_engine_and_brakes()
+	_update_grass()
 
 
 ## Speed along the car's nose in m/s. Negative when rolling backwards.
@@ -141,6 +150,20 @@ func _update_engine_and_brakes() -> void:
 		wheel.engine_force = 0.0 if handbrake else push
 		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
 		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
+
+
+## Takes grip away from each wheel that is on the grass, and slows the car.
+func _update_grass() -> void:
+	if track == null:
+		return
+	var wheels_on_grass := 0
+	for wheel: VehicleWheel3D in _front_wheels + _rear_wheels:
+		if wheel.is_in_contact() and not track.is_on_road(wheel.get_contact_point()):
+			wheel.wheel_friction_slip *= grass_grip
+			wheel.brake *= grass_grip
+			wheels_on_grass += 1
+	if wheels_on_grass > 0:
+		apply_central_force(-linear_velocity * mass * grass_drag * wheels_on_grass / 4.0)
 
 
 ## 1.0 for most of the speed range, then fades to 0.0 at the speed limit.

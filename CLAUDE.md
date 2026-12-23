@@ -4,8 +4,9 @@ A 3D racing game made with Godot 4.7.1 and GDScript. The owner is a beginner
 on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Goals
-- Version 1: one fun, drivable car in a flat test area with ramps and cones.
-- Later, only when asked: tracks, laps, opponents, sound, menus, real models.
+- Done: one drivable car, a realistic road circuit, lap timer, speedometer,
+  engine sound, slippery grass, and the first test area.
+- Later, only when asked: opponents, menus, more tracks and cars.
 
 ## Rules
 - Build only what was asked for. Suggest extras; don't add them.
@@ -22,8 +23,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Layout
 - `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
-  cones), `daylight`, `car`, `cone`, `ramp`
+  cones), `daylight`, `hud`, `car`, `cone`, `ramp`
 - `scripts/`: one script per behaviour
+- `tools/`: helper scripts that are not part of the game
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
 - `materials/track/`: road, curbs, barriers and grass
@@ -46,6 +48,12 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The road surface is at height 0, and the grass is drawn 3 cm lower.
 - PNGs made with ImageMagick can carry a gAMA tag that makes Godot change their
   values. Remove it from normal and roughness maps.
+- `Track.is_on_road()` tells road from grass. `car.gd` uses it to lower the grip.
+  A car with no Track set has full grip everywhere, as in the test area.
+- Engine sounds are made by `tools/make_engine_sounds.gd`. The gears in
+  `engine_sound.gd` are only for the sound.
+- The best lap is saved in `user://best_lap.cfg`. Run tests that drive laps with
+  `XDG_DATA_HOME` set to a temporary folder, so they don't overwrite it.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.

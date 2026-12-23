@@ -70,6 +70,16 @@ func get_lap_length() -> float:
 	return curve.get_baked_length()
 
 
+## True on the asphalt and the curbs, false on the grass.
+func is_on_road(spot: Vector3) -> bool:
+	var local := to_local(spot)
+	var along := curve.get_closest_offset(local)
+	var slice := int(along / _slice_length) % _points.size()
+	var offset := (local - _points[slice]).dot(_rights[slice])
+	var curb := _curbs_left[slice] if offset < 0.0 else _curbs_right[slice]
+	return absf(offset) <= road_width / 2.0 + curb_width * curb
+
+
 ## Shows only part of the grass, so the game runs faster on slower computers.
 func set_grass_quality(amount: float, view_distance: float) -> void:
 	_grass_amount = clampf(amount, 0.0, 1.0)
