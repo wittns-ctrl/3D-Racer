@@ -5,8 +5,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Goals
 - Done: one drivable car, a realistic road circuit, lap timer, speedometer,
-  engine and crash sounds, slippery grass, a pause menu, and the first test area.
-- Later, only when asked: opponents, menus, more tracks and cars.
+  engine and crash sounds, slippery grass, a pause menu, three opponents, and the
+  first test area.
+- Later, only when asked: menus, more tracks and cars.
 
 ## Rules
 - Build only what was asked for. Suggest extras; don't add them.
@@ -24,7 +25,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 ## Layout
 - `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
   cones), `daylight`, `hud`, `pause_menu`,
-  `car`, `cone`, `ramp`
+  `car`, `opponent` (inherits `car`), `cone`, `ramp`
 - `scripts/`: one script per behaviour
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
@@ -55,6 +56,13 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The engine loops in `assets/audio/` were cut from one real recording and brought
   to a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
   are only for the sound.
+- `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
+  opponents have the same physics as the player. They follow `RacingLine`, which
+  `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
+  owner's best lap was 26.98 s; the opponents lap in 27.7, 28.5 and 29.7 s.
+- Side offsets on the track are positive to the right.
+- Every car is in the `cars` group. Opponents wait until the player accelerates.
+- Sounds on opponents have `positional` on (see `car_sound.gd`).
 - `crash_sound.gd` reacts to sudden speed changes while the car's body touches
   something. The crash and scrape sounds were generated for this project.
 - The best lap is saved in `user://best_lap.cfg`. Run tests that drive laps with

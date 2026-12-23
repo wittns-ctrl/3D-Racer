@@ -1,4 +1,4 @@
-extends Node
+extends CarSound
 ## Plays the engine from parts of one real recording of a car accelerating. Each
 ## part was recorded at certain revs. They are blended together, and sped up or
 ## slowed down to match the engine. One part is for letting go of the
@@ -28,24 +28,22 @@ var _load: float = 0.0
 var _shift_left: float = 0.0
 
 ## Each player, and the revs of its recording, from low to high.
-@onready var _power: Dictionary[AudioStreamPlayer, float] = {
-	$PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
-}
-@onready var _coast: Dictionary[AudioStreamPlayer, float] = {
-	$PowerLow: 2100.0, $Coast: 3600.0,
-}
+var _power: Dictionary[Node, float]
+var _coast: Dictionary[Node, float]
 
 
 func _ready() -> void:
+	_set_up_players()
+	_power = {
+		$PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
+	}
+	_coast = {
+		$PowerLow: 2100.0, $Coast: 3600.0,
+	}
 	rpm = idle_rpm
-	for player: AudioStreamPlayer in get_children():
+	for player in get_children():
 		player.volume_db = -80.0
 		player.play()
-
-
-func _exit_tree() -> void:
-	for player: AudioStreamPlayer in get_children():
-		player.stop()
 
 
 func _physics_process(delta: float) -> void:
@@ -79,7 +77,7 @@ func _blend_sounds() -> void:
 	loudness *= lerpf(0.5, 1.0, rpm / top_rpm)
 
 	# Add up power rather than loudness, so blends don't get louder or quieter.
-	var energy: Dictionary[AudioStreamPlayer, float] = {}
+	var energy: Dictionary[Node, float] = {}
 	_add_energy(energy, _power, _load)
 	_add_energy(energy, _coast, 1.0 - _load)
 	for player in energy:
@@ -89,8 +87,8 @@ func _blend_sounds() -> void:
 
 
 ## Shares the sound between the two recordings nearest to the current revs.
-func _add_energy(energy: Dictionary[AudioStreamPlayer, float],
-		recordings: Dictionary[AudioStreamPlayer, float], amount: float) -> void:
+func _add_energy(energy: Dictionary[Node, float],
+		recordings: Dictionary[Node, float], amount: float) -> void:
 	var players := recordings.keys()
 	var revs := recordings.values()
 	for i in players.size():

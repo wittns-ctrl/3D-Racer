@@ -45,6 +45,10 @@ extends VehicleBody3D
 ## How quickly the front wheels turn, in degrees per second.
 @export_range(10.0, 400.0, 5.0, "suffix:°/s") var steering_speed: float = 110.0
 
+@export_group("Looks")
+## The colour of the car. Leave empty for the model's own red paint.
+@export var paint: Material
+
 @export_group("Reset")
 ## How far above its current place the car is dropped when you reset it.
 @export_range(0.2, 5.0, 0.1, "suffix:m") var reset_height: float = 0.8
@@ -57,6 +61,13 @@ const STOPPED_SPEED: float = 0.8
 ## How hard the engine is being asked to work, from 0 to 1. Used by the sound.
 var throttle: float = 0.0
 
+## What the driver is doing. Pedals go from 0 to 1. Steering goes from -1 (right)
+## to 1 (left).
+var accelerate_input: float = 0.0
+var brake_input: float = 0.0
+var steer_input: float = 0.0
+var handbrake_input: bool = false
+
 var _start_transform: Transform3D
 
 @onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
@@ -66,17 +77,28 @@ var _start_transform: Transform3D
 func _ready() -> void:
 	_start_transform = global_transform
 	add_to_group("restartable")
+	add_to_group("cars")
 
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < fall_limit:
 		_place_car(_start_transform)
-	elif Input.is_action_just_pressed("reset_car"):
-		reset_upright()
 
+	_read_controls(delta)
 	_update_steering(delta)
 	_update_engine_and_brakes()
 	_update_grass()
+
+
+## Reads the player's keyboard or gamepad. Opponents have their own version.
+func _read_controls(_delta: float) -> void:
+	if Input.is_action_just_pressed("reset_car"):
+		reset_upright()
+	accelerate_input = Input.get_action_strength("accelerate")
+	brake_input = Input.get_action_strength("brake")
+	# In Godot, a positive steering angle turns left.
+	steer_input = Input.get_axis("steer_right", "steer_left")
+	handbrake_input = Input.is_action_pressed("handbrake")
 
 
 ## Puts the car back where it started.
@@ -110,31 +132,30 @@ func _place_car(new_transform: Transform3D) -> void:
 
 
 func _update_steering(delta: float) -> void:
-	# In Godot, a positive steering angle turns left.
-	var steer_input := Input.get_axis("steer_right", "steer_left")
-	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / top_speed, 0.0, 1.0)
-	# sqrt() makes the steering calm down early, at medium speed.
-	var max_angle := lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio))
-	var target := deg_to_rad(steer_input * max_angle)
+	var target := steer_input * get_max_steering_angle()
 	steering = move_toward(steering, target, deg_to_rad(steering_speed) * delta)
 
 
+## How far the front wheels can turn at the current speed, in radians.
+func get_max_steering_angle() -> float:
+	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / top_speed, 0.0, 1.0)
+	# sqrt() makes the steering calm down early, at medium speed.
+	return deg_to_rad(lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio)))
+
+
 func _update_engine_and_brakes() -> void:
-	var accelerate := Input.get_action_strength("accelerate")
-	var brake_input := Input.get_action_strength("brake")
-	var handbrake := Input.is_action_pressed("handbrake")
 	var speed := get_forward_speed()
 
 	var push := 0.0
 	var braking := 0.0
 
-	if accelerate > 0.0 and brake_input > 0.0:
+	if accelerate_input > 0.0 and brake_input > 0.0:
 		braking = brake_strength * brake_input
-	elif accelerate > 0.0:
+	elif accelerate_input > 0.0:
 		if speed < -STOPPED_SPEED:
-			braking = brake_strength * accelerate
+			braking = brake_strength * accelerate_input
 		else:
-			push = engine_power * accelerate * _power_left(speed, top_speed)
+			push = engine_power * accelerate_input * _power_left(speed, top_speed)
 	elif brake_input > 0.0:
 		if speed > STOPPED_SPEED:
 			braking = brake_strength * brake_input
@@ -143,7 +164,7 @@ func _update_engine_and_brakes() -> void:
 	else:
 		braking = coast_drag
 
-	throttle = accelerate
+	throttle = accelerate_input
 	if push < 0.0:
 		throttle = brake_input
 
@@ -153,9 +174,9 @@ func _update_engine_and_brakes() -> void:
 
 	for wheel in _rear_wheels:
 		# The handbrake cuts the engine, because a pushed wheel ignores its brake.
-		wheel.engine_force = 0.0 if handbrake else push
-		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
-		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
+		wheel.engine_force = 0.0 if handbrake_input else push
+		wheel.brake = maxf(braking, handbrake_strength) if handbrake_input else braking
+		wheel.wheel_friction_slip = handbrake_grip if handbrake_input else rear_grip
 
 
 ## Takes grip away from each wheel that is on the grass, and slows the car.

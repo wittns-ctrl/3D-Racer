@@ -1,4 +1,4 @@
-extends Node
+extends CarSound
 ## Plays a crash when the car hits something, and a scrape while it slides
 ## along a barrier. The harder the hit, the louder and heavier the sound.
 
@@ -30,19 +30,18 @@ var _scrape: float = 0.0
 var _hit_so_far: float = 0.0
 var _steps_left: int = 0
 
-@onready var _light: AudioStreamPlayer = $Light
-@onready var _hard: AudioStreamPlayer = $Hard
-@onready var _scraping: AudioStreamPlayer = $Scrape
+var _light: Node
+var _hard: Node
+var _scraping: Node
 
 
 func _ready() -> void:
+	_set_up_players()
+	_light = $Light
+	_hard = $Hard
+	_scraping = $Scrape
 	_scraping.volume_db = -80.0
 	_scraping.play()
-
-
-func _exit_tree() -> void:
-	for player: AudioStreamPlayer in get_children():
-		player.stop()
 
 
 func _physics_process(delta: float) -> void:

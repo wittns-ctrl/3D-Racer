@@ -13,7 +13,8 @@ licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0
 - **Changes made:** new paint, glass, rubber and metal materials
   (`materials/car/`), the right-hand wheels reuse the left-hand wheel meshes, and
   the wheels are separated so they can spin and steer. The downloaded model and
-  texture files are unchanged.
+  texture files are unchanged. `textures/paint_neutral.png` is a copy of the body
+  texture with the red paint made light grey, for the opponents' colours.
 - **What the license asks for:**
   - Give the credit above wherever the game or the model is shared.
   - No commercial use.

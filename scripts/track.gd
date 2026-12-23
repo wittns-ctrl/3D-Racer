@@ -56,6 +56,7 @@ var _grass_amount: float = 1.0
 ## Grass further away than this is hidden. Set by the graphics quality.
 var _grass_view_distance: float = 60.0
 var _rebuild_queued: bool = false
+var _racing_line: RacingLine
 
 
 func _ready() -> void:
@@ -68,6 +69,32 @@ func _ready() -> void:
 ## Length of one lap in metres.
 func get_lap_length() -> float:
 	return curve.get_baked_length()
+
+
+## How far along the path a place is, in metres from its first point.
+func get_along(spot: Vector3) -> float:
+	return curve.get_closest_offset(to_local(spot))
+
+
+## How far a place is from the middle of the road. Positive = right.
+func get_side_offset(spot: Vector3, along: float) -> float:
+	var slice := int(along / _slice_length) % _points.size()
+	return (to_local(spot) - _points[slice]).dot(_rights[slice])
+
+
+## The place this far along the path, and this far right of the middle.
+func get_spot(along: float, side_offset: float) -> Vector3:
+	var place := fposmod(along / _slice_length, _points.size())
+	var slice := int(place) % _points.size()
+	var here := _beside(slice, side_offset, 0.0)
+	return to_global(here.lerp(_beside(slice + 1, side_offset, 0.0), place - floorf(place)))
+
+
+## The best way round, for opponents to follow. Worked out once, when first used.
+func get_racing_line() -> RacingLine:
+	if _racing_line == null:
+		_racing_line = RacingLine.new(_points, _rights, _slice_length, road_width / 2.0 - 1.4)
+	return _racing_line
 
 
 ## True on the asphalt and the curbs, false on the grass.
@@ -95,6 +122,7 @@ func set_grass_quality(amount: float, view_distance: float) -> void:
 
 func build() -> void:
 	_grass.clear()
+	_racing_line = null
 	if _generated != null:
 		_generated.free()
 	_generated = Node3D.new()

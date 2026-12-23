@@ -12,6 +12,10 @@
 [ext_resource type="Script" path="res://scripts/lap_timer.gd" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/opponent.tscn" id="opponent"]
+[ext_resource type="Material" path="res://materials/car/paint_yellow.tres" id="yellow"]
+[ext_resource type="Material" path="res://materials/car/paint_blue.tres" id="blue"]
+[ext_resource type="Material" path="res://materials/car/paint_white.tres" id="white"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("5")
@@ -56,10 +60,34 @@ grass_material = ExtResource("9")
 
 [node name="Car" parent="." node_paths=PackedStringArray("track") instance=ExtResource("2")]
 track = NodePath("../Track")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -99)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -114)
+
+[node name="OpponentYellow" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -96)
+waits_for = NodePath("../Car")
+pace = 0.98
+reaction_time = 0.25
+track = NodePath("../Track")
+paint = ExtResource("yellow")
+
+[node name="OpponentBlue" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -102)
+waits_for = NodePath("../Car")
+pace = 0.95
+reaction_time = 0.35
+track = NodePath("../Track")
+paint = ExtResource("blue")
+
+[node name="OpponentWhite" parent="." node_paths=PackedStringArray("waits_for", "track") instance=ExtResource("opponent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -108)
+waits_for = NodePath("../Car")
+pace = 0.91
+reaction_time = 0.3
+track = NodePath("../Track")
+paint = ExtResource("white")
 
 [node name="FollowCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 2.65, -105)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 2.65, -120)
 current = true
 fov = 70.0
 far = 1200.0

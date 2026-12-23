@@ -12,6 +12,8 @@ const WHEELS: Dictionary[String, String] = {
 ## Brake calipers. They steer with the wheel but must not spin with it.
 const CALIPERS: Array[String] = ["Object_90", "Object_7", "Object_17", "Object_12"]
 
+const RED_PAINT: Material = preload("res://materials/car/paint.tres")
+
 
 ## One wheel: the physics part and the two visible parts that follow it.
 class WheelVisual:
@@ -25,6 +27,7 @@ var _wheels: Array[WheelVisual] = []
 
 
 func _ready() -> void:
+	_apply_paint((get_parent() as Car).paint)
 	for group_name in WHEELS:
 		var group := find_child(group_name, true, false) as Node3D
 		var physics := get_parent().get_node(WHEELS[group_name]) as VehicleWheel3D
@@ -47,6 +50,16 @@ func _ready() -> void:
 		group.reparent(wheel.spinning)
 		_wheels.append(wheel)
 	_follow_wheels()
+
+
+## Swaps the red paint on every part of the body for another colour.
+func _apply_paint(paint: Material) -> void:
+	if paint == null:
+		return
+	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		for surface in part.mesh.get_surface_count():
+			if part.mesh.surface_get_material(surface) == RED_PAINT:
+				part.set_surface_override_material(surface, paint)
 
 
 func _physics_process(_delta: float) -> void:
