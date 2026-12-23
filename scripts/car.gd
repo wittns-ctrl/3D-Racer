@@ -46,6 +46,9 @@ extends VehicleBody3D
 ## Below this speed (m/s) the car counts as stopped, so it can change direction.
 const STOPPED_SPEED: float = 0.8
 
+## How hard the engine is being asked to work, from 0 to 1. Used by the sound.
+var throttle: float = 0.0
+
 var _start_transform: Transform3D
 
 @onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
@@ -124,6 +127,10 @@ func _update_engine_and_brakes() -> void:
 			push = -reverse_power * brake_input * _power_left(-speed, top_reverse_speed)
 	else:
 		braking = coast_drag
+
+	throttle = accelerate
+	if push < 0.0:
+		throttle = brake_input
 
 	for wheel in _front_wheels:
 		wheel.brake = braking

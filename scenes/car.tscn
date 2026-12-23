@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://scripts/car.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/car_model.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/cars/la_ferrari/scene.gltf" id="3"]
+[ext_resource type="Script" path="res://scripts/engine_sound.gd" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_low.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_mid.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_high.wav" id="7"]
 
 [sub_resource type="ConvexPolygonShape3D" id="body_shape"]
 points = PackedVector3Array(-0.88, 0.375, -1.9, 0.88, 0.375, -1.9, -0.88, 0.375, 2, 0.88, 0.375, 2, -0.98, 0.55, -2.15, 0.98, 0.55, -2.15, -0.98, 0.55, 2.3, 0.98, 0.55, 2.3, -0.6, 0.5, 2.52, 0.6, 0.5, 2.52, -0.88, 0.8, -2.05, 0.88, 0.8, -2.05, -0.88, 0.8, 1.75, 0.88, 0.8, 1.75)
@@ -83,3 +87,16 @@ suspension_stiffness = 45.0
 suspension_max_force = 20000.0
 damping_compression = 3.5
 damping_relaxation = 5.0
+
+[node name="EngineSound" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("4")
+car = NodePath("..")
+
+[node name="Low" type="AudioStreamPlayer" parent="EngineSound"]
+stream = ExtResource("5")
+
+[node name="Mid" type="AudioStreamPlayer" parent="EngineSound"]
+stream = ExtResource("6")
+
+[node name="High" type="AudioStreamPlayer" parent="EngineSound"]
+stream = ExtResource("7")
