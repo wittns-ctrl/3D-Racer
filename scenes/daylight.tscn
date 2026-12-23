@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/hdri_sky.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sky/german_town_street_4k.exr" id="2"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("1")
+shader_parameter/panorama = ExtResource("2")
+shader_parameter/brightness = 1.0
+shader_parameter/lighting_cap = 10.0
+shader_parameter/visible_cap = 60.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+process_mode = 1
+radiance_size = 4
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 4
+tonemap_exposure = 0.85
+
+[node name="Daylight" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.808334, 0.188918, -0.557589, -0, 0.947115, 0.320894, 0.588724, -0.259389, 0.765585, 0, 20, 0)
+light_color = Color(1, 0.938, 0.873, 1)
+light_energy = 2.27
+light_angular_distance = 1.0
+shadow_enabled = true
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 120.0

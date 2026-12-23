@@ -5,19 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/cone.tscn" id="cone"]
 [ext_resource type="Script" path="res://scripts/follow_camera.gd" id="camera"]
 [ext_resource type="Shader" path="res://shaders/ground_grid.gdshader" id="grid"]
-
-[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
-sky_top_color = Color(0.25, 0.45, 0.75, 1)
-sky_horizon_color = Color(0.7, 0.78, 0.86, 1)
-ground_horizon_color = Color(0.7, 0.78, 0.86, 1)
-
-[sub_resource type="Sky" id="sky"]
-sky_material = SubResource("sky_material")
-
-[sub_resource type="Environment" id="environment"]
-background_mode = 2
-sky = SubResource("sky")
-tonemap_mode = 2
+[ext_resource type="PackedScene" path="res://scenes/daylight.tscn" id="daylight"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("grid")
@@ -31,13 +19,7 @@ size = Vector3(500, 2, 500)
 
 [node name="Main" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("environment")
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.766044, 0.492404, -0.413176, 0, 0.642788, 0.766044, 0.642788, -0.586824, 0.492404, 0, 20, 0)
-shadow_enabled = true
-directional_shadow_max_distance = 120.0
+[node name="Daylight" parent="." instance=ExtResource("daylight")]
 
 [node name="Ground" type="StaticBody3D" parent="."]
 

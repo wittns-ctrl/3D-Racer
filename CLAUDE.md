@@ -35,6 +35,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   Inspector values, so change grip on the Car node, not on the wheels.
 - `car_model.gd` moves the visible wheels to match the physics wheels. It is
   only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
+- `scenes/daylight.tscn` holds the sky, sun and tonemapping. Every map should use
+  it. The Sun is aligned with the sun in the HDRI, so if you turn one, turn both.
 
 ## Commands
 - Play: `godot --path .`
