@@ -1,0 +1,142 @@
+class_name Car
+extends VehicleBody3D
+## A drivable car. The front of the car points towards +Z.
+## Select the Car node and change these values in the Inspector.
+
+@export_group("Speed")
+## Push from each of the two rear wheels, in newtons. Higher = faster acceleration.
+@export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
+## Push from each rear wheel when reversing.
+@export_range(0.0, 12000.0, 50.0) var reverse_power: float = 2500.0
+## The engine stops pushing at this speed.
+@export_range(10.0, 300.0, 1.0, "suffix:km/h") var top_speed: float = 130.0
+## Top speed when reversing.
+@export_range(5.0, 100.0, 1.0, "suffix:km/h") var top_reverse_speed: float = 35.0
+
+@export_group("Brakes")
+## Strength of the normal brakes on every wheel.
+@export_range(0.0, 200.0, 1.0) var brake_strength: float = 60.0
+## Strength of the handbrake. It only acts on the rear wheels.
+@export_range(0.0, 200.0, 1.0) var handbrake_strength: float = 70.0
+## Gentle slowing when you press nothing.
+@export_range(0.0, 20.0, 0.1) var coast_drag: float = 3.0
+
+@export_group("Grip")
+## Front tyre grip. Lower = the car turns less and slides wide.
+@export_range(0.1, 10.0, 0.05) var front_grip: float = 2.2
+## Rear tyre grip. Lower = the back slides out more easily.
+@export_range(0.1, 10.0, 0.05) var rear_grip: float = 2.3
+## Rear tyre grip while the handbrake is held. Lower = bigger slides.
+@export_range(0.1, 10.0, 0.05) var handbrake_grip: float = 0.9
+
+@export_group("Steering")
+## How far the front wheels turn when the car is slow.
+@export_range(5.0, 60.0, 0.5, "suffix:°") var low_speed_angle: float = 32.0
+## How far the front wheels turn at top speed. Smaller = more stable.
+@export_range(1.0, 60.0, 0.5, "suffix:°") var high_speed_angle: float = 7.0
+## How quickly the front wheels turn, in degrees per second.
+@export_range(10.0, 400.0, 5.0, "suffix:°/s") var steering_speed: float = 110.0
+
+@export_group("Reset")
+## How far above its current place the car is dropped when you reset it.
+@export_range(0.2, 5.0, 0.1, "suffix:m") var reset_height: float = 0.8
+## Falling below this height sends the car back to where it started.
+@export var fall_limit: float = -10.0
+
+## Below this speed (m/s) the car counts as stopped, so it can change direction.
+const STOPPED_SPEED: float = 0.8
+
+var _start_transform: Transform3D
+
+@onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
+@onready var _rear_wheels: Array[VehicleWheel3D] = [$WheelRearLeft, $WheelRearRight]
+
+
+func _ready() -> void:
+	_start_transform = global_transform
+
+
+func _physics_process(delta: float) -> void:
+	if global_position.y < fall_limit:
+		_place_car(_start_transform)
+	elif Input.is_action_just_pressed("reset_car"):
+		reset_upright()
+
+	_update_steering(delta)
+	_update_engine_and_brakes()
+
+
+## Speed along the car's nose in m/s. Negative when rolling backwards.
+func get_forward_speed() -> float:
+	return linear_velocity.dot(global_basis.z)
+
+
+## Turns the car the right way up where it is, facing the same way, and stops it.
+func reset_upright() -> void:
+	var forward := global_basis.z
+	forward.y = 0.0
+	if forward.length() < 0.1:
+		# The car is standing on its nose or tail, so use its roof direction.
+		forward = Vector3(global_basis.y.x, 0.0, global_basis.y.z)
+	var yaw := atan2(forward.x, forward.z)
+	var new_position := global_position + Vector3.UP * reset_height
+	_place_car(Transform3D(Basis(Vector3.UP, yaw), new_position))
+
+
+func _place_car(new_transform: Transform3D) -> void:
+	global_transform = new_transform
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	steering = 0.0
+	reset_physics_interpolation()
+
+
+func _update_steering(delta: float) -> void:
+	# In Godot, a positive steering angle turns left.
+	var steer_input := Input.get_axis("steer_right", "steer_left")
+	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / top_speed, 0.0, 1.0)
+	# sqrt() makes the steering calm down early, at medium speed.
+	var max_angle := lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio))
+	var target := deg_to_rad(steer_input * max_angle)
+	steering = move_toward(steering, target, deg_to_rad(steering_speed) * delta)
+
+
+func _update_engine_and_brakes() -> void:
+	var accelerate := Input.get_action_strength("accelerate")
+	var brake_input := Input.get_action_strength("brake")
+	var handbrake := Input.is_action_pressed("handbrake")
+	var speed := get_forward_speed()
+
+	var push := 0.0
+	var braking := 0.0
+
+	if accelerate > 0.0 and brake_input > 0.0:
+		braking = brake_strength * brake_input
+	elif accelerate > 0.0:
+		if speed < -STOPPED_SPEED:
+			braking = brake_strength * accelerate
+		else:
+			push = engine_power * accelerate * _power_left(speed, top_speed)
+	elif brake_input > 0.0:
+		if speed > STOPPED_SPEED:
+			braking = brake_strength * brake_input
+		else:
+			push = -reverse_power * brake_input * _power_left(-speed, top_reverse_speed)
+	else:
+		braking = coast_drag
+
+	for wheel in _front_wheels:
+		wheel.brake = braking
+		wheel.wheel_friction_slip = front_grip
+
+	for wheel in _rear_wheels:
+		# The handbrake cuts the engine, because a pushed wheel ignores its brake.
+		wheel.engine_force = 0.0 if handbrake else push
+		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
+		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
+
+
+## 1.0 for most of the speed range, then fades to 0.0 at the speed limit.
+func _power_left(speed: float, limit_kmh: float) -> float:
+	var ratio := speed * 3.6 / limit_kmh
+	return clampf((1.0 - ratio) / 0.1, 0.0, 1.0)
