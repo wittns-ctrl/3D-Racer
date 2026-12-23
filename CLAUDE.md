@@ -5,7 +5,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Goals
 - Done: one drivable car, a realistic road circuit, lap timer, speedometer,
-  engine sound, slippery grass, and the first test area.
+  engine and crash sounds, slippery grass, a pause menu, and the first test area.
 - Later, only when asked: opponents, menus, more tracks and cars.
 
 ## Rules
@@ -55,6 +55,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The engine loops in `assets/audio/` were cut from one real recording and brought
   to a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
   are only for the sound.
+- `crash_sound.gd` reacts to sudden speed changes while the car's body touches
+  something. The crash and scrape sounds were generated for this project.
 - The best lap is saved in `user://best_lap.cfg`. Run tests that drive laps with
   `XDG_DATA_HOME` set to a temporary folder, so they don't overwrite it.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
