@@ -42,10 +42,25 @@ covers the 3D model, not these trademarks.
 
 CC0 doesn't require credit. It is given here as a thank you.
 
+## Engine sound
+
+Made from two recordings chosen by the project owner:
+
+- "Car Engine Revving" by freesound_community
+  (`freesound_community-car-engine-revving-94831.mp3`)
+- "Car Acceleration Inside Car" by freesound_community
+  (`freesound_community-car-acceleration-inside-car-7087.mp3`)
+
+- **Source and license:** the file names match the style used by Pixabay
+  (https://pixabay.com/service/license-summary/). To be confirmed.
+- **Files:** `assets/audio/`
+- **Changes made:** short parts were cut out, brought to a steady pitch and made
+  into loops.
+
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, engine sounds, shaders and
-scripts were made for
+The road, curbs, barriers, grass, cones, ramps, shaders and scripts
+were made for
 this project and use no other downloaded assets.
 
 ## Engine
