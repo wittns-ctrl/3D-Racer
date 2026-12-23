@@ -1,0 +1,113 @@
+extends Node3D
+## Low, Medium and High graphics, and the FPS counter.
+## This is part of the Daylight scene, so it works on every map.
+## Keys: F1 Low, F2 Medium, F3 High, F4 show or hide the FPS counter.
+
+enum Quality { LOW, MEDIUM, HIGH }
+
+## The quality the game starts with.
+@export var start_quality: Quality = Quality.LOW
+## Show the FPS counter when the game starts.
+@export var show_fps: bool = true
+
+## How long the name of the new quality stays on screen, in seconds.
+const NOTICE_TIME: float = 2.0
+
+var quality: Quality
+
+@onready var _environment: Environment = $WorldEnvironment.environment
+@onready var _sun: DirectionalLight3D = $Sun
+@onready var _fps_label: Label = $Overlay/FpsLabel
+@onready var _notice_label: Label = $Overlay/NoticeLabel
+@onready var _notice_timer: Timer = $Overlay/NoticeTimer
+@onready var _fps_timer: Timer = $Overlay/FpsTimer
+
+
+func _ready() -> void:
+	_fps_label.visible = show_fps
+	_notice_label.hide()
+	_notice_timer.timeout.connect(_notice_label.hide)
+	_fps_timer.timeout.connect(_update_fps)
+	# Wait until the whole map is loaded, so the grass exists.
+	set_quality.call_deferred(start_quality)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("graphics_low"):
+		_choose(Quality.LOW)
+	elif event.is_action_pressed("graphics_medium"):
+		_choose(Quality.MEDIUM)
+	elif event.is_action_pressed("graphics_high"):
+		_choose(Quality.HIGH)
+	elif event.is_action_pressed("toggle_fps"):
+		_fps_label.visible = not _fps_label.visible
+
+
+func set_quality(new_quality: Quality) -> void:
+	quality = new_quality
+	# On laptop graphics chips, SSAO, glow and reflections (SSR) are by far the
+	# most expensive effects here. Grass and shadows cost much less.
+	match quality:
+		Quality.LOW:
+			_set_resolution(0.85)
+			_environment.ssao_enabled = false
+			_environment.glow_enabled = false
+			_environment.ssr_enabled = false
+			_set_shadows(2048, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
+			_set_grass(0.35, 35.0)
+		Quality.MEDIUM:
+			_set_resolution(0.85)
+			_environment.ssao_enabled = true
+			_environment.glow_enabled = false
+			_environment.ssr_enabled = false
+			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
+			_set_grass(0.6, 50.0)
+		Quality.HIGH:
+			_set_resolution(1.0)
+			_environment.ssao_enabled = true
+			_environment.glow_enabled = true
+			_environment.ssr_enabled = true
+			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, true)
+			_set_grass(1.0, 70.0)
+	RenderingServer.environment_set_ssao_quality(
+			RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
+	RenderingServer.environment_set_ssr_half_size(true)
+
+
+func _choose(new_quality: Quality) -> void:
+	set_quality(new_quality)
+	_notice_label.text = "Graphics: %s" % _get_quality_name()
+	_notice_label.show()
+	_notice_timer.start(NOTICE_TIME)
+	_update_fps()
+
+
+## Below 1.0, the 3D view is drawn smaller and stretched back up to size.
+func _set_resolution(scale_3d: float) -> void:
+	var viewport := get_viewport()
+	viewport.scaling_3d_scale = scale_3d
+	# FXAA is a cheap way to smooth jagged edges.
+	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+
+
+## Detailed shadows use four zones instead of two, so they stay sharp both
+## near and far.
+func _set_shadows(size: int, filter: RenderingServer.ShadowQuality, detailed: bool) -> void:
+	RenderingServer.directional_shadow_atlas_set_size(size, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(filter)
+	_sun.directional_shadow_mode = (DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if detailed
+			else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
+	_sun.directional_shadow_blend_splits = detailed
+	_sun.directional_shadow_max_distance = 120.0 if detailed else 80.0
+
+
+func _set_grass(amount: float, view_distance: float) -> void:
+	get_tree().call_group("tracks", "set_grass_quality", amount, view_distance)
+
+
+func _update_fps() -> void:
+	_fps_label.text = "%d FPS  %s" % [Engine.get_frames_per_second(), _get_quality_name()]
+
+
+func _get_quality_name() -> String:
+	return String(Quality.keys()[quality]).capitalize()

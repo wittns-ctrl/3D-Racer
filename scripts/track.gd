@@ -27,8 +27,6 @@ extends Path3D
 @export_range(0.0, 20.0, 0.5) var grass_density: float = 8.0
 ## How far from the edge of the road grass grows.
 @export_range(1.0, 40.0, 1.0, "suffix:m") var grass_reach: float = 16.0
-## Grass further away than this is hidden.
-@export_range(10.0, 150.0, 5.0, "suffix:m") var grass_view_distance: float = 60.0
 @export var grass_material: ShaderMaterial
 
 ## Distance between road slices.
@@ -51,10 +49,15 @@ var _curbs_left: PackedFloat32Array
 var _curbs_right: PackedFloat32Array
 var _slice_length: float
 var _generated: Node3D
+var _grass: Array[MultiMeshInstance3D] = []
+var _grass_amount: float = 1.0
+## Grass further away than this is hidden. Set by the graphics quality.
+var _grass_view_distance: float = 60.0
 var _rebuild_queued: bool = false
 
 
 func _ready() -> void:
+	add_to_group("tracks")
 	build()
 	if Engine.is_editor_hint():
 		curve_changed.connect(_queue_rebuild)
@@ -65,7 +68,21 @@ func get_lap_length() -> float:
 	return curve.get_baked_length()
 
 
+## Shows only part of the grass, so the game runs faster on slower computers.
+func set_grass_quality(amount: float, view_distance: float) -> void:
+	_grass_amount = clampf(amount, 0.0, 1.0)
+	_grass_view_distance = view_distance
+	if grass_material != null:
+		grass_material.set_shader_parameter("fade_start", view_distance * 0.5)
+		grass_material.set_shader_parameter("fade_end", view_distance)
+	for patch in _grass:
+		patch.multimesh.visible_instance_count = int(patch.multimesh.instance_count * _grass_amount)
+		# The limit is measured from the middle of a patch, so allow for its size.
+		patch.visibility_range_end = view_distance + 20.0
+
+
 func build() -> void:
+	_grass.clear()
 	if _generated != null:
 		_generated.free()
 	_generated = Node3D.new()
@@ -259,10 +276,6 @@ func _build_grass() -> void:
 				road_cells[_get_cell(centre + _rights[i] * offset)] = true
 				offset += GRASS_CELL * 0.8
 
-	if grass_material != null:
-		grass_material.set_shader_parameter("fade_start", grass_view_distance * 0.5)
-		grass_material.set_shader_parameter("fade_end", grass_view_distance)
-
 	var tuft := _make_tuft(random)
 	var per_slice := int(grass_density * _slice_length * grass_reach)
 	for first in range(0, count, GRASS_CHUNK):
@@ -270,8 +283,10 @@ func _build_grass() -> void:
 			var sizes := _curbs_left if side < 0.0 else _curbs_right
 			var origin := _beside(first + GRASS_CHUNK / 2, side * (half + grass_reach / 2.0), -0.03)
 			var data := PackedFloat32Array()
-			for i in range(first, mini(first + GRASS_CHUNK, count)):
-				for n in per_slice:
+			# Go round all slices again and again, so hiding the last tufts thins the
+			# grass evenly instead of leaving gaps.
+			for n in per_slice:
+				for i in range(first, mini(first + GRASS_CHUNK, count)):
 					var offset := half + 0.15 + curb_width * sizes[i] + random.randf() * grass_reach
 					var spot := _beside(i, side * offset, -0.03)
 					spot += _rights[i].cross(Vector3.UP) * (random.randf() - 0.5) * _slice_length
@@ -296,8 +311,9 @@ func _build_grass() -> void:
 			instance.material_override = grass_material
 			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			instance.position = origin
-			instance.visibility_range_end = grass_view_distance + 20.0
 			_generated.add_child(instance)
+			_grass.append(instance)
+	set_grass_quality(_grass_amount, _grass_view_distance)
 
 
 func _get_cell(spot: Vector3) -> Vector2i:

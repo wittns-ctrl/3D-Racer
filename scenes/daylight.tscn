@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" path="res://shaders/hdri_sky.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sky/german_town_street_4k.exr" id="2"]
+[ext_resource type="Script" path="res://scripts/graphics_quality.gd" id="3"]
 
 [sub_resource type="ShaderMaterial" id="sky_material"]
 shader = ExtResource("1")
@@ -20,8 +21,31 @@ background_mode = 2
 sky = SubResource("sky")
 tonemap_mode = 4
 tonemap_exposure = 0.85
+ssr_max_steps = 48
+ssr_fade_in = 0.1
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.5
+glow_enabled = true
+glow_intensity = 0.35
+glow_blend_mode = 1
+glow_hdr_threshold = 1.5
+glow_hdr_luminance_cap = 8.0
+fog_enabled = true
+fog_light_color = Color(0.72, 0.78, 0.85, 1)
+fog_light_energy = 0.9
+fog_sun_scatter = 0.1
+fog_density = 0.0012
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.12
+
+[sub_resource type="LabelSettings" id="text"]
+font_size = 22
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.7)
 
 [node name="Daylight" type="Node3D"]
+script = ExtResource("3")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
@@ -34,3 +58,29 @@ light_angular_distance = 1.0
 shadow_enabled = true
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 120.0
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="FpsLabel" type="Label" parent="Overlay"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 300.0
+offset_bottom = 44.0
+label_settings = SubResource("text")
+
+[node name="NoticeLabel" type="Label" parent="Overlay"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 92.0
+grow_horizontal = 2
+text = "Graphics: Medium"
+label_settings = SubResource("text")
+horizontal_alignment = 1
+
+[node name="NoticeTimer" type="Timer" parent="Overlay"]
+one_shot = true
+
+[node name="FpsTimer" type="Timer" parent="Overlay"]
+wait_time = 0.25
+autostart = true

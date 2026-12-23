@@ -44,6 +44,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The road surface is at height 0, and the grass is drawn 3 cm lower.
 - PNGs made with ImageMagick can carry a gAMA tag that makes Godot change their
   values. Remove it from normal and roughness maps.
+- `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
+  The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
+  cost far more than grass or shadows. Measure with GPU time, not only FPS.
+- F1, F2, F3: graphics quality. F4: FPS counter.
 
 ## Commands
 - Play: `godot --path .`
