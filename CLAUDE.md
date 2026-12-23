@@ -52,8 +52,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   values. Remove it from normal and roughness maps.
 - `Track.is_on_road()` tells road from grass. `car.gd` uses it to lower the grip.
   A car with no Track set has full grip everywhere, as in the test area.
-- The engine loops in `assets/audio/` were cut from real recordings and brought to
-  a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
+- The engine loops in `assets/audio/` were cut from one real recording and brought
+  to a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
   are only for the sound.
 - The best lap is saved in `user://best_lap.cfg`. Run tests that drive laps with
   `XDG_DATA_HOME` set to a temporary folder, so they don't overwrite it.

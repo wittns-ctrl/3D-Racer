@@ -44,14 +44,12 @@ CC0 doesn't require credit. It is given here as a thank you.
 
 ## Engine sound
 
-Made from two recordings chosen by the project owner:
+Made from a recording chosen by the project owner:
 
-- "Car Engine Revving" by freesound_community
-  (`freesound_community-car-engine-revving-94831.mp3`)
 - "Car Acceleration Inside Car" by freesound_community
   (`freesound_community-car-acceleration-inside-car-7087.mp3`)
 
-- **Source and license:** the file names match the style used by Pixabay
+- **Source and license:** the file name matches the style used by Pixabay
   (https://pixabay.com/service/license-summary/). To be confirmed.
 - **Files:** `assets/audio/`
 - **Changes made:** short parts were cut out, brought to a steady pitch and made

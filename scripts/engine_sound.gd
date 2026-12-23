@@ -1,7 +1,7 @@
 extends Node
-## Plays the engine from real recordings. Each recording was made at certain
-## revs. They are blended together, and sped up or slowed down to match the
-## engine. One set is used under power, and another when you let go of the
+## Plays the engine from parts of one real recording of a car accelerating. Each
+## part was recorded at certain revs. They are blended together, and sped up or
+## slowed down to match the engine. One part is for letting go of the
 ## accelerator. The gears are only for the sound, not for how the car drives.
 
 @export var car: Car
@@ -11,9 +11,9 @@ extends Node
 @export_range(0.0, 20.0, 0.5, "suffix:dB") var coasting_drop: float = 5.0
 
 @export_group("Revs")
-@export_range(500.0, 3000.0, 50.0, "suffix:rpm") var idle_rpm: float = 1450.0
+@export_range(500.0, 3000.0, 50.0, "suffix:rpm") var idle_rpm: float = 1300.0
 ## Higher = a higher-pitched scream at full speed.
-@export_range(4000.0, 12000.0, 100.0, "suffix:rpm") var top_rpm: float = 7800.0
+@export_range(3000.0, 12000.0, 100.0, "suffix:rpm") var top_rpm: float = 5600.0
 ## How quickly the revs rise and fall. Higher = a more eager engine.
 @export_range(2.0, 40.0, 1.0) var response: float = 16.0
 ## The top speed of each gear in km/h, used only for the sound.
@@ -29,10 +29,10 @@ var _shift_left: float = 0.0
 
 ## Each player, and the revs of its recording, from low to high.
 @onready var _power: Dictionary[AudioStreamPlayer, float] = {
-	$Idle: 1446.0, $PowerLow: 2550.0, $PowerMid: 4050.0, $PowerHigh: 5400.0,
+	$PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
 }
 @onready var _coast: Dictionary[AudioStreamPlayer, float] = {
-	$Idle: 1446.0, $CoastLow: 3900.0, $CoastHigh: 5100.0,
+	$PowerLow: 2100.0, $Coast: 3600.0,
 }
 
 

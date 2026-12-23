@@ -4,12 +4,11 @@
 [ext_resource type="Script" path="res://scripts/car_model.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/cars/la_ferrari/scene.gltf" id="3"]
 [ext_resource type="Script" path="res://scripts/engine_sound.gd" id="4"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_idle.wav" id="s0"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_low.wav" id="s1"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_mid.wav" id="s2"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_high.wav" id="s3"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_coast_low.wav" id="s4"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_coast_high.wav" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_power_low.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_power_mid.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_power_high.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_power_top.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_coast.wav" id="s4"]
 
 [sub_resource type="ConvexPolygonShape3D" id="body_shape"]
 points = PackedVector3Array(-0.88, 0.375, -1.9, 0.88, 0.375, -1.9, -0.88, 0.375, 2, 0.88, 0.375, 2, -0.98, 0.55, -2.15, 0.98, 0.55, -2.15, -0.98, 0.55, 2.3, 0.98, 0.55, 2.3, -0.6, 0.5, 2.52, 0.6, 0.5, 2.52, -0.88, 0.8, -2.05, 0.88, 0.8, -2.05, -0.88, 0.8, 1.75, 0.88, 0.8, 1.75)
@@ -95,20 +94,17 @@ damping_relaxation = 5.0
 script = ExtResource("4")
 car = NodePath("..")
 
-[node name="Idle" type="AudioStreamPlayer" parent="EngineSound"]
+[node name="PowerLow" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s0")
 
-[node name="PowerLow" type="AudioStreamPlayer" parent="EngineSound"]
+[node name="PowerMid" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s1")
 
-[node name="PowerMid" type="AudioStreamPlayer" parent="EngineSound"]
+[node name="PowerHigh" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s2")
 
-[node name="PowerHigh" type="AudioStreamPlayer" parent="EngineSound"]
+[node name="PowerTop" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s3")
 
-[node name="CoastLow" type="AudioStreamPlayer" parent="EngineSound"]
+[node name="Coast" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s4")
-
-[node name="CoastHigh" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s5")
