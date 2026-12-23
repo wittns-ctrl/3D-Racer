@@ -9,6 +9,8 @@
 [ext_resource type="Material" path="res://materials/track/curb.tres" id="7"]
 [ext_resource type="Material" path="res://materials/track/barrier.tres" id="8"]
 [ext_resource type="Material" path="res://materials/track/grass_blades.tres" id="9"]
+[ext_resource type="Script" path="res://scripts/lap_timer.gd" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("5")
@@ -60,3 +62,11 @@ fov = 70.0
 far = 1200.0
 script = ExtResource("3")
 target = NodePath("../Car")
+
+[node name="LapTimer" type="Node" parent="." node_paths=PackedStringArray("car", "track")]
+script = ExtResource("10")
+car = NodePath("../Car")
+track = NodePath("../Track")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("lap_timer") instance=ExtResource("11")]
+lap_timer = NodePath("../LapTimer")

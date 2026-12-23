@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.05, 0.07, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="small"]
+font_size = 20
+font_color = Color(0.82, 0.86, 0.9, 1)
+
+[sub_resource type="LabelSettings" id="large"]
+font_size = 38
+
+[sub_resource type="LabelSettings" id="best"]
+font_size = 20
+font_color = Color(1, 0.82, 0.3, 1)
+
+[sub_resource type="LabelSettings" id="message"]
+font_size = 44
+font_color = Color(1, 0.88, 0.45, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 0.7)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="LapPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(230, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -246.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 170.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="LapPanel"]
+
+[node name="Lap" type="Label" parent="LapPanel/Rows"]
+text = "Lap 1"
+label_settings = SubResource("small")
+
+[node name="Current" type="Label" parent="LapPanel/Rows"]
+text = "0:00.000"
+label_settings = SubResource("large")
+
+[node name="Last" type="Label" parent="LapPanel/Rows"]
+text = "Last  -:--.---"
+label_settings = SubResource("small")
+
+[node name="Best" type="Label" parent="LapPanel/Rows"]
+text = "Best  -:--.---"
+label_settings = SubResource("best")
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 180.0
+grow_horizontal = 2
+text = "Best lap!  0:00.000"
+label_settings = SubResource("message")
+horizontal_alignment = 1
+
+[node name="MessageTimer" type="Timer" parent="."]
+one_shot = true

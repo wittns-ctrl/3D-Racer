@@ -9,6 +9,8 @@ extends Path3D
 ## Width of the asphalt.
 @export_range(4.0, 20.0, 0.5, "suffix:m") var road_width: float = 10.0
 @export var road_material: ShaderMaterial
+## Where the start line is, measured along the path from its first point.
+@export_range(0.0, 200.0, 1.0, "suffix:m") var start_line: float = 40.0
 
 @export_group("Curbs")
 @export_range(0.2, 2.0, 0.1, "suffix:m") var curb_width: float = 1.0
@@ -159,6 +161,7 @@ func _build_road() -> void:
 	_add_mesh("Road", tool.commit(), road_material)
 	if road_material != null:
 		road_material.set_shader_parameter("half_width", half)
+		road_material.set_shader_parameter("start_line", start_line)
 		# Fit a whole number of dashes into the lap, so there is no odd one.
 		var length := curve.get_baked_length()
 		road_material.set_shader_parameter("dash_spacing", length / roundf(length / 9.0))
