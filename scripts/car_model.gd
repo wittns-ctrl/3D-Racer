@@ -68,7 +68,9 @@ func _follow_wheels() -> void:
 		# Go through global space, because this node is offset from the car.
 		var car := get_parent() as Node3D
 		var steer := Basis(Vector3.UP, physics.steering)
-		wheel.spinning.global_transform = car.global_transform * Transform3D(physics.basis, centre)
+		# Godot mirrors its wheels front to back. Flip them back, or logos are reversed.
+		var spin := physics.basis * Basis.FLIP_Z
+		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, centre)
 		wheel.caliper.global_transform = car.global_transform * Transform3D(steer, centre)
 
 
