@@ -17,6 +17,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Never change global Git settings. Models, textures and audio go through LFS.
 - Commit `.uid` and `.import` files. Never commit `.godot/`.
 - Before committing, run the project from the terminal and fix errors and warnings.
+- Add every downloaded asset to `CREDITS.md` with its source, author and license.
+- The car model is CC BY-NC-SA 4.0, so the game must stay non-commercial.
 
 ## Layout
 - `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
