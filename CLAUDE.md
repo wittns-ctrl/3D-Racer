@@ -1,0 +1,38 @@
+# Racing Game
+
+A 3D racing game made with Godot 4.7.1 and GDScript. The owner is a beginner
+on Fedora KDE Plasma, so explain things simply and give exact steps.
+
+## Goals
+- Version 1: one fun, drivable car in a flat test area with ramps and cones.
+- Later, only when asked: tracks, laps, opponents, sound, menus, real models.
+
+## Rules
+- Build only what was asked for. Suggest extras; don't add them.
+- GDScript only, with static types. Tabs for indentation.
+- Put tunable values in `@export` variables with a `##` comment, so they show
+  up in the Inspector with a tooltip.
+- Read input through Input Map actions, never through hard-coded keys.
+- Keep scenes small and reusable, and keep code simple and readable.
+- Never change global Git settings. Models, textures and audio go through LFS.
+- Commit `.uid` and `.import` files. Never commit `.godot/`.
+- Before committing, run the project from the terminal and fix errors and warnings.
+
+## Layout
+- `scenes/`: `main` (test area), `car`, `cone`, `ramp`
+- `scripts/`: one script per behaviour
+- `shaders/`: ground grid
+
+## Conventions
+- The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
+- Units: metres, kilograms, seconds. Speeds in the Inspector are km/h.
+- Physics engine: Jolt, with physics interpolation on. Move things in
+  `_physics_process`, and call `reset_physics_interpolation()` after a teleport.
+- Wheel settings are set every physics frame by `car.gd` from the car's
+  Inspector values, so change grip on the Car node, not on the wheels.
+
+## Commands
+- Play: `godot --path .`
+- Open the editor: `godot -e --path .`
+- Import and check for errors: `godot --headless --path . --import`
+- Short run without a window: `godot --headless --path . --quit-after 300`

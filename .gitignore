@@ -1,0 +1,16 @@
+# Godot
+.godot/
+.import/
+/android/
+*.translation
+export_credentials.cfg
+
+# Exported builds
+/build/
+/export/
+
+# Editors and Linux desktop files
+.directory
+*~
+*.swp
+.vscode/
