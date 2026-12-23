@@ -22,6 +22,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scenes/`: `main` (test area), `car`, `cone`, `ramp`
 - `scripts/`: one script per behaviour
 - `shaders/`: ground grid
+- `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
 - The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
@@ -30,6 +31,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `_physics_process`, and call `reset_physics_interpolation()` after a teleport.
 - Wheel settings are set every physics frame by `car.gd` from the car's
   Inspector values, so change grip on the Car node, not on the wheels.
+- `car_model.gd` moves the visible wheels to match the physics wheels. It is
+  only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
 
 ## Commands
 - Play: `godot --path .`
