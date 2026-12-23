@@ -65,6 +65,7 @@ var _start_transform: Transform3D
 
 func _ready() -> void:
 	_start_transform = global_transform
+	add_to_group("restartable")
 
 
 func _physics_process(delta: float) -> void:
@@ -76,6 +77,11 @@ func _physics_process(delta: float) -> void:
 	_update_steering(delta)
 	_update_engine_and_brakes()
 	_update_grass()
+
+
+## Puts the car back where it started.
+func restart() -> void:
+	_place_car(_start_transform)
 
 
 ## Speed along the car's nose in m/s. Negative when rolling backwards.

@@ -11,6 +11,7 @@
 [ext_resource type="Material" path="res://materials/track/grass_blades.tres" id="9"]
 [ext_resource type="Script" path="res://scripts/lap_timer.gd" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("5")
@@ -73,3 +74,5 @@ track = NodePath("../Track")
 [node name="Hud" parent="." node_paths=PackedStringArray("car", "lap_timer") instance=ExtResource("11")]
 car = NodePath("../Car")
 lap_timer = NodePath("../LapTimer")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]

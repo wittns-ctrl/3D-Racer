@@ -23,6 +23,14 @@ func _ready() -> void:
 		push_warning("FollowCamera has no target. Set one in the Inspector.")
 		set_physics_process(false)
 		return
+	add_to_group("restartable")
+	restart()
+
+
+## Jumps straight to its place behind the target.
+func restart() -> void:
+	# Wait for the target to be put back first.
+	await get_tree().physics_frame
 	_yaw = _get_target_yaw()
 	global_position = _get_wanted_position()
 	_look_at_target()

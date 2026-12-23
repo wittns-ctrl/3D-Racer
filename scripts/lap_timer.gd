@@ -24,18 +24,31 @@ var best_time: float = 0.0
 
 var _next_checkpoint: int = 1
 var _last_progress: float = 0.0
+## True until the first step after a restart, which has nothing to compare with.
+var _just_restarted: bool = true
 
 
 func _ready() -> void:
 	_load_best()
-	# Wait one frame, so the track and the car are ready.
-	await get_tree().process_frame
-	_last_progress = _get_progress()
+	add_to_group("restartable")
+
+
+## Forgets the current lap. The best lap is kept.
+func restart() -> void:
+	lap_number = 0
+	current_time = 0.0
+	last_time = 0.0
+	_next_checkpoint = 1
+	_just_restarted = true
 
 
 func _physics_process(delta: float) -> void:
 	var lap_length := track.get_lap_length()
 	var progress := _get_progress()
+	if _just_restarted:
+		_just_restarted = false
+		_last_progress = progress
+		return
 	# Distance moved along the track, allowing for the jump from end to start.
 	var step := wrapf(progress - _last_progress, -lap_length / 2.0, lap_length / 2.0)
 	_last_progress = progress

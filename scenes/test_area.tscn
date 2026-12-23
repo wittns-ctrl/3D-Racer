@@ -7,6 +7,7 @@
 [ext_resource type="Shader" path="res://shaders/ground_grid.gdshader" id="grid"]
 [ext_resource type="PackedScene" path="res://scenes/daylight.tscn" id="daylight"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("grid")
@@ -150,3 +151,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.26, 0, 28.5)
 
 [node name="Hud" parent="." node_paths=PackedStringArray("car") instance=ExtResource("hud")]
 car = NodePath("../Car")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
