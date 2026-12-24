@@ -96,6 +96,15 @@ label = "Graphics"
 choices = PackedStringArray("Low", "Medium", "High")
 text = "Graphics"
 
+[node name="Vibration" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(380, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Vibration"
+choices = PackedStringArray("Off", "On")
+text = "Vibration"
+
 [node name="Back" type="Button" parent="Shade/Centre/Panel/Rows"]
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2

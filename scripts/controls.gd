@@ -16,6 +16,7 @@ const NAMES: Dictionary[StringName, String] = {
 	&"handbrake": "Handbrake",
 	&"reset_car": "Back to the road",
 	&"change_camera": "Change camera",
+	&"look_behind": "Look behind",
 }
 
 ## These always do the same thing, so they can't be used for driving.
@@ -167,6 +168,19 @@ static func _load() -> void:
 		var has_key := events[Slot.KEY] is InputEventKey or events[Slot.SECOND_KEY] is InputEventKey
 		if has_key and events[Slot.GAMEPAD] != null and not events[Slot.GAMEPAD] is InputEventKey:
 			_slots[action] = events
+	_clear_doubles(file)
+
+
+## An action added in a newer version of the game isn't in an older save file. Its
+## default key may already be used for something the player chose.
+static func _clear_doubles(file: ConfigFile) -> void:
+	for action in NAMES:
+		if file.has_section_key("controls", action):
+			continue
+		for slot: Slot in Slot.values():
+			for other in NAMES:
+				if other != action and _slots[other].any(_is_same.bind(_slots[action][slot])):
+					_slots[action][slot] = null
 
 
 ## Turns a key or button into text for the save file, such as "key:87".

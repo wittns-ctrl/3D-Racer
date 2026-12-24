@@ -23,6 +23,8 @@ static var graphics: int = 0
 ## Loudness of the whole game, from 0 to 100.
 static var volume: int = 100
 static var fullscreen: bool = false
+## Lets the gamepad shake.
+static var vibration: bool = true
 ## A place in TrackList.
 static var track: int = 0
 ## A place in CarList.
@@ -54,6 +56,7 @@ static func _load() -> void:
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
+	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
 	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.PATHS.size() - 1)
@@ -91,6 +94,7 @@ static func save() -> void:
 	file.set_value("display", "graphics", graphics)
 	file.set_value("display", "camera_view", camera_view)
 	file.set_value("display", "fullscreen", fullscreen)
+	file.set_value("controls", "vibration", vibration)
 	file.set_value("sound", "volume", volume)
 	file.set_value("race", "track", track)
 	file.set_value("race", "car", car)

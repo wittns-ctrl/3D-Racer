@@ -15,6 +15,12 @@
 [ext_resource type="AudioStream" path="res://assets/audio/crash_hard_1.wav" id="c2"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_hard_2.wav" id="c3"]
 [ext_resource type="AudioStream" path="res://assets/audio/scrape.wav" id="c4"]
+[ext_resource type="Script" path="res://scripts/tire_effects.gd" id="tire"]
+[ext_resource type="Script" path="res://scripts/tire_sound.gd" id="tire_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/tire_squeal.wav" id="squeal"]
+[ext_resource type="Material" path="res://materials/car/skid_mark.tres" id="skid"]
+[ext_resource type="Material" path="res://materials/car/smoke.tres" id="smoke"]
+[ext_resource type="Material" path="res://materials/car/smoke_motion.tres" id="motion"]
 
 [sub_resource type="ConvexPolygonShape3D" id="body_shape"]
 points = PackedVector3Array(-0.88, 0.375, -1.9, 0.88, 0.375, -1.9, -0.88, 0.375, 2, 0.88, 0.375, 2, -0.98, 0.55, -2.15, 0.98, 0.55, -2.15, -0.98, 0.55, 2.3, 0.98, 0.55, 2.3, -0.6, 0.5, 2.52, 0.6, 0.5, 2.52, -0.88, 0.8, -2.05, 0.88, 0.8, -2.05, -0.88, 0.8, 1.75, 0.88, 0.8, 1.75)
@@ -33,6 +39,18 @@ random_pitch = 1.12
 streams_count = 2
 stream_0/stream = ExtResource("c2")
 stream_1/stream = ExtResource("c3")
+
+[sub_resource type="PlaneMesh" id="mark"]
+material = ExtResource("skid")
+size = Vector2(1, 1)
+
+[sub_resource type="MultiMesh" id="marks"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("mark")
+
+[sub_resource type="QuadMesh" id="puff"]
+material = ExtResource("smoke")
 
 [node name="Car" type="VehicleBody3D"]
 mass = 1200.0
@@ -143,3 +161,39 @@ max_polyphony = 3
 
 [node name="Scrape" type="AudioStreamPlayer" parent="CrashSound"]
 stream = ExtResource("c4")
+
+[node name="TireEffects" type="Node3D" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("tire")
+car = NodePath("..")
+
+[node name="SmokeLeft" type="GPUParticles3D" parent="TireEffects"]
+cast_shadow = 0
+emitting = false
+amount = 24
+lifetime = 1.1
+visibility_aabb = AABB(-12, -3, -12, 24, 10, 24)
+process_material = ExtResource("motion")
+draw_pass_1 = SubResource("puff")
+
+[node name="SmokeRight" type="GPUParticles3D" parent="TireEffects"]
+cast_shadow = 0
+emitting = false
+amount = 24
+lifetime = 1.1
+visibility_aabb = AABB(-12, -3, -12, 24, 10, 24)
+process_material = ExtResource("motion")
+draw_pass_1 = SubResource("puff")
+
+[node name="Marks" type="MultiMeshInstance3D" parent="TireEffects"]
+physics_interpolation_mode = 2
+top_level = true
+cast_shadow = 0
+custom_aabb = AABB(-5000, -500, -5000, 10000, 1000, 10000)
+multimesh = SubResource("marks")
+
+[node name="TireSound" type="Node3D" parent="." node_paths=PackedStringArray("effects")]
+script = ExtResource("tire_sound")
+effects = NodePath("../TireEffects")
+
+[node name="Squeal" type="AudioStreamPlayer" parent="TireSound"]
+stream = ExtResource("squeal")

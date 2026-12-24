@@ -11,3 +11,6 @@ positional = true
 
 [node name="CrashSound" parent="." index="8"]
 positional = true
+
+[node name="TireSound" parent="." index="10"]
+positional = true

@@ -1,7 +1,8 @@
 class_name FollowCamera
 extends Camera3D
 ## Shows the car from different places: from behind, from the driver's seat, and
-## from the bonnet and bumper. Press C, or X on a gamepad, for the next view.
+## from the bonnet and bumper. Press C, or X on a gamepad, for the next view. Hold
+## B, or LB on a gamepad, to look behind.
 
 enum View { CHASE, FAR, COCKPIT, BONNET, BUMPER }
 
@@ -22,6 +23,11 @@ enum View { CHASE, FAR, COCKPIT, BONNET, BUMPER }
 ## How quickly the camera swings round behind the car in a turn.
 @export_range(0.5, 20.0, 0.5) var turn_smoothing: float = 4.0
 
+@export_group("Speed")
+## How much wider the view gets at top speed, which makes it feel faster. The
+## driver's seat gets half of this. 0 = off.
+@export_range(0.0, 30.0, 1.0, "suffix:°") var speed_widening: float = 12.0
+
 @export_group("On the car")
 ## How wide the view is from the driver's seat.
 @export_range(40.0, 110.0, 1.0, "suffix:°") var cockpit_fov: float = 72.0
@@ -32,7 +38,15 @@ enum View { CHASE, FAR, COCKPIT, BONNET, BUMPER }
 ## middle of the car's physics body.
 const GROUND_OFFSET: float = 0.0362
 
+## How quickly the view gets wider and narrower.
+const WIDENING_SMOOTHING: float = 4.0
+## Height of the camera at the back of the car, for looking behind.
+const BEHIND_HEIGHT: float = 0.95
+
 var view: View
+var _is_looking_behind: bool = false
+var _normal_fov: float
+var _widening: float = 0.0
 var _yaw: float = 0.0
 
 @onready var _outside_fov: float = fov
@@ -67,7 +81,22 @@ func restart() -> void:
 	reset_physics_interpolation()
 
 
+func _process(delta: float) -> void:
+	if target == null:
+		return
+	var ratio := clampf(target.get_forward_speed() * 3.6 / target.top_speed, 0.0, 1.0)
+	var most := speed_widening * (0.5 if view == View.COCKPIT else 1.0)
+	var smoothing := 1.0 - exp(-WIDENING_SMOOTHING * delta)
+	_widening = lerpf(_widening, most * ratio * ratio, smoothing)
+	fov = _outside_fov if _is_looking_behind else _normal_fov + _widening
+
+
 func _physics_process(delta: float) -> void:
+	_look_behind(Input.is_action_pressed("look_behind"))
+	if _is_looking_behind:
+		_yaw = _get_target_yaw()
+		_sit_at_back()
+		return
 	# 1 - exp(-x) gives the same smoothing at any physics rate.
 	_yaw = lerp_angle(_yaw, _get_target_yaw(), 1.0 - exp(-turn_smoothing * delta))
 	if _is_on_car():
@@ -80,10 +109,33 @@ func _physics_process(delta: float) -> void:
 
 func _set_view(new_view: View) -> void:
 	view = new_view
-	fov = cockpit_fov if view == View.COCKPIT else _outside_fov
+	_normal_fov = cockpit_fov if view == View.COCKPIT else _outside_fov
 	# Inside the car, things are much closer to the camera.
 	near = 0.03 if _is_on_car() else 0.1
+	_widening = 0.0
 	restart()
+
+
+## Starts or stops looking behind, by jumping there instead of swinging round.
+func _look_behind(wanted: bool) -> void:
+	if wanted == _is_looking_behind:
+		return
+	_is_looking_behind = wanted
+	if wanted:
+		_sit_at_back()
+	elif not _is_on_car():
+		global_position = _get_wanted_position()
+		_look_at_target()
+	else:
+		_sit_on_car()
+	reset_physics_interpolation()
+
+
+func _sit_at_back() -> void:
+	var back := target.spec.body_low.z if target.spec != null else -2.15
+	var place := Vector3(0.0, BEHIND_HEIGHT + GROUND_OFFSET, back - 0.1)
+	# Cameras look along -Z, which is backwards for the car.
+	global_transform = target.global_transform * Transform3D(Basis.IDENTITY, place)
 
 
 func _is_on_car() -> bool:

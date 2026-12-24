@@ -95,6 +95,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Low and Medium limit the 3D view to 720 lines, so fullscreen stays fast.
 - The menu has four pages: home, car, track and race. `main_menu.gd` shows one at a time.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
+- `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
+  marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
+  Normal cornering slides under 1 m/s; real slides are 3 m/s or more.
+- `MenuSounds` is an autoload that gives every button a sound.
 - Side offsets on the track are positive to the right.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
@@ -111,7 +115,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.
-- C: camera view. F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
+- C: camera view. B: look behind (hold). F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
 
 ## Commands
 - Play: `godot --path .`

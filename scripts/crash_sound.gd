@@ -2,6 +2,9 @@ extends CarSound
 ## Plays a crash when the car hits something, and a scrape while it slides
 ## along a barrier. The harder the hit, the louder and heavier the sound.
 
+## The car hit something. The strength is its sudden change of speed in km/h.
+signal hit(strength: float)
+
 @export var car: Car
 ## Overall loudness.
 @export_range(-40.0, 6.0, 0.5, "suffix:dB") var volume: float = 0.0
@@ -71,6 +74,7 @@ func _physics_process(delta: float) -> void:
 
 func _play_hit(strength: float) -> void:
 	last_hit = strength
+	hit.emit(strength)
 	_pause_left = PAUSE
 	var player := _hard if strength > hard_hit else _light
 	var loudness := clampf(inverse_lerp(0.0, loudest_hit, strength), 0.15, 1.0)

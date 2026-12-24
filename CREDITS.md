@@ -110,7 +110,7 @@ Made from a recording chosen by the project owner:
 
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, crash and scraping sounds,
+The road, curbs, barriers, grass, cones, ramps, crash, scraping, tire and menu sounds,
 shaders and scripts were made for
 this project and use no other downloaded assets.
 
