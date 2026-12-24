@@ -54,6 +54,7 @@ label_settings = SubResource("title")
 horizontal_alignment = 1
 
 [node name="Resume" type="Button" parent="Shade/Centre/Panel/Rows"]
+theme_type_variation = &"MainButton"
 custom_minimum_size = Vector2(280, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

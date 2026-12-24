@@ -6,10 +6,12 @@ signal closed
 
 ## Seconds of engine sound played after moving the slider, to hear the volume.
 const SAMPLE_TIME: float = 0.6
+const CHOSEN_COLOR := Color(1.0, 0.82, 0.3)
 
 ## Holds the graphics settings. See graphics_quality.gd.
 var _daylight: Node
 
+@onready var _volume_name: Label = $Shade/Centre/Panel/Rows/Volume/Name
 @onready var _volume: HSlider = $Shade/Centre/Panel/Rows/Volume/Slider
 @onready var _volume_label: Label = $Shade/Centre/Panel/Rows/Volume/Percent
 @onready var _fullscreen: ChoiceButton = $Shade/Centre/Panel/Rows/Fullscreen
@@ -22,6 +24,9 @@ var _daylight: Node
 func _ready() -> void:
 	hide()
 	_daylight = get_tree().get_first_node_in_group("graphics")
+	# Sliders have no outline when chosen, so the name lights up instead.
+	_volume.focus_entered.connect(_volume_name.set_modulate.bind(CHOSEN_COLOR))
+	_volume.focus_exited.connect(_volume_name.set_modulate.bind(Color.WHITE))
 	_volume.value_changed.connect(_on_volume_changed)
 	_fullscreen.chosen.connect(_on_fullscreen_chosen)
 	_graphics.chosen.connect(_daylight.choose_quality)

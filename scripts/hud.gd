@@ -11,6 +11,8 @@ extends CanvasLayer
 const MESSAGE_TIME: float = 4.0
 ## At the finish the message goes sooner, to make room for the results.
 const FINISH_MESSAGE_TIME: float = 1.4
+## Seconds between updates of the time gaps, so they are easy to read.
+const GAP_UPDATE_TIME: float = 0.3
 ## How long GO! stays on screen, in seconds.
 const GO_TIME: float = 1.0
 
@@ -25,11 +27,15 @@ const GO_TIME: float = 1.0
 @onready var _message_timer: Timer = $MessageTimer
 @onready var _countdown: Label = $Countdown
 @onready var _place_panel: Control = $PlacePanel
-@onready var _place_label: Label = $PlacePanel/Row/Place
-@onready var _of_label: Label = $PlacePanel/Row/Of
+@onready var _place_label: Label = $PlacePanel/Rows/Row/Place
+@onready var _of_label: Label = $PlacePanel/Rows/Row/Of
+@onready var _ahead_label: Label = $PlacePanel/Rows/Gaps/Ahead
+@onready var _behind_label: Label = $PlacePanel/Rows/Gaps/Behind
 @onready var _wrong_way: Control = $WrongWay
 @onready var _wrong_way_help: Label = $WrongWay/Rows/Help
 @onready var _map: MiniMap = $MiniMap
+
+var _gap_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -49,9 +55,15 @@ func _ready() -> void:
 		_map.show_track(race.track, race.player)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# The big dial would hide the dashboard.
+	_speedometer.compact = GameSettings.camera_view == FollowCamera.View.COCKPIT
 	if race != null:
 		_show_race()
+		_gap_wait -= delta
+		if _gap_wait <= 0.0:
+			_gap_wait = GAP_UPDATE_TIME
+			_show_gaps()
 	if lap_timer == null:
 		return
 	_last_label.text = "Last  %s" % _format_optional(lap_timer.last_time)
@@ -87,6 +99,17 @@ func _show_race() -> void:
 		_countdown.text = str(number) if number <= race.countdown_from else ""
 	else:
 		_countdown.text = "GO!" if race.race_time < GO_TIME else ""
+
+
+func _show_gaps() -> void:
+	if car.has_finished:
+		return
+	_ahead_label.text = _format_gap(race.get_gap(-1))
+	_behind_label.text = _format_gap(race.get_gap(1))
+
+
+func _format_gap(seconds: float) -> String:
+	return "-" if seconds < 0.0 else "%.1f s" % seconds
 
 
 func _on_lap_finished(lap_time: float, is_best: bool) -> void:

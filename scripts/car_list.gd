@@ -20,6 +20,12 @@ const NAMES: Array[String] = [
 	"Challenger SRT", "Lotus Emeya", "AMG GT3", "Mustang GT3",
 ]
 
+## The lowest and highest value among all cars, for the bars in the menu.
+const SPEED_RANGE := Vector2(126.0, 130.0)
+const POWER_RANGE := Vector2(4000.0, 4500.0)
+const GRIP_RANGE := Vector2(2.05, 2.45)
+const BRAKE_RANGE := Vector2(55.0, 68.0)
+
 
 ## Loads one car. Only the cars that are needed take up memory.
 static func get_car(index: int) -> CarSpec:

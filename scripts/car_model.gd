@@ -3,6 +3,9 @@ extends Node3D
 ## Makes the wheels of the car model follow the physics wheels.
 ## This is only for looks. It never changes how the car drives.
 
+const MIRROR: Material = preload("res://materials/car/mirror.tres")
+## The glass of the two mirrors in the LaFerrari model.
+const MIRRORS: Array[String] = ["Object_49", "Object_104"]
 ## The physics wheels, and the end of the name of their parts in most models:
 ## WheelFL and CaliperFL, for example.
 const CORNERS: Dictionary[String, String] = {
@@ -45,6 +48,7 @@ func _ready() -> void:
 					find_child("Caliper" + corner, true, false) as Node3D)
 	else:
 		_apply_paint(car.paint)
+		_add_mirrors()
 		_set_up_la_ferrari()
 	_follow_wheels()
 
@@ -83,6 +87,13 @@ func _set_up_la_ferrari() -> void:
 				part.reparent(caliper)
 		group.reparent(spinning)
 		_add_wheel(physics, spinning, caliper)
+
+
+## The LaFerrari's mirrors are plain white in the model file.
+func _add_mirrors() -> void:
+	for part_name in MIRRORS:
+		var part := find_child(part_name, true, false) as MeshInstance3D
+		part.set_surface_override_material(0, MIRROR)
 
 
 ## Swaps the red paint on every part of the body for another colour.

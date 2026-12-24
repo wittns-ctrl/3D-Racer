@@ -11,9 +11,12 @@ extends Control
 const START_ANGLE: float = deg_to_rad(140.0)
 const END_ANGLE: float = deg_to_rad(400.0)
 const FACE_COLOR := Color(0.04, 0.05, 0.07, 0.6)
+const COMPACT_SIZE := Vector2(144.0, 56.0)
 const MARK_COLOR := Color(0.85, 0.88, 0.92)
 const NEEDLE_COLOR := Color(0.95, 0.2, 0.15)
 
+## Shows only the number, for the view from the driver's seat.
+var compact: bool = false
 var car: Car
 
 var _shown_speed: float = 0.0
@@ -39,6 +42,12 @@ func _draw() -> void:
 	var centre := size / 2.0
 	var radius := minf(size.x, size.y) / 2.0
 	var font := get_theme_default_font()
+	if compact:
+		var box := Rect2(size - COMPACT_SIZE, COMPACT_SIZE)
+		draw_rect(box, FACE_COLOR)
+		_draw_centred(font, box.position + Vector2(48.0, 28.0), str(roundi(_shown_speed)), 40, Color.WHITE)
+		_draw_centred(font, box.position + Vector2(112.0, 34.0), "km/h", 16, MARK_COLOR)
+		return
 
 	draw_circle(centre, radius, FACE_COLOR, true, -1.0, true)
 	draw_arc(centre, radius - 6.0, START_ANGLE, END_ANGLE, 64, Color(MARK_COLOR, 0.35), 3.0, true)

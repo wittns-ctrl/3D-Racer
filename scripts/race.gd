@@ -22,6 +22,11 @@ const WRONG_WAY_TIME: float = 0.8
 ## Slower than this (m/s) doesn't count as driving the wrong way.
 const WRONG_WAY_SPEED: float = 3.0
 
+## The time of every car is noted each time it has driven this many metres.
+const MARK_SPACING: float = 10.0
+## Metres behind the start line where the notes begin. The grid is in front of it.
+const MARKS_START: float = -60.0
+
 
 ## What the race knows about one car.
 class Racer:
@@ -34,6 +39,8 @@ class Racer:
 	var shortcut_time: float = 0.0
 	## Race time at the finish, or 0.0 while still racing.
 	var finish_time: float = 0.0
+	## Race time at every mark this car has passed.
+	var marks: PackedFloat32Array = []
 
 
 ## Number of laps to win, chosen in the main menu.
@@ -73,6 +80,7 @@ func restart() -> void:
 		racer.car.has_finished = false
 		racer.finish_time = 0.0
 		racer.shortcut_time = 0.0
+		racer.marks.clear()
 		# Read where it starts from, as the car may not have been put back yet.
 		racer.last_along = track.get_along(racer.car.get_start_position())
 		var lap := track.get_lap_length()
@@ -104,6 +112,24 @@ func get_player_place() -> int:
 	return standings.find(_player_racer) + 1
 
 
+## Seconds between the player and the car this many places behind them, or ahead
+## if it is negative. Returns -1.0 if there is no such car.
+func get_gap(places_behind: int) -> float:
+	var player_place := standings.find(_player_racer)
+	var other := player_place + places_behind
+	if other < 0 or other >= standings.size() or not has_started():
+		return -1.0
+	var leader := standings[mini(player_place, other)]
+	var chaser := standings[maxi(player_place, other)]
+	# How long ago was the leader where the chaser is now?
+	var place := maxf((chaser.distance - MARKS_START) / MARK_SPACING, 0.0)
+	var mark := int(place)
+	if mark >= leader.marks.size():
+		return 0.0
+	var after := leader.marks[mark + 1] if mark + 1 < leader.marks.size() else race_time
+	return maxf(race_time - lerpf(leader.marks[mark], after, place - mark), 0.0)
+
+
 ## The player's time since GO. It stops at the finish.
 func get_player_time() -> float:
 	return _player_racer.finish_time if player.has_finished else race_time
@@ -127,6 +153,8 @@ func _follow(racer: Racer, delta: float) -> void:
 	racer.shortcut_time = 0.0
 	racer.last_along = along
 	racer.distance += step
+	while racer.distance >= MARKS_START + racer.marks.size() * MARK_SPACING:
+		racer.marks.append(race_time)
 
 	var past_finish := racer.distance - laps * lap
 	if racer.finish_time == 0.0 and past_finish >= 0.0:

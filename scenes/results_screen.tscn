@@ -48,6 +48,7 @@ theme_override_constants/v_separation = 8
 columns = 3
 
 [node name="Again" type="Button" parent="Centre/Panel/Rows"]
+theme_type_variation = &"MainButton"
 custom_minimum_size = Vector2(280, 54)
 layout_mode = 2
 size_flags_horizontal = 4

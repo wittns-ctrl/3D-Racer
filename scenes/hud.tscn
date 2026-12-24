@@ -113,22 +113,47 @@ script = ExtResource("2")
 
 [node name="PlacePanel" type="PanelContainer" parent="."]
 offset_left = 16.0
-offset_top = 50.0
+offset_top = 16.0
 offset_right = 196.0
-offset_bottom = 140.0
+offset_bottom = 170.0
 theme_override_styles/panel = SubResource("panel")
 
-[node name="Row" type="HBoxContainer" parent="PlacePanel"]
+[node name="Rows" type="VBoxContainer" parent="PlacePanel"]
+
+[node name="Row" type="HBoxContainer" parent="PlacePanel/Rows"]
 theme_override_constants/separation = 10
 
-[node name="Place" type="Label" parent="PlacePanel/Row"]
+[node name="Place" type="Label" parent="PlacePanel/Rows/Row"]
 text = "1st"
 label_settings = SubResource("place")
 
-[node name="Of" type="Label" parent="PlacePanel/Row"]
+[node name="Of" type="Label" parent="PlacePanel/Rows/Row"]
 size_flags_vertical = 8
 text = "of 4"
 label_settings = SubResource("small")
+
+[node name="Gaps" type="GridContainer" parent="PlacePanel/Rows"]
+theme_override_constants/h_separation = 16
+columns = 2
+
+[node name="AheadName" type="Label" parent="PlacePanel/Rows/Gaps"]
+text = "Ahead"
+label_settings = SubResource("small")
+
+[node name="Ahead" type="Label" parent="PlacePanel/Rows/Gaps"]
+size_flags_horizontal = 3
+text = "-"
+label_settings = SubResource("small")
+horizontal_alignment = 2
+
+[node name="BehindName" type="Label" parent="PlacePanel/Rows/Gaps"]
+text = "Behind"
+label_settings = SubResource("small")
+
+[node name="Behind" type="Label" parent="PlacePanel/Rows/Gaps"]
+text = "-"
+label_settings = SubResource("small")
+horizontal_alignment = 2
 
 [node name="MiniMap" type="Control" parent="."]
 custom_minimum_size = Vector2(170, 270)

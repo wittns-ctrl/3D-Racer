@@ -35,7 +35,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scenes/tracks/`: one scene per big circuit: its model, route, start line and speed
 - `scripts/`: one script per behaviour
 - `resources/cars/`: one file per car (`CarSpec`): model, speed, grip, size, camera
-  places. `car_list.gd` lists them for the menu
+  places. `car_list.gd` lists them for the menu, with the ranges for the menu's bars
+- `resources/tracks/`: each track's route (Curve3D), used by its scene and the menu's map
+- `resources/ui_theme.tres`: how every button looks. `MainButton` is the red one
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
 - `materials/track/`: road, curbs, barriers and grass
@@ -91,6 +93,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Godot's own `ui_accept` and `ui_cancel` have no gamepad buttons, so the Input Map adds
   A and B to them for the menus.
 - Low and Medium limit the 3D view to 720 lines, so fullscreen stays fast.
+- The menu has four pages: home, car, track and race. `main_menu.gd` shows one at a time.
+- Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - Side offsets on the track are positive to the right.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets

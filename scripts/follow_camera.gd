@@ -1,3 +1,4 @@
+class_name FollowCamera
 extends Camera3D
 ## Shows the car from different places: from behind, from the driver's seat, and
 ## from the bonnet and bumper. Press C, or X on a gamepad, for the next view.
