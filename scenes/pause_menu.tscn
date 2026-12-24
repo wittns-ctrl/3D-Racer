@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/settings_screen.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://scenes/controls_screen.tscn" id="controls"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 40.0
@@ -63,6 +65,18 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Restart"
 
+[node name="Settings" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="Controls" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Controls"
+
 [node name="Menu" type="Button" parent="Shade/Centre/Panel/Rows"]
 custom_minimum_size = Vector2(280, 54)
 layout_mode = 2
@@ -103,3 +117,7 @@ custom_minimum_size = Vector2(280, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Yes"
+
+[node name="SettingsScreen" parent="." instance=ExtResource("settings")]
+
+[node name="ControlsScreen" parent="." instance=ExtResource("controls")]

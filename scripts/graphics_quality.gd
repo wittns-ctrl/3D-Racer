@@ -12,6 +12,9 @@ enum Quality { LOW, MEDIUM, HIGH }
 
 ## How long the name of the new quality stays on screen, in seconds.
 const NOTICE_TIME: float = 2.0
+## Low and Medium never draw the 3D view with more lines than this. Without a
+## limit, fullscreen would be much slower than a small window.
+const MOST_LINES: float = 720.0
 
 var quality: Quality
 
@@ -24,10 +27,12 @@ var quality: Quality
 
 
 func _ready() -> void:
+	add_to_group("graphics")
 	_fps_label.visible = show_fps
 	_notice_label.hide()
 	_notice_timer.timeout.connect(_notice_label.hide)
 	_fps_timer.timeout.connect(_update_fps)
+	get_viewport().size_changed.connect(_update_resolution)
 	# Wait until the whole map is loaded, so the grass exists.
 	set_quality.call_deferred(GameSettings.graphics as Quality)
 
@@ -49,21 +54,21 @@ func set_quality(new_quality: Quality) -> void:
 	# most expensive effects here. Grass and shadows cost much less.
 	match quality:
 		Quality.LOW:
-			_set_resolution(0.85)
+			_update_resolution()
 			_environment.ssao_enabled = false
 			_environment.glow_enabled = false
 			_environment.ssr_enabled = false
 			_set_shadows(2048, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 			_set_grass(0.35, 35.0)
 		Quality.MEDIUM:
-			_set_resolution(0.85)
+			_update_resolution()
 			_environment.ssao_enabled = true
 			_environment.glow_enabled = false
 			_environment.ssr_enabled = false
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
 			_set_grass(0.6, 50.0)
 		Quality.HIGH:
-			_set_resolution(1.0)
+			_update_resolution()
 			_environment.ssao_enabled = true
 			_environment.glow_enabled = true
 			_environment.ssr_enabled = true
@@ -86,10 +91,12 @@ func choose_quality(new_quality: Quality) -> void:
 	_update_fps()
 
 
-## Below 1.0, the 3D view is drawn smaller and stretched back up to size.
-func _set_resolution(scale_3d: float) -> void:
+## Below 1.0, the 3D view is drawn smaller and stretched back up to size. The
+## menus and the race display always stay sharp.
+func _update_resolution() -> void:
 	var viewport := get_viewport()
-	viewport.scaling_3d_scale = scale_3d
+	var lines := float(get_window().size.y)
+	viewport.scaling_3d_scale = 1.0 if quality == Quality.HIGH else minf(0.85, MOST_LINES / lines)
 	# FXAA is a cheap way to smooth jagged edges.
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 

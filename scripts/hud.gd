@@ -28,6 +28,7 @@ const GO_TIME: float = 1.0
 @onready var _place_label: Label = $PlacePanel/Row/Place
 @onready var _of_label: Label = $PlacePanel/Row/Of
 @onready var _wrong_way: Control = $WrongWay
+@onready var _wrong_way_help: Label = $WrongWay/Rows/Help
 @onready var _map: MiniMap = $MiniMap
 
 
@@ -72,6 +73,8 @@ func _show_race() -> void:
 	_place_label.text = TextFormat.place(race.get_player_place())
 	_of_label.text = "of %d" % race.standings.size()
 	_current_label.text = TextFormat.time(race.get_player_time())
+	if race.is_wrong_way and not _wrong_way.visible:
+		_wrong_way_help.text = "Press %s to turn round" % Controls.get_hint(&"reset_car")
 	_wrong_way.visible = race.is_wrong_way
 	if car.has_finished:
 		_lap_label.text = "Finished"

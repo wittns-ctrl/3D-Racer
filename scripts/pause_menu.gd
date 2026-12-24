@@ -13,6 +13,8 @@ extends CanvasLayer
 @onready var _yes_button: Button = $Shade/Centre/Panel/Confirm/Yes
 @onready var _resume_button: Button = $Shade/Centre/Panel/Rows/Resume
 @onready var _restart_button: Button = $Shade/Centre/Panel/Rows/Restart
+@onready var _settings_button: Button = $Shade/Centre/Panel/Rows/Settings
+@onready var _controls_button: Button = $Shade/Centre/Panel/Rows/Controls
 @onready var _menu_button: Button = $Shade/Centre/Panel/Rows/Menu
 @onready var _quit_button: Button = $Shade/Centre/Panel/Rows/Quit
 
@@ -27,10 +29,22 @@ func _ready() -> void:
 	hide()
 	_resume_button.pressed.connect(_set_paused.bind(false))
 	_restart_button.pressed.connect(_ask.bind(_restart_button, "Restart the race?", _restart))
+	_settings_button.pressed.connect(_open.bind($SettingsScreen, _settings_button))
+	_controls_button.pressed.connect(_open.bind($ControlsScreen, _controls_button))
 	_menu_button.pressed.connect(_ask.bind(_menu_button, "Leave the race?", _go_to_menu))
 	_quit_button.pressed.connect(_ask.bind(_quit_button, "Quit the game?", _quit))
 	_no_button.pressed.connect(_go_back)
 	_yes_button.pressed.connect(func() -> void: _after_yes.call())
+
+
+## Shows another screen instead of this menu, until it is closed. The screens are
+## children of this node, so they get Esc first.
+func _open(screen: CanvasLayer, button: Button) -> void:
+	$Shade.hide()
+	screen.open()
+	await screen.closed
+	$Shade.show()
+	button.grab_focus()
 
 
 func _input(event: InputEvent) -> void:

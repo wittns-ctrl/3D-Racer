@@ -16,7 +16,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - GDScript only, with static types. Tabs for indentation.
 - Put tunable values in `@export` variables with a `##` comment, so they show
   up in the Inspector with a tooltip.
-- Read input through Input Map actions, never through hard-coded keys.
+- Read input through Input Map actions, never through hard-coded keys. Players can
+  change them: add new driving actions to `Controls.NAMES`, and get the name of a key
+  for messages from `Controls.get_hint()`.
 - Keep scenes small and reusable, and keep code simple and readable.
 - Never change global Git settings. Models, textures and audio go through LFS.
 - Commit `.uid` and `.import` files. Never commit `.godot/`.
@@ -28,6 +30,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scenes/`: `main_menu` (the game starts here), `main` (the race), `circuit`
   (track and ground, shared by the menu and the race), `test_area` (grid floor with ramps and
   cones), `daylight`, `hud`, `pause_menu`, `results_screen`,
+  `settings_screen`, `controls_screen` (both opened from the main and pause menus),
   `car`, `opponent` (inherits `car`), `cone`, `ramp`
 - `scenes/tracks/`: one scene per big circuit: its model, route, start line and speed
 - `scripts/`: one script per behaviour
@@ -85,12 +88,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
 - In a race the HUD's big clock is the race time since GO. The lap time is below it.
+- Godot's own `ui_accept` and `ui_cancel` have no gamepad buttons, so the Input Map adds
+  A and B to them for the menus.
+- Low and Medium limit the 3D view to 720 lines, so fullscreen stays fast.
 - Side offsets on the track are positive to the right.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
   `has_finished` on the player's car, which then brakes by itself.
-- `GameSettings` holds the laps, difficulty and graphics chosen in the menu, and
-  saves them in `user://settings.cfg`. Difficulty is added to each opponent's `pace`.
+- `GameSettings` holds the race choices, graphics, volume and fullscreen, and
+  saves them in `user://settings.cfg`. `Controls` saves the keys in `user://controls.cfg`. Difficulty is added to each opponent's `pace`.
 - Maps without a Race node
   leave `race` empty on the Hud, which hides the countdown, place and map.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).

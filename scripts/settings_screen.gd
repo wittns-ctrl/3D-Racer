@@ -1,0 +1,72 @@
+extends CanvasLayer
+## Volume, fullscreen and graphics.
+## Used by the main menu and the pause menu: call open(), then wait for closed.
+
+signal closed
+
+## Seconds of engine sound played after moving the slider, to hear the volume.
+const SAMPLE_TIME: float = 0.6
+
+## Holds the graphics settings. See graphics_quality.gd.
+var _daylight: Node
+
+@onready var _volume: HSlider = $Shade/Centre/Panel/Rows/Volume/Slider
+@onready var _volume_label: Label = $Shade/Centre/Panel/Rows/Volume/Percent
+@onready var _fullscreen: ChoiceButton = $Shade/Centre/Panel/Rows/Fullscreen
+@onready var _graphics: ChoiceButton = $Shade/Centre/Panel/Rows/Graphics
+@onready var _back_button: Button = $Shade/Centre/Panel/Rows/Back
+@onready var _sample: AudioStreamPlayer = $Sample
+@onready var _sample_timer: Timer = $SampleTimer
+
+
+func _ready() -> void:
+	hide()
+	_daylight = get_tree().get_first_node_in_group("graphics")
+	_volume.value_changed.connect(_on_volume_changed)
+	_fullscreen.chosen.connect(_on_fullscreen_chosen)
+	_graphics.chosen.connect(_daylight.choose_quality)
+	# F1, F2 and F3 work here too.
+	_daylight.quality_chosen.connect(_graphics.show_choice)
+	_back_button.pressed.connect(close)
+	_sample_timer.timeout.connect(_sample.stop)
+
+
+func open() -> void:
+	_volume.set_value_no_signal(GameSettings.volume)
+	_show_volume()
+	_fullscreen.show_choice(int(GameSettings.fullscreen))
+	_graphics.show_choice(GameSettings.graphics)
+	show()
+	_volume.grab_focus()
+
+
+func close() -> void:
+	_sample.stop()
+	GameSettings.save()
+	hide()
+	closed.emit()
+
+
+func _input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		close()
+		get_viewport().set_input_as_handled()
+
+
+func _show_volume() -> void:
+	_volume_label.text = "%d%%" % GameSettings.volume
+
+
+func _on_volume_changed(value: float) -> void:
+	GameSettings.volume = roundi(value)
+	GameSettings.apply_volume()
+	_show_volume()
+	if not _sample.playing:
+		_sample.play()
+	_sample_timer.start(SAMPLE_TIME)
+
+
+func _on_fullscreen_chosen(index: int) -> void:
+	GameSettings.fullscreen = index == 1
+	GameSettings.apply_fullscreen()
+	GameSettings.save()

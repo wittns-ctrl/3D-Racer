@@ -1,5 +1,5 @@
 extends Node3D
-## The first screen of the game. Choose the race and the graphics, then start.
+## The first screen of the game. Choose the race, then start.
 
 ## How far the camera swings to each side.
 @export_range(0.0, 90.0, 1.0, "suffix:°") var camera_swing: float = 22.0
@@ -13,14 +13,14 @@ var _start_angle: float
 
 @onready var _car_place: Transform3D = $Car.transform
 @onready var _car: Car = $Car
-@onready var _daylight: Node3D = $Daylight
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _race_button: Button = $Ui/Panel/Rows/Race
 @onready var _car_choice: ChoiceButton = $Ui/Panel/Rows/Car
 @onready var _track_choice: ChoiceButton = $Ui/Panel/Rows/Track
 @onready var _laps: ChoiceButton = $Ui/Panel/Rows/Laps
 @onready var _difficulty: ChoiceButton = $Ui/Panel/Rows/Difficulty
-@onready var _graphics: ChoiceButton = $Ui/Panel/Rows/Graphics
+@onready var _settings_button: Button = $Ui/Panel/Rows/Settings
+@onready var _controls_button: Button = $Ui/Panel/Rows/Controls
 @onready var _quit_button: Button = $Ui/Panel/Rows/Quit
 
 
@@ -36,12 +36,10 @@ func _ready() -> void:
 	_track_choice.chosen.connect(_on_track_chosen)
 	_laps.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
 	_difficulty.show_choice(GameSettings.difficulty)
-	_graphics.show_choice(GameSettings.graphics)
 	_laps.chosen.connect(_on_laps_chosen)
 	_difficulty.chosen.connect(_on_difficulty_chosen)
-	_graphics.chosen.connect(_daylight.choose_quality)
-	# F1, F2 and F3 work here too.
-	_daylight.quality_chosen.connect(_graphics.show_choice)
+	_settings_button.pressed.connect(_open.bind($SettingsScreen, _settings_button))
+	_controls_button.pressed.connect(_open.bind($ControlsScreen, _controls_button))
 
 	_race_button.pressed.connect(_start_race)
 	_quit_button.pressed.connect(_quit)
@@ -52,6 +50,15 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	var swing := sin(_time * TAU / swing_time) * deg_to_rad(camera_swing)
 	_camera_pivot.rotation.y = _start_angle + swing
+
+
+## Shows another screen instead of the menu, until it is closed.
+func _open(screen: CanvasLayer, button: Button) -> void:
+	$Ui.hide()
+	screen.open()
+	await screen.closed
+	$Ui.show()
+	button.grab_focus()
 
 
 ## Parks the chosen car at the start line.
