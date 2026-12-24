@@ -8,6 +8,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   engine and crash sounds, slippery grass, a pause menu, three opponents, a race
   with countdown, places, laps, results and a map, a main menu, and the first
   test area.
+- Done: nine cars, six tracks and five camera views.
 - Later, only when asked: more tracks and cars.
 
 ## Rules
@@ -28,6 +29,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   (track and ground, shared by the menu and the race), `test_area` (grid floor with ramps and
   cones), `daylight`, `hud`, `pause_menu`, `results_screen`,
   `car`, `opponent` (inherits `car`), `cone`, `ramp`
+- `scenes/tracks/`: one scene per big circuit: its model, route, start line and speed
 - `scripts/`: one script per behaviour
 - `resources/cars/`: one file per car (`CarSpec`): model, speed, grip, size, camera
   places. `car_list.gd` lists them for the menu
@@ -58,7 +60,17 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   it. The Sun is aligned with the sun in the HDRI, so if you turn one, turn both.
 - `scripts/track.gd` builds the whole circuit from the Track node's path, in the
   editor and in the game. Never save its generated children into the scene.
-- The road surface is at height 0, and the grass is drawn 3 cm lower.
+- `track.gd` builds the home circuit. The others are `ModelTrack` scenes: a model
+  and a route (Curve3D along the middle of the road, with heights). `track_list.gd`
+  lists them, and `race_scene.gd` swaps in the chosen one and fills the grid.
+- Track models have parts named Road_, Ground_, Solid_, Decal_ and Decor_.
+  `track_import.gd` gives the first three collision, and puts Road parts in the
+  `road_surface` group, which is how wheels know road from grass there.
+- Tracks can raise the top speed (`speed_boost`) and make rivals more careful
+  (`rival_corner_grip`, `rival_braking`). Rivals also slow down for hilltops.
+- A car that jumps more than 150 m along the lap took a shortcut: `race.gd` puts it
+  back after 2 seconds. Tests that move cars must switch off Race first.
+- On the home circuit, the road surface is at height 0, and the grass is drawn 3 cm lower.
 - PNGs made with ImageMagick can carry a gAMA tag that makes Godot change their
   values. Remove it from normal and roughness maps.
 - `Track.is_on_road()` tells road from grass. `car.gd` uses it to lower the grip.
@@ -81,7 +93,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).
 - `crash_sound.gd` reacts to sudden speed changes while the car's body touches
   something. The crash and scrape sounds were generated for this project.
-- The best lap is saved in `user://best_lap.cfg`. Run tests that drive laps with
+- The best lap of each track is saved in `user://best_lap.cfg`. Run tests that drive laps with
   `XDG_DATA_HOME` set to a temporary folder, so they don't overwrite it.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each

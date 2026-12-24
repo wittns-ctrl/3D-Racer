@@ -12,6 +12,16 @@ extends Path3D
 ## Where the start line is, measured along the path from its first point.
 @export_range(0.0, 200.0, 1.0, "suffix:m") var start_line: float = 40.0
 
+@export_group("Speed")
+## Cars reach this many times their usual top speed here. For long tracks.
+@export_range(1.0, 2.5, 0.05) var speed_boost: float = 1.0
+## Sideways grip the opponents trust in corners here. 0 = their own setting.
+@export_range(0.0, 30.0, 0.5, "suffix:m/s²") var rival_corner_grip: float = 0.0
+## How hard the opponents expect to brake here. 0 = their own setting.
+@export_range(0.0, 15.0, 0.5, "suffix:m/s²") var rival_braking: float = 0.0
+## Cars that fall below this height are put back on the road.
+@export var fall_limit: float = -10.0
+
 @export_group("Curbs")
 @export_range(0.2, 2.0, 0.1, "suffix:m") var curb_width: float = 1.0
 @export_range(0.0, 0.15, 0.01, "suffix:m") var curb_height: float = 0.05
@@ -31,8 +41,6 @@ extends Path3D
 @export_range(1.0, 40.0, 1.0, "suffix:m") var grass_reach: float = 16.0
 @export var grass_material: ShaderMaterial
 
-## Distance between road slices.
-const STEP: float = 2.0
 const POST_SPACING: int = 2
 const GRASS_CHUNK: int = 12
 const GRASS_CELL: float = 0.5
@@ -90,11 +98,28 @@ func get_spot(along: float, side_offset: float) -> Vector3:
 	return to_global(here.lerp(_beside(slice + 1, side_offset, 0.0), place - floorf(place)))
 
 
+## Where a car starts. Place 0 is the front of the grid.
+func get_grid_place(place: int) -> Transform3D:
+	if _points.is_empty():
+		_measure()
+	var along := start_line - 4.0 - 6.0 * place
+	var slice := posmod(int(along / _slice_length), _points.size())
+	var side := -2.5 if place % 2 == 0 else 2.5
+	var forward := _rights[slice].cross(Vector3.DOWN)
+	var spot := _beside(slice, side, 0.35)
+	return Transform3D(Basis(Vector3.UP, atan2(forward.x, forward.z)), spot)
+
+
 ## The best way round, for opponents to follow. Worked out once, when first used.
 func get_racing_line() -> RacingLine:
 	if _racing_line == null:
 		_racing_line = RacingLine.new(_points, _rights, _slice_length, road_width / 2.0 - 1.4)
 	return _racing_line
+
+
+## True if this wheel is on the asphalt or the curbs.
+func is_wheel_on_road(wheel: VehicleWheel3D) -> bool:
+	return is_on_road(wheel.get_contact_point())
 
 
 ## True on the asphalt and the curbs, false on the grass.
@@ -147,9 +172,14 @@ func _queue_rebuild() -> void:
 	build()
 
 
+## Distance between road slices.
+func _get_step() -> float:
+	return 2.0
+
+
 func _measure() -> void:
 	var length := curve.get_baked_length()
-	var count := int(length / STEP)
+	var count := int(length / _get_step())
 	_slice_length = length / count
 	_points.resize(count)
 	_rights.resize(count)

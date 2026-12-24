@@ -11,6 +11,8 @@ const ROUNDS: int = 50
 var offsets: PackedFloat32Array
 ## How tightly the line turns at each slice (1 / radius).
 var bends: PackedFloat32Array
+## How sharply the road drops away over a hilltop at each slice (1 / radius).
+var crests: PackedFloat32Array
 var slice_length: float
 
 
@@ -20,6 +22,7 @@ func _init(points: PackedVector3Array, rights: PackedVector3Array,
 	var count := points.size()
 	offsets.resize(count)
 	bends.resize(count)
+	crests.resize(count)
 	var line := points.duplicate()
 	for gap in PASSES:
 		for n in ROUNDS:
@@ -34,6 +37,11 @@ func _init(points: PackedVector3Array, rights: PackedVector3Array,
 	for i in count:
 		var before := line[i] - line[i - 3]
 		var after := line[(i + 3) % count] - line[i]
+		var climb := before.y / before.length() - after.y / after.length()
+		crests[i] = maxf(climb / ((before.length() + after.length()) / 2.0), 0.0)
+		# Going over a hill is not a corner.
+		before.y = 0.0
+		after.y = 0.0
 		bends[i] = before.angle_to(after) / ((before.length() + after.length()) / 2.0)
 
 

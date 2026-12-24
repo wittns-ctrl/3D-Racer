@@ -29,6 +29,8 @@ const SIDE_ROOM: float = 2.6
 const BLIND_SPOT: float = 5.0
 ## Speed for squeezing round a stopped car, in m/s.
 const CREEP_SPEED: float = 3.0
+## How hard the road may drop away under the car, in m/s². Gravity is 9.8.
+const CREST_GRIP: float = 4.5
 ## How quickly the car moves across the road to pass, in m/s.
 const PASSING_SPEED: float = 4.5
 
@@ -59,6 +61,10 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	super()
+	if track.rival_corner_grip > 0.0:
+		corner_grip = track.rival_corner_grip
+	if track.rival_braking > 0.0:
+		expected_braking = track.rival_braking
 	_line = track.get_racing_line()
 	_plan_speeds()
 	_get_ready()
@@ -86,7 +92,9 @@ func _plan_speeds() -> void:
 	_speeds.resize(count)
 	for i in count:
 		var corner_speed := sqrt(corner_grip / maxf(_line.bends[i], 0.0001))
-		_speeds[i] = minf(corner_speed, top_speed / 3.6) * real_pace
+		# Any faster over a hilltop, and the car would take off.
+		var crest_speed := sqrt(CREST_GRIP / maxf(_line.crests[i], 0.0001))
+		_speeds[i] = minf(minf(corner_speed, crest_speed), top_speed / 3.6) * real_pace
 	# Go backwards from each corner. Twice, because the track is a loop.
 	for n in range(count * 2 - 1, -1, -1):
 		var next := _speeds[(n + 1) % count]
@@ -241,7 +249,7 @@ func _get_unstuck(along: float, speed: float, delta: float) -> bool:
 
 	if global_basis.y.y < 0.5 or _times_stuck >= 2:
 		if _is_clear(track.get_spot(along, 0.0)):
-			_put_on_road(along)
+			put_on_road(along)
 	else:
 		_times_stuck += 1
 		_reverse_left = 1.3
@@ -256,11 +264,8 @@ func _is_clear(spot: Vector3) -> bool:
 	return true
 
 
-func _put_on_road(along: float) -> void:
-	var spot := track.get_spot(along, 0.0)
-	var forward := track.get_spot(along + 2.0, 0.0) - spot
-	var facing := Basis(Vector3.UP, atan2(forward.x, forward.z))
-	_place_car(Transform3D(facing, spot + Vector3.UP * 0.3))
+func put_on_road(along: float) -> void:
+	super(along)
 	_dodge = -_line.get_offset(along)
 	_stuck_time = 0.0
 	_times_stuck = 0

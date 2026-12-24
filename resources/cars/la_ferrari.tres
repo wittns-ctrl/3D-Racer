@@ -16,4 +16,4 @@ rear_grip = 2.3
 engine_pitch = 1.0
 bumper_view = Vector3(0, 0.5, 2.56)
 cockpit_view = Vector3(0.37, 0.97, 0)
-bonnet_view = Vector3(0, 0.98, 0.85)
+bonnet_view = Vector3(0, 1.02, 1.3)

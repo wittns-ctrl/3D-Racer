@@ -28,7 +28,7 @@ const GO_TIME: float = 1.0
 
 
 func _ready() -> void:
-	_speedometer.car = car
+	_speedometer.show_car(car)
 	_message.hide()
 	_message_timer.timeout.connect(_message.hide)
 	_lap_panel.visible = lap_timer != null

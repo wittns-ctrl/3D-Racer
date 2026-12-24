@@ -88,6 +88,7 @@ const MOUNT_ABOVE_WHEEL: float = 0.2011
 const USUAL_LENGTH: float = 4.67
 
 var _start_transform: Transform3D
+var _steering_top_speed: float
 
 @onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
 @onready var _rear_wheels: Array[VehicleWheel3D] = [$WheelRearLeft, $WheelRearRight]
@@ -103,13 +104,21 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_start_transform = global_transform
+	# Steering depends on the car's own top speed, not on the track's boost.
+	_steering_top_speed = top_speed
+	if track != null:
+		top_speed *= track.speed_boost
+		fall_limit = track.fall_limit
 	add_to_group("restartable")
 	add_to_group("cars")
 
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < fall_limit:
-		_place_car(_start_transform)
+		if track != null:
+			put_on_road(track.get_along(global_position))
+		else:
+			_place_car(_start_transform)
 
 	_read_controls(delta)
 	if has_finished:
@@ -209,6 +218,14 @@ func reset_upright() -> void:
 	_place_car(Transform3D(Basis(Vector3.UP, yaw), new_position))
 
 
+## Puts the car in the middle of the road, this far along it, facing forwards.
+func put_on_road(along: float) -> void:
+	var spot := track.get_spot(along, 0.0)
+	var forward := track.get_spot(along + 2.0, 0.0) - spot
+	var facing := Basis(Vector3.UP, atan2(forward.x, forward.z))
+	_place_car(Transform3D(facing, spot + Vector3.UP * 0.3))
+
+
 func _place_car(new_transform: Transform3D) -> void:
 	global_transform = new_transform
 	linear_velocity = Vector3.ZERO
@@ -224,7 +241,7 @@ func _update_steering(delta: float) -> void:
 
 ## How far the front wheels can turn at the current speed, in radians.
 func get_max_steering_angle() -> float:
-	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / top_speed, 0.0, 1.0)
+	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / _steering_top_speed, 0.0, 1.0)
 	# sqrt() makes the steering calm down early, at medium speed.
 	return deg_to_rad(lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio)))
 
@@ -276,7 +293,7 @@ func _update_grass() -> void:
 		return
 	var wheels_on_grass := 0
 	for wheel: VehicleWheel3D in _front_wheels + _rear_wheels:
-		if wheel.is_in_contact() and not track.is_on_road(wheel.get_contact_point()):
+		if wheel.is_in_contact() and not track.is_wheel_on_road(wheel):
 			wheel.wheel_friction_slip *= grass_grip
 			wheel.brake *= grass_grip
 			wheels_on_grass += 1

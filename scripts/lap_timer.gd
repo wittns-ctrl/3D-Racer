@@ -94,20 +94,28 @@ func _cross_line(time_since_line: float) -> void:
 	_next_checkpoint = 1
 
 
+## Every track has its own part of the file.
+func _get_section() -> String:
+	return "best" if GameSettings.track == 0 else TrackList.NAMES[GameSettings.track]
+
+
 func _load_best() -> void:
 	var file := ConfigFile.new()
 	if file.load(SAVE_PATH) != OK:
 		return
 	# A best lap means nothing if the track has been changed since.
-	var saved_length: float = file.get_value("best", "track_length", 0.0)
+	var section := _get_section()
+	var saved_length: float = file.get_value(section, "track_length", 0.0)
 	if absf(saved_length - track.get_lap_length()) < 1.0:
-		best_time = file.get_value("best", "time", 0.0)
+		best_time = file.get_value(section, "time", 0.0)
 
 
 func _save_best() -> void:
 	var file := ConfigFile.new()
-	file.set_value("best", "time", best_time)
-	file.set_value("best", "track_length", track.get_lap_length())
+	# Read the file first, to keep the best laps of the other tracks.
+	file.load(SAVE_PATH)
+	file.set_value(_get_section(), "time", best_time)
+	file.set_value(_get_section(), "track_length", track.get_lap_length())
 	var error := file.save(SAVE_PATH)
 	if error != OK:
 		push_warning("Could not save the best lap: %s" % error_string(error))

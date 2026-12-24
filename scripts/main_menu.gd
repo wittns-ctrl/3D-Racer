@@ -17,6 +17,7 @@ var _start_angle: float
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _race_button: Button = $Ui/Panel/Rows/Race
 @onready var _car_choice: ChoiceButton = $Ui/Panel/Rows/Car
+@onready var _track_choice: ChoiceButton = $Ui/Panel/Rows/Track
 @onready var _laps: ChoiceButton = $Ui/Panel/Rows/Laps
 @onready var _difficulty: ChoiceButton = $Ui/Panel/Rows/Difficulty
 @onready var _graphics: ChoiceButton = $Ui/Panel/Rows/Graphics
@@ -30,6 +31,9 @@ func _ready() -> void:
 	_show_car()
 	_start_angle = _camera_pivot.rotation.y
 
+	_track_choice.choices = PackedStringArray(TrackList.NAMES)
+	_track_choice.show_choice(GameSettings.track)
+	_track_choice.chosen.connect(_on_track_chosen)
 	_laps.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
 	_difficulty.show_choice(GameSettings.difficulty)
 	_graphics.show_choice(GameSettings.graphics)
@@ -66,6 +70,11 @@ func _on_car_chosen(index: int) -> void:
 	GameSettings.car = index
 	GameSettings.save()
 	_show_car()
+
+
+func _on_track_chosen(index: int) -> void:
+	GameSettings.track = index
+	GameSettings.save()
 
 
 func _on_laps_chosen(index: int) -> void:

@@ -19,6 +19,14 @@ var car: Car
 var _shown_speed: float = 0.0
 
 
+## Faster cars get a dial with bigger numbers.
+func show_car(new_car: Car) -> void:
+	car = new_car
+	if car.top_speed > dial_max:
+		number_spacing = 40.0
+		dial_max = ceilf(car.top_speed * 1.1 / number_spacing) * number_spacing
+
+
 func _process(delta: float) -> void:
 	if car == null:
 		return

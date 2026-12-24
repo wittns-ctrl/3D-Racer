@@ -13,6 +13,12 @@ signal player_finished
 @export_range(0.0, 5.0, 0.1, "suffix:s") var countdown_delay: float = 1.0
 
 
+## A bigger jump along the track than this means the car took a shortcut.
+const LONGEST_JUMP: float = 150.0
+## Seconds before a car that took a shortcut is put back where it left the track.
+const SHORTCUT_TIME: float = 2.0
+
+
 ## What the race knows about one car.
 class Racer:
 	var car: Car
@@ -20,6 +26,8 @@ class Racer:
 	## backwards takes metres away, so it can't be used to cheat.
 	var distance: float = 0.0
 	var last_along: float = 0.0
+	## Seconds spent on a part of the track it should not have reached yet.
+	var shortcut_time: float = 0.0
 	## Race time at the finish, or 0.0 while still racing.
 	var finish_time: float = 0.0
 
@@ -55,6 +63,7 @@ func restart() -> void:
 		racer.car.held = true
 		racer.car.has_finished = false
 		racer.finish_time = 0.0
+		racer.shortcut_time = 0.0
 		# Read where it starts from, as the car may not have been put back yet.
 		racer.last_along = track.get_along(racer.car.get_start_position())
 		var lap := track.get_lap_length()
@@ -94,6 +103,13 @@ func _follow(racer: Racer, delta: float) -> void:
 	var lap := track.get_lap_length()
 	var along := track.get_along(racer.car.global_position)
 	var step := wrapf(along - racer.last_along, -lap / 2.0, lap / 2.0)
+	if absf(step) > LONGEST_JUMP:
+		racer.shortcut_time += delta
+		if racer.shortcut_time > SHORTCUT_TIME:
+			racer.shortcut_time = 0.0
+			racer.car.put_on_road(racer.last_along)
+		return
+	racer.shortcut_time = 0.0
 	racer.last_along = along
 	racer.distance += step
 

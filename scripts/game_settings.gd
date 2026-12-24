@@ -20,6 +20,8 @@ static var laps: int = 3
 static var difficulty: Difficulty = Difficulty.NORMAL
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
 static var graphics: int = 0
+## A place in TrackList.
+static var track: int = 0
 ## A place in CarList.
 static var car: int = 0
 ## A view from follow_camera.gd.
@@ -41,6 +43,7 @@ static func _static_init() -> void:
 	difficulty = clampi(int(file.get_value("race", "difficulty", difficulty)), 0, 2) as Difficulty
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
+	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
 	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.PATHS.size() - 1)
 
 
@@ -65,6 +68,7 @@ static func save() -> void:
 	file.set_value("race", "difficulty", difficulty)
 	file.set_value("display", "graphics", graphics)
 	file.set_value("display", "camera_view", camera_view)
+	file.set_value("race", "track", track)
 	file.set_value("race", "car", car)
 	var error := file.save(SAVE_PATH)
 	if error != OK:

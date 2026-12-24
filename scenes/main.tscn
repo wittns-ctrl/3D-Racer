@@ -10,8 +10,11 @@
 [ext_resource type="PackedScene" path="res://scenes/opponent.tscn" id="opponent"]
 [ext_resource type="Script" path="res://scripts/race.gd" id="race"]
 [ext_resource type="PackedScene" path="res://scenes/results_screen.tscn" id="results"]
+[ext_resource type="Script" path="res://scripts/race_scene.gd" id="race_scene"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" node_paths=PackedStringArray("grid")]
+script = ExtResource("race_scene")
+grid = [NodePath("Rival1"), NodePath("Rival2"), NodePath("Rival3"), NodePath("Car")]
 
 [node name="Daylight" parent="." instance=ExtResource("1")]
 

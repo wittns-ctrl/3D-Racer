@@ -58,6 +58,24 @@ the same license.
 The car makers' and sponsors' names and logos on these cars are trademarks of their
 owners. This project is not connected to or approved by any of them.
 
+## Tracks
+
+- **Monaco Coast** (`assets/tracks/monaco/`): "Asphalt 8 - Monaco/Azure Coast"
+  (https://sketchfab.com/3d-models/asphalt-8-monacoazure-coast-234669ebbee74b2c8d5f5e5e5c47b796)
+  by amogusstrikesback2, licensed under CC-BY-4.0 according to its page. The name
+  says it comes from the game Asphalt 8, so the original rights may belong to Gameloft.
+- **Nürburgring GP** (`nurburgring-gp-2016-layout.zip`), **Suzuka**
+  (`suzuka-circuit-2001-layout.zip`), **Silverstone**
+  (`silverstone-circuit-2024-layout.zip`) and **Spa 1992**
+  (`circuit-de-spa-francorchamps-1992-layout.zip`): the files name no author or
+  license. **Author and license unknown, to be confirmed.**
+
+**Changes made to all of these:** scaled to real size, split into blocks, textures
+made smaller, loose objects on the road removed, and the missing trees at Suzuka
+replaced with the ones from the Spa model.
+
+The circuits' and sponsors' names and logos are trademarks of their owners.
+
 ## Sky
 
 "German Town Street" by Alexander Scholten, from Poly Haven
