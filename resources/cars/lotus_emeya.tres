@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/lotus_emeya/lotus_emeya.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Lotus Emeya"
+model = ExtResource("2")
+map_color = Color(1, 0.72, 0.05, 1)
+engine_power = 4500.0
+top_speed = 126.0
+brake_strength = 58.0
+front_grip = 2.1
+rear_grip = 2.2
+engine_pitch = 1.12
+front_wheel = Vector3(0.8348, 0.3944, 1.5345)
+rear_wheel = Vector3(0.8349, 0.3944, -1.5345)
+front_radius = 0.3944
+rear_radius = 0.3944
+body_low = Vector3(-1.03, 0.1, -2.656)
+body_high = Vector3(1.03, 1.4, 2.472)
+bumper_view = Vector3(0, 0.55, 2.522)
+cockpit_view = Vector3(0.37, 1.17, 0)
+bonnet_view = Vector3(0, 1.18, 1.05)

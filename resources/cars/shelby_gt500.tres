@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/shelby_gt500/shelby_gt500.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Shelby GT500"
+model = ExtResource("2")
+map_color = Color(0.12, 0.35, 0.95, 1)
+engine_power = 4350.0
+top_speed = 130.0
+brake_strength = 57.0
+front_grip = 2.05
+rear_grip = 2.15
+engine_pitch = 0.88
+front_wheel = Vector3(0.8385, 0.35, 1.3752)
+rear_wheel = Vector3(0.81, 0.35, -1.3728)
+front_radius = 0.35
+rear_radius = 0.35
+body_low = Vector3(-1.03, 0.1, -2.492)
+body_high = Vector3(1.03, 1.382, 2.336)
+bumper_view = Vector3(0, 0.55, 2.386)
+cockpit_view = Vector3(0.37, 1.08, -0.2)
+bonnet_view = Vector3(0, 1.18, 0.7)

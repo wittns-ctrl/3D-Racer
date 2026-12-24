@@ -1,0 +1,5 @@
+Model Information (read from the downloaded file):
+* author:	vecarz (https://sketchfab.com/heynic)
+* license:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* source:	https://sketchfab.com/3d-models/mercedes-amg-gt3-evo-2020-wwwvecarzcom-39e77243109f4e5cb7134b6f31c8f619
+* title:	Mercedes AMG GT3 Evo 2020 | www.vecarz.com

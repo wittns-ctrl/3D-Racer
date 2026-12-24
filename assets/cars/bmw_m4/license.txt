@@ -1,0 +1,5 @@
+Model Information (read from the downloaded file):
+* author:	knitro_builds (https://sketchfab.com/knitro_builds)
+* license:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* source:	https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8
+* title:	BMW M4 Modified Widebody @knitro_builds

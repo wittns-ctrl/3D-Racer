@@ -3,6 +3,12 @@ extends VehicleBody3D
 ## A drivable car. The front of the car points towards +Z.
 ## Select the Car node and change these values in the Inspector.
 
+## Which car this is. Leave empty for the LaFerrari with the values below.
+## Otherwise the car's own file in resources/cars/ replaces some of them.
+@export var spec: CarSpec
+## Use the car chosen in the main menu.
+@export var chosen_in_menu: bool = false
+
 @export_group("Speed")
 ## Push from each of the two rear wheels, in newtons. Higher = faster acceleration.
 @export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
@@ -76,10 +82,23 @@ var brake_input: float = 0.0
 var steer_input: float = 0.0
 var handbrake_input: bool = false
 
+## Height of a wheel's mounting point above the middle of the wheel.
+const MOUNT_ABOVE_WHEEL: float = 0.2011
+## The size the car's resistance to turning over was measured for.
+const USUAL_LENGTH: float = 4.67
+
 var _start_transform: Transform3D
 
 @onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
 @onready var _rear_wheels: Array[VehicleWheel3D] = [$WheelRearLeft, $WheelRearRight]
+
+
+## Runs before the wheels and the model are set up, so they use the right car.
+func _enter_tree() -> void:
+	if chosen_in_menu:
+		spec = CarList.get_car(GameSettings.car)
+	if spec != null:
+		_apply_spec()
 
 
 func _ready() -> void:
@@ -98,6 +117,51 @@ func _physics_process(delta: float) -> void:
 	_update_steering(delta)
 	_update_engine_and_brakes()
 	_update_grass()
+
+
+func _apply_spec() -> void:
+	map_color = spec.map_color
+	engine_power = spec.engine_power
+	top_speed = spec.top_speed
+	brake_strength = spec.brake_strength
+	front_grip = spec.front_grip
+	rear_grip = spec.rear_grip
+	if spec.model.resource_path == CarModel.LA_FERRARI:
+		# car.tscn is already the right shape for this one.
+		return
+	_place_wheel($WheelFrontLeft, spec.front_wheel, spec.front_radius, 1.0)
+	_place_wheel($WheelFrontRight, spec.front_wheel, spec.front_radius, -1.0)
+	_place_wheel($WheelRearLeft, spec.rear_wheel, spec.rear_radius, 1.0)
+	_place_wheel($WheelRearRight, spec.rear_wheel, spec.rear_radius, -1.0)
+	_shape_body(spec.body_low, spec.body_high)
+
+
+func _place_wheel(wheel: VehicleWheel3D, middle: Vector3, radius: float, side: float) -> void:
+	wheel.position = Vector3(middle.x * side, radius + MOUNT_ABOVE_WHEEL, middle.z)
+	wheel.wheel_radius = radius
+
+
+## Stretches the crash shapes to the size of this car.
+func _shape_body(low: Vector3, high: Vector3) -> void:
+	var body := $BodyCollision as CollisionShape3D
+	var cabin := $CabinCollision as CollisionShape3D
+	body.shape = _stretch(body.shape, Vector3(-0.98, 0.375, -2.15), Vector3(0.98, 0.8, 2.52),
+			Vector3(low.x, 0.375, low.z), Vector3(high.x, 0.8, high.z))
+	cabin.shape = _stretch(cabin.shape, Vector3(-0.72, 0.75, -1.6), Vector3(0.72, 1.15, 1.35),
+			Vector3(low.x * 0.73, 0.75, low.z * 0.74), Vector3(high.x * 0.73, high.y, high.z * 0.45))
+	var length := (high.z - low.z) / USUAL_LENGTH
+	inertia = Vector3(1774.0 * length * length, 1513.0 * length * length, 778.0)
+
+
+func _stretch(shape: Shape3D, from_low: Vector3, from_high: Vector3,
+		to_low: Vector3, to_high: Vector3) -> ConvexPolygonShape3D:
+	var points := (shape as ConvexPolygonShape3D).points
+	for i in points.size():
+		var place := (points[i] - from_low) / (from_high - from_low)
+		points[i] = to_low + place * (to_high - to_low)
+	var stretched := ConvexPolygonShape3D.new()
+	stretched.points = points
+	return stretched
 
 
 ## Reads the player's keyboard or gamepad. Opponents have their own version.

@@ -5,6 +5,8 @@ extends Car
 ## round other cars.
 
 @export_group("Opponent")
+## 0, 1 or 2. Each rival drives a different car.
+@export_range(0, 2, 1) var rival_number: int = 0
 ## How fast this driver is. 1 = very fast, 0.8 = easy to beat. The difficulty
 ## chosen in the main menu makes everyone a little faster or slower.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.95
@@ -15,7 +17,7 @@ extends Car
 ## How hard this driver expects to brake. Lower = brakes earlier.
 @export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 9.0
 
-const WHEELBASE: float = 2.65
+const WHEELBASE: float = 2.75
 const CAR_LENGTH: float = 4.7
 ## Cars closer together than this, side to side, would touch.
 const TOUCHING_WIDTH: float = 2.2
@@ -40,6 +42,19 @@ var _dodge: float = 0.0
 var _stuck_time: float = 0.0
 var _reverse_left: float = 0.0
 var _times_stuck: int = 0
+
+
+func _enter_tree() -> void:
+	spec = CarList.get_car(GameSettings.get_rival_car(rival_number))
+	driver_name = spec.car_name
+	super()
+	# To be fair, every rival is as fast as the car the player chose.
+	var player_spec := CarList.get_car(GameSettings.car)
+	engine_power = player_spec.engine_power
+	top_speed = player_spec.top_speed
+	brake_strength = player_spec.brake_strength
+	front_grip = player_spec.front_grip
+	rear_grip = player_spec.rear_grip
 
 
 func _ready() -> void:

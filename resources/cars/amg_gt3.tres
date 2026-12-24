@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/amg_gt3/amg_gt3.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Mercedes-AMG GT3"
+model = ExtResource("2")
+map_color = Color(0.9, 0.15, 0.4, 1)
+engine_power = 4050.0
+top_speed = 127.0
+brake_strength = 68.0
+front_grip = 2.4
+rear_grip = 2.5
+engine_pitch = 0.92
+front_wheel = Vector3(0.86, 0.34, 1.315)
+rear_wheel = Vector3(0.865, 0.355, -1.315)
+front_radius = 0.34
+rear_radius = 0.355
+body_low = Vector3(-1.026, 0.1, -2.363)
+body_high = Vector3(1.026, 1.236, 2.288)
+bumper_view = Vector3(0, 0.55, 2.338)
+cockpit_view = Vector3(0.37, 0.97, -0.5)
+bonnet_view = Vector3(0, 1.02, 0.6)

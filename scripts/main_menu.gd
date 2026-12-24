@@ -6,13 +6,17 @@ extends Node3D
 ## Seconds for the camera to swing there and back.
 @export_range(5.0, 120.0, 1.0, "suffix:s") var swing_time: float = 40.0
 
+const CAR_SCENE: PackedScene = preload("res://scenes/car.tscn")
+
 var _time: float = 0.0
 var _start_angle: float
 
+@onready var _car_place: Transform3D = $Car.transform
 @onready var _car: Car = $Car
 @onready var _daylight: Node3D = $Daylight
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _race_button: Button = $Ui/Panel/Rows/Race
+@onready var _car_choice: ChoiceButton = $Ui/Panel/Rows/Car
 @onready var _laps: ChoiceButton = $Ui/Panel/Rows/Laps
 @onready var _difficulty: ChoiceButton = $Ui/Panel/Rows/Difficulty
 @onready var _graphics: ChoiceButton = $Ui/Panel/Rows/Graphics
@@ -20,9 +24,10 @@ var _start_angle: float
 
 
 func _ready() -> void:
-	# The car is only here to be looked at: no driving and no engine sound.
-	_car.set_physics_process(false)
-	_car.get_node("EngineSound").queue_free()
+	_car_choice.choices = PackedStringArray(CarList.NAMES)
+	_car_choice.show_choice(GameSettings.car)
+	_car_choice.chosen.connect(_on_car_chosen)
+	_show_car()
 	_start_angle = _camera_pivot.rotation.y
 
 	_laps.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
@@ -45,6 +50,24 @@ func _physics_process(delta: float) -> void:
 	_camera_pivot.rotation.y = _start_angle + swing
 
 
+## Parks the chosen car at the start line.
+func _show_car() -> void:
+	_car.free()
+	_car = CAR_SCENE.instantiate()
+	_car.spec = CarList.get_car(GameSettings.car)
+	_car.transform = _car_place
+	add_child(_car)
+	# The car is only here to be looked at: no driving and no engine sound.
+	_car.set_physics_process(false)
+	_car.get_node("EngineSound").queue_free()
+
+
+func _on_car_chosen(index: int) -> void:
+	GameSettings.car = index
+	GameSettings.save()
+	_show_car()
+
+
 func _on_laps_chosen(index: int) -> void:
 	GameSettings.laps = GameSettings.LAP_CHOICES[index]
 	GameSettings.save()
@@ -58,6 +81,7 @@ func _on_difficulty_chosen(index: int) -> void:
 func _start_race() -> void:
 	_race_button.text = "Loading..."
 	_race_button.disabled = true
+	GameSettings.pick_rivals()
 	# Let the new text appear before the game is busy loading.
 	await get_tree().process_frame
 	await get_tree().process_frame

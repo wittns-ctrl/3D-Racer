@@ -1,8 +1,16 @@
+class_name CarModel
 extends Node3D
 ## Makes the wheels of the car model follow the physics wheels.
 ## This is only for looks. It never changes how the car drives.
 
-## Wheel groups inside the model, and the physics wheel each one follows.
+## The physics wheels, and the end of the name of their parts in most models:
+## WheelFL and CaliperFL, for example.
+const CORNERS: Dictionary[String, String] = {
+	"FL": "WheelFrontLeft", "FR": "WheelFrontRight",
+	"RL": "WheelRearLeft", "RR": "WheelRearRight",
+}
+## The LaFerrari model is built differently. These are its wheel groups, and the
+## physics wheel each one follows.
 const WHEELS: Dictionary[String, String] = {
 	"LOD_A_TYRE_mm_tyre_37": "WheelFrontLeft",
 	"LOD_A_TYRE_mm_tyre_003_0": "WheelFrontRight",
@@ -12,6 +20,7 @@ const WHEELS: Dictionary[String, String] = {
 ## Brake calipers. They steer with the wheel but must not spin with it.
 const CALIPERS: Array[String] = ["Object_90", "Object_7", "Object_17", "Object_12"]
 
+const LA_FERRARI: String = "res://assets/cars/la_ferrari/scene.gltf"
 const RED_PAINT: Material = preload("res://materials/car/paint.tres")
 
 
@@ -27,7 +36,36 @@ var _wheels: Array[WheelVisual] = []
 
 
 func _ready() -> void:
-	_apply_paint((get_parent() as Car).paint)
+	var car := get_parent() as Car
+	if car.spec != null and car.spec.model.resource_path != LA_FERRARI:
+		_swap_model(car.spec.model)
+		for corner in CORNERS:
+			_add_wheel(car.get_node(CORNERS[corner]) as VehicleWheel3D,
+					find_child("Wheel" + corner, true, false) as Node3D,
+					find_child("Caliper" + corner, true, false) as Node3D)
+	else:
+		_apply_paint(car.paint)
+		_set_up_la_ferrari()
+	_follow_wheels()
+
+
+func _swap_model(model: PackedScene) -> void:
+	$Model.free()
+	var new_model := model.instantiate()
+	new_model.name = "Model"
+	add_child(new_model)
+
+
+func _add_wheel(physics: VehicleWheel3D, spinning: Node3D, caliper: Node3D) -> void:
+	var wheel := WheelVisual.new()
+	wheel.physics = physics
+	wheel.mount_height = physics.position.y
+	wheel.spinning = spinning
+	wheel.caliper = caliper
+	_wheels.append(wheel)
+
+
+func _set_up_la_ferrari() -> void:
 	for group_name in WHEELS:
 		var group := find_child(group_name, true, false) as Node3D
 		var physics := get_parent().get_node(WHEELS[group_name]) as VehicleWheel3D
@@ -35,21 +73,16 @@ func _ready() -> void:
 			push_error("Wheel '%s' is missing from the car model." % group_name)
 			continue
 
-		var wheel := WheelVisual.new()
-		wheel.physics = physics
-		wheel.mount_height = physics.position.y
-
 		# Put both parts on the wheel's centre, so they turn around the axle.
 		var centre := to_local(group.global_position)
 		centre.x = physics.position.x
-		wheel.spinning = _add_pivot(centre)
-		wheel.caliper = _add_pivot(centre)
+		var spinning := _add_pivot(centre)
+		var caliper := _add_pivot(centre)
 		for part in group.get_children():
 			if String(part.name) in CALIPERS:
-				part.reparent(wheel.caliper)
-		group.reparent(wheel.spinning)
-		_wheels.append(wheel)
-	_follow_wheels()
+				part.reparent(caliper)
+		group.reparent(spinning)
+		_add_wheel(physics, spinning, caliper)
 
 
 ## Swaps the red paint on every part of the body for another colour.
@@ -84,7 +117,8 @@ func _follow_wheels() -> void:
 		# Godot mirrors its wheels front to back. Flip them back, or logos are reversed.
 		var spin := physics.basis * Basis.FLIP_Z
 		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, centre)
-		wheel.caliper.global_transform = car.global_transform * Transform3D(steer, centre)
+		if wheel.caliper != null:
+			wheel.caliper.global_transform = car.global_transform * Transform3D(steer, centre)
 
 
 ## Godot measures the suspension from one wheel radius above the mount but

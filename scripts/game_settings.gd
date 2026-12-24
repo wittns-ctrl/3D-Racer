@@ -20,6 +20,13 @@ static var laps: int = 3
 static var difficulty: Difficulty = Difficulty.NORMAL
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
 static var graphics: int = 0
+## A place in CarList.
+static var car: int = 0
+## A view from follow_camera.gd.
+static var camera_view: int = 0
+
+## Cars for the rivals, in a random order.
+static var _rivals: Array[int] = []
 
 
 ## Runs once, when the game first uses this script.
@@ -33,6 +40,23 @@ static func _static_init() -> void:
 		laps = saved_laps
 	difficulty = clampi(int(file.get_value("race", "difficulty", difficulty)), 0, 2) as Difficulty
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
+	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
+	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.PATHS.size() - 1)
+
+
+## Picks three different cars for the rivals. The menu does this for each race.
+static func pick_rivals() -> void:
+	_rivals.clear()
+	for index in CarList.PATHS.size():
+		if index != car:
+			_rivals.append(index)
+	_rivals.shuffle()
+
+
+static func get_rival_car(number: int) -> int:
+	if _rivals.is_empty() or car in _rivals.slice(0, 3):
+		pick_rivals()
+	return _rivals[number]
 
 
 static func save() -> void:
@@ -40,6 +64,8 @@ static func save() -> void:
 	file.set_value("race", "laps", laps)
 	file.set_value("race", "difficulty", difficulty)
 	file.set_value("display", "graphics", graphics)
+	file.set_value("display", "camera_view", camera_view)
+	file.set_value("race", "car", car)
 	var error := file.save(SAVE_PATH)
 	if error != OK:
 		push_warning("Could not save the settings: %s" % error_string(error))

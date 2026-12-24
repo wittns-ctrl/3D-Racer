@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/corvette_c7/corvette_c7.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Corvette C7"
+model = ExtResource("2")
+map_color = Color(0.25, 0.7, 0.95, 1)
+engine_power = 4100.0
+top_speed = 129.0
+brake_strength = 60.0
+front_grip = 2.15
+rear_grip = 2.25
+engine_pitch = 0.93
+front_wheel = Vector3(0.7934, 0.3596, 1.355)
+rear_wheel = Vector3(0.7934, 0.3596, -1.355)
+front_radius = 0.3596
+rear_radius = 0.3596
+body_low = Vector3(-1.03, 0.1, -2.228)
+body_high = Vector3(1.03, 1.241, 2.263)
+bumper_view = Vector3(0, 0.55, 2.313)
+cockpit_view = Vector3(0.37, 1, -0.35)
+bonnet_view = Vector3(0, 1.05, 0.6)

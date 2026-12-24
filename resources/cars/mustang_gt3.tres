@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/mustang_gt3/mustang_gt3.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Ford Mustang GT3"
+model = ExtResource("2")
+map_color = Color(0.95, 0.85, 0.3, 1)
+engine_power = 4100.0
+top_speed = 127.0
+brake_strength = 67.0
+front_grip = 2.35
+rear_grip = 2.45
+engine_pitch = 0.9
+front_wheel = Vector3(0.8451, 0.3415, 1.3891)
+rear_wheel = Vector3(0.8366, 0.353, -1.388)
+front_radius = 0.3415
+rear_radius = 0.353
+body_low = Vector3(-1.022, 0.1, -2.617)
+body_high = Vector3(1.022, 1.4, 2.444)
+bumper_view = Vector3(0, 0.55, 2.494)
+cockpit_view = Vector3(0.37, 1.02, -0.3)
+bonnet_view = Vector3(0, 1.12, 0.7)

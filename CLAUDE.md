@@ -29,6 +29,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   cones), `daylight`, `hud`, `pause_menu`, `results_screen`,
   `car`, `opponent` (inherits `car`), `cone`, `ramp`
 - `scripts/`: one script per behaviour
+- `resources/cars/`: one file per car (`CarSpec`): model, speed, grip, size, camera
+  places. `car_list.gd` lists them for the menu
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
 - `materials/track/`: road, curbs, barriers and grass
@@ -42,6 +44,12 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `_physics_process`, and call `reset_physics_interpolation()` after a teleport.
 - Wheel settings are set every physics frame by `car.gd` from the car's
   Inspector values, so change grip on the Car node, not on the wheels.
+- `car.tscn` is the LaFerrari. Other cars change it when they load, from their
+  `CarSpec`. New models need nodes named Body, WheelFL, WheelFR, WheelRL, WheelRR
+  and optionally CaliperFL and so on, with the front towards +Z, the ground at
+  height 0, and the middle of the wheelbase at the origin.
+- Rivals drive other cars but get the performance of the player's car.
+- `follow_camera.gd` has five views, changed with the `change_camera` action (C).
 - `car_model.gd` moves the visible wheels to match the physics wheels. It is
   only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
 - Restart works by calling `restart()` on everything in the `restartable` group.
@@ -78,7 +86,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.
-- F1, F2, F3: graphics quality. F4: FPS counter.
+- C: camera view. F1, F2, F3: graphics quality. F4: FPS counter.
 
 ## Commands
 - Play: `godot --path .`

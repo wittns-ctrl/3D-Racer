@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/bmw_m4/bmw_m4.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "BMW M4 Widebody"
+model = ExtResource("2")
+map_color = Color(0.0, 0.42, 0.38, 1)
+engine_power = 4000.0
+top_speed = 127.0
+brake_strength = 61.0
+front_grip = 2.2
+rear_grip = 2.3
+engine_pitch = 0.97
+front_wheel = Vector3(0.822, 0.3395, 1.4285)
+rear_wheel = Vector3(0.822, 0.3395, -1.4285)
+front_radius = 0.3395
+rear_radius = 0.3395
+body_low = Vector3(-1.03, 0.1, -2.522)
+body_high = Vector3(1.03, 1.388, 2.392)
+bumper_view = Vector3(0, 0.55, 2.442)
+cockpit_view = Vector3(0.37, 1.08, -0.2)
+bonnet_view = Vector3(0, 1.15, 0.75)

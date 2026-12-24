@@ -21,6 +21,9 @@ extends CarSound
 ## Time the engine goes quiet while changing gear.
 @export_range(0.0, 0.5, 0.01, "suffix:s") var shift_time: float = 0.1
 
+## The top speed the gears above were chosen for.
+const USUAL_TOP_SPEED: float = 130.0
+
 var rpm: float = 0.0
 var gear: int = 0
 
@@ -53,7 +56,7 @@ func _physics_process(delta: float) -> void:
 
 	# Revs follow the wheels. When nearly stopped, they follow the accelerator,
 	# as if the clutch were slipping.
-	var wheel_rpm := top_rpm * speed / gear_speeds[gear]
+	var wheel_rpm := top_rpm * speed / _get_gear_speed(gear)
 	var slip_rpm := lerpf(idle_rpm, top_rpm * 0.5, car.throttle)
 	var target := clampf(maxf(wheel_rpm, slip_rpm), idle_rpm, top_rpm)
 	rpm = lerpf(rpm, target, 1.0 - exp(-response * delta))
@@ -63,16 +66,22 @@ func _physics_process(delta: float) -> void:
 	_blend_sounds()
 
 
+## The gears are longer in a car with a higher top speed.
+func _get_gear_speed(number: int) -> float:
+	return gear_speeds[number] * car.top_speed / USUAL_TOP_SPEED
+
+
 ## Changes down a little later than it changes up, so it doesn't jump about.
 func _choose_gear(speed: float) -> void:
-	if gear < gear_speeds.size() - 1 and speed > gear_speeds[gear] * 0.96:
+	if gear < gear_speeds.size() - 1 and speed > _get_gear_speed(gear) * 0.96:
 		gear += 1
 		_shift_left = shift_time
-	elif gear > 0 and speed < gear_speeds[gear - 1] * 0.78:
+	elif gear > 0 and speed < _get_gear_speed(gear - 1) * 0.78:
 		gear -= 1
 
 
 func _blend_sounds() -> void:
+	var pitch := car.spec.engine_pitch if car.spec != null else 1.0
 	var loudness := db_to_linear(volume - coasting_drop * (1.0 - _load))
 	loudness *= lerpf(0.5, 1.0, rpm / top_rpm)
 
@@ -83,7 +92,7 @@ func _blend_sounds() -> void:
 	for player in energy:
 		var recorded_rpm: float = _power.get(player, _coast.get(player))
 		player.volume_db = linear_to_db(maxf(sqrt(energy[player]) * loudness, 0.0001))
-		player.pitch_scale = clampf(rpm / recorded_rpm, 0.2, 4.0)
+		player.pitch_scale = clampf(rpm / recorded_rpm * pitch, 0.2, 4.0)
 
 
 ## Shares the sound between the two recordings nearest to the current revs.

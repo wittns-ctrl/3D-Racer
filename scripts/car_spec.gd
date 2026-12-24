@@ -1,0 +1,40 @@
+class_name CarSpec
+extends Resource
+## Everything that makes one car different from another: its model, size,
+## speed, grip and camera places. There is one file for each car in
+## resources/cars/. All places are in metres from the middle of the car, at
+## ground level: X = left, Y = up, Z = forwards.
+
+@export var car_name: String = ""
+@export var model: PackedScene
+## The colour of this car's dot on the map.
+@export var map_color: Color = Color.RED
+
+@export_group("Speed")
+## Push from each of the two rear wheels, in newtons.
+@export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
+@export_range(10.0, 300.0, 1.0, "suffix:km/h") var top_speed: float = 130.0
+@export_range(0.0, 200.0, 1.0) var brake_strength: float = 60.0
+@export_range(0.1, 10.0, 0.05) var front_grip: float = 2.2
+@export_range(0.1, 10.0, 0.05) var rear_grip: float = 2.3
+## Changes the pitch of the engine sound. Lower = a deeper engine.
+@export_range(0.5, 1.5, 0.01) var engine_pitch: float = 1.0
+
+@export_group("Wheels")
+## Middle of the left front wheel.
+@export var front_wheel: Vector3 = Vector3(0.843, 0.3236, 1.3235)
+## Middle of the left rear wheel.
+@export var rear_wheel: Vector3 = Vector3(0.832, 0.3528, -1.3231)
+@export_range(0.2, 0.6, 0.001, "suffix:m") var front_radius: float = 0.3236
+@export_range(0.2, 0.6, 0.001, "suffix:m") var rear_radius: float = 0.3528
+
+@export_group("Body")
+## Two opposite corners of the body, used for crashing into things.
+@export var body_low: Vector3 = Vector3(-0.98, 0.1, -2.15)
+@export var body_high: Vector3 = Vector3(0.98, 1.15, 2.52)
+
+@export_group("Cameras")
+## The driver's eyes.
+@export var cockpit_view: Vector3 = Vector3(0.37, 0.97, 0.0)
+@export var bonnet_view: Vector3 = Vector3(0.0, 1.05, 0.75)
+@export var bumper_view: Vector3 = Vector3(0.0, 0.5, 2.4)

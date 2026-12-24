@@ -24,6 +24,40 @@ Ferrari, LaFerrari and the prancing horse logo are trademarks of Ferrari S.p.A.
 This project is not connected to or approved by Ferrari. The model's license
 covers the 3D model, not these trademarks.
 
+## More cars
+
+- **Chevrolet Corvette C7** (`assets/cars/corvette_c7/`): "Chevrolet Corvette (C7)"
+  (https://sketchfab.com/3d-models/chevrolet-corvette-c7-2b509d1bce104224b147c81757f6f43a)
+  by Martin Trafas (https://sketchfab.com/Bexxie), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **BMW M4** (`assets/cars/bmw_m4/`): "BMW M4 Modified Widebody @knitro_builds"
+  (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8)
+  by knitro_builds (https://sketchfab.com/knitro_builds), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Shelby GT500** (`assets/cars/shelby_gt500/`): "Ford Mustang Shelby GT500"
+  (https://sketchfab.com/3d-models/ford-mustang-shelby-gt500-0eaa7a16796540f29461ddae05ecdeb3)
+  by Jiaxing (https://sketchfab.com/saitoyang), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Dodge Challenger** (`assets/cars/challenger/`): "( FREE ) Dodge Challenger SRT"
+  (https://sketchfab.com/3d-models/free-dodge-challenger-srt-38a1fd572beb433fa2d26d8c1070c8fa)
+  by SDC PERFORMANCE™️ (https://sketchfab.com/Lambo_SC04), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Lotus Emeya** (`assets/cars/lotus_emeya/`): "2025 Lotus Emeya"
+  (https://sketchfab.com/3d-models/2025-lotus-emeya-2a8bf6c9275c4a4ea951caf0f5e21077)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+- **Mercedes-AMG GT3** (`assets/cars/amg_gt3/`): "Mercedes AMG GT3 Evo 2020 | www.vecarz.com"
+  (https://sketchfab.com/3d-models/mercedes-amg-gt3-evo-2020-wwwvecarzcom-39e77243109f4e5cb7134b6f31c8f619)
+  by vecarz (https://sketchfab.com/heynic), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Ferrari 296 Speciale A** (`assets/cars/ferrari_296/`): from the file
+  `2026-ferrari-296-speciale-a.zip`. **Author and license unknown, to be confirmed.**
+- **Ford Mustang GT3** (`assets/cars/mustang_gt3/`): from the file
+  `ford-mustang-gt3.zip`. The file says "copyright VTX".
+  **License unknown, to be confirmed.**
+
+**Changes made to all of these:** scaled to real size, wheels and brakes separated
+so they can turn, heavy meshes simplified, textures made smaller, and paint and
+glass materials adjusted. The Lotus Emeya is CC BY-NC-SA, so the changed model has
+the same license.
+
+The car makers' and sponsors' names and logos on these cars are trademarks of their
+owners. This project is not connected to or approved by any of them.
+
 ## Sky
 
 "German Town Street" by Alexander Scholten, from Poly Haven
