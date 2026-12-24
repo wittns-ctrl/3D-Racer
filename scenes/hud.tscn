@@ -32,6 +32,12 @@ font_color = Color(1, 0.88, 0.45, 1)
 outline_size = 10
 outline_color = Color(0, 0, 0, 0.7)
 
+[sub_resource type="LabelSettings" id="warning"]
+font_size = 48
+font_color = Color(1, 0.35, 0.28, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 0.7)
+
 [sub_resource type="LabelSettings" id="place"]
 font_size = 52
 
@@ -64,6 +70,10 @@ label_settings = SubResource("small")
 [node name="Current" type="Label" parent="LapPanel/Rows"]
 text = "0:00.000"
 label_settings = SubResource("large")
+
+[node name="ThisLap" type="Label" parent="LapPanel/Rows"]
+text = "Lap  -:--.---"
+label_settings = SubResource("small")
 
 [node name="Last" type="Label" parent="LapPanel/Rows"]
 text = "Last  -:--.---"
@@ -136,6 +146,27 @@ script = ExtResource("3")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+
+[node name="WrongWay" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 190.0
+offset_bottom = 300.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="WrongWay"]
+
+[node name="Title" type="Label" parent="WrongWay/Rows"]
+text = "WRONG WAY"
+label_settings = SubResource("warning")
+horizontal_alignment = 1
+
+[node name="Help" type="Label" parent="WrongWay/Rows"]
+text = "Press R (Y on a gamepad) to turn round"
+label_settings = SubResource("small")
+horizontal_alignment = 1
 
 [node name="Countdown" type="Label" parent="."]
 anchors_preset = 14

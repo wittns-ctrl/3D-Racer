@@ -248,19 +248,12 @@ func _get_unstuck(along: float, speed: float, delta: float) -> bool:
 		return false
 
 	if global_basis.y.y < 0.5 or _times_stuck >= 2:
-		if _is_clear(track.get_spot(along, 0.0)):
+		if is_clear(track.get_spot(along, 0.0), 7.0):
 			put_on_road(along)
 	else:
 		_times_stuck += 1
 		_reverse_left = 1.3
 		_stuck_time = 0.0
-	return true
-
-
-func _is_clear(spot: Vector3) -> bool:
-	for other: Car in get_tree().get_nodes_in_group("cars"):
-		if other != self and other.global_position.distance_to(spot) < 7.0:
-			return false
 	return true
 
 

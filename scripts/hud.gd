@@ -9,6 +9,8 @@ extends CanvasLayer
 
 ## How long the "lap finished" message stays on screen, in seconds.
 const MESSAGE_TIME: float = 4.0
+## At the finish the message goes sooner, to make room for the results.
+const FINISH_MESSAGE_TIME: float = 1.4
 ## How long GO! stays on screen, in seconds.
 const GO_TIME: float = 1.0
 
@@ -16,6 +18,7 @@ const GO_TIME: float = 1.0
 @onready var _lap_panel: Control = $LapPanel
 @onready var _lap_label: Label = $LapPanel/Rows/Lap
 @onready var _current_label: Label = $LapPanel/Rows/Current
+@onready var _this_lap_label: Label = $LapPanel/Rows/ThisLap
 @onready var _last_label: Label = $LapPanel/Rows/Last
 @onready var _best_label: Label = $LapPanel/Rows/Best
 @onready var _message: Label = $Message
@@ -24,12 +27,16 @@ const GO_TIME: float = 1.0
 @onready var _place_panel: Control = $PlacePanel
 @onready var _place_label: Label = $PlacePanel/Row/Place
 @onready var _of_label: Label = $PlacePanel/Row/Of
+@onready var _wrong_way: Control = $WrongWay
 @onready var _map: MiniMap = $MiniMap
 
 
 func _ready() -> void:
 	_speedometer.show_car(car)
 	_message.hide()
+	_wrong_way.hide()
+	# In a race the big clock counts from GO, so the lap needs its own line.
+	_this_lap_label.visible = race != null
 	_message_timer.timeout.connect(_message.hide)
 	_lap_panel.visible = lap_timer != null
 	if lap_timer != null:
@@ -52,7 +59,9 @@ func _process(_delta: float) -> void:
 		return
 	if race != null:
 		_lap_label.text = "Lap %d of %d" % [race.get_player_lap(), race.laps]
-	elif lap_timer.lap_number == 0:
+		_this_lap_label.text = "Lap  %s" % _format_optional(lap_timer.current_time)
+		return
+	if lap_timer.lap_number == 0:
 		_lap_label.text = "Cross the line"
 	else:
 		_lap_label.text = "Lap %d" % lap_timer.lap_number
@@ -62,8 +71,13 @@ func _process(_delta: float) -> void:
 func _show_race() -> void:
 	_place_label.text = TextFormat.place(race.get_player_place())
 	_of_label.text = "of %d" % race.standings.size()
+	_current_label.text = TextFormat.time(race.get_player_time())
+	_wrong_way.visible = race.is_wrong_way
 	if car.has_finished:
 		_lap_label.text = "Finished"
+		_this_lap_label.text = "Lap  %s" % _format_optional(lap_timer.last_time)
+		if _message_timer.time_left > FINISH_MESSAGE_TIME:
+			_message_timer.start(FINISH_MESSAGE_TIME)
 
 	if not race.has_started():
 		var number := ceili(race.time_to_start)

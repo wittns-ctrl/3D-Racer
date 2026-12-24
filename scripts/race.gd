@@ -17,6 +17,10 @@ signal player_finished
 const LONGEST_JUMP: float = 150.0
 ## Seconds before a car that took a shortcut is put back where it left the track.
 const SHORTCUT_TIME: float = 2.0
+## Seconds of driving the wrong way before the warning, so a spin doesn't show it.
+const WRONG_WAY_TIME: float = 0.8
+## Slower than this (m/s) doesn't count as driving the wrong way.
+const WRONG_WAY_SPEED: float = 3.0
 
 
 ## What the race knows about one car.
@@ -40,7 +44,10 @@ var standings: Array[Racer] = []
 var time_to_start: float = 0.0
 ## Seconds since GO.
 var race_time: float = 0.0
+## True while the player should turn round.
+var is_wrong_way: bool = false
 
+var _wrong_way_time: float = 0.0
 var _player_racer: Racer
 
 
@@ -59,6 +66,8 @@ func _ready() -> void:
 func restart() -> void:
 	time_to_start = countdown_from + countdown_delay
 	race_time = 0.0
+	is_wrong_way = false
+	_wrong_way_time = 0.0
 	for racer in standings:
 		racer.car.held = true
 		racer.car.has_finished = false
@@ -83,6 +92,7 @@ func _physics_process(delta: float) -> void:
 	for racer in standings:
 		_follow(racer, delta)
 	_sort()
+	_check_direction(delta)
 
 
 func has_started() -> bool:
@@ -92,6 +102,11 @@ func has_started() -> bool:
 ## 1 for the leader.
 func get_player_place() -> int:
 	return standings.find(_player_racer) + 1
+
+
+## The player's time since GO. It stops at the finish.
+func get_player_time() -> float:
+	return _player_racer.finish_time if player.has_finished else race_time
 
 
 ## The lap the player is on, from 1 to the number of laps.
@@ -122,6 +137,20 @@ func _follow(racer: Racer, delta: float) -> void:
 			player.has_finished = true
 			_sort()
 			player_finished.emit()
+
+
+## Reversing with the nose pointing the right way is fine, and gives no warning.
+func _check_direction(delta: float) -> void:
+	var along := track.get_along(player.global_position)
+	var road := (track.get_spot(along + 2.0, 0.0) - track.get_spot(along, 0.0)).normalized()
+	var facing := player.global_basis.z.dot(road)
+	if player.has_finished or facing > 0.0:
+		is_wrong_way = false
+		_wrong_way_time = 0.0
+	elif facing < -0.3 and player.linear_velocity.dot(road) < -WRONG_WAY_SPEED:
+		_wrong_way_time += delta
+		if _wrong_way_time > WRONG_WAY_TIME:
+			is_wrong_way = true
 
 
 func _sort() -> void:

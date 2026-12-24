@@ -74,3 +74,32 @@ custom_minimum_size = Vector2(280, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
+
+[node name="Confirm" type="VBoxContainer" parent="Shade/Centre/Panel"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Question" type="Label" parent="Shade/Centre/Panel/Confirm"]
+layout_mode = 2
+text = "Leave the race?"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="Shade/Centre/Panel/Confirm"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "This race will be lost."
+horizontal_alignment = 1
+
+[node name="No" type="Button" parent="Shade/Centre/Panel/Confirm"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "No, go back"
+
+[node name="Yes" type="Button" parent="Shade/Centre/Panel/Confirm"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Yes"

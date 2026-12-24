@@ -82,6 +82,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   opponents have the same physics as the player. They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
   owner's best lap was 26.98 s; the opponents lap in 27.7, 28.5 and 29.7 s.
+- R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
+  forwards. On maps without a track it only turns the car upright.
+- In a race the HUD's big clock is the race time since GO. The lap time is below it.
 - Side offsets on the track are positive to the right.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
@@ -98,7 +101,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.
-- C: camera view. F1, F2, F3: graphics quality. F4: FPS counter.
+- C: camera view. F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
 
 ## Commands
 - Play: `godot --path .`

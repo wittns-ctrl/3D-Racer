@@ -72,4 +72,5 @@ race = NodePath("../Race")
 [node name="ResultsScreen" parent="." node_paths=PackedStringArray("race") instance=ExtResource("results")]
 race = NodePath("../Race")
 
-[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("race") instance=ExtResource("pause")]
+race = NodePath("../Race")

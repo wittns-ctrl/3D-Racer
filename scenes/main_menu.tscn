@@ -24,7 +24,6 @@ font_size = 48
 script = ExtResource("menu")
 
 [node name="Daylight" parent="." instance=ExtResource("daylight")]
-show_fps = false
 
 [node name="Track" parent="." instance=ExtResource("circuit")]
 

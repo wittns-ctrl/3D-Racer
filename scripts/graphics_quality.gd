@@ -8,7 +8,7 @@ signal quality_chosen(new_quality: Quality)
 enum Quality { LOW, MEDIUM, HIGH }
 
 ## Show the FPS counter when the game starts.
-@export var show_fps: bool = true
+@export var show_fps: bool = false
 
 ## How long the name of the new quality stays on screen, in seconds.
 const NOTICE_TIME: float = 2.0

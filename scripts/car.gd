@@ -84,6 +84,8 @@ var handbrake_input: bool = false
 
 ## Height of a wheel's mounting point above the middle of the wheel.
 const MOUNT_ABOVE_WHEEL: float = 0.2011
+## Room between the middle of the car and the edge of the road after a reset.
+const ROAD_EDGE_ROOM: float = 1.6
 ## The size the car's resistance to turning over was measured for.
 const USUAL_LENGTH: float = 4.67
 
@@ -176,7 +178,10 @@ func _stretch(shape: Shape3D, from_low: Vector3, from_high: Vector3,
 ## Reads the player's keyboard or gamepad. Opponents have their own version.
 func _read_controls(_delta: float) -> void:
 	if Input.is_action_just_pressed("reset_car"):
-		reset_upright()
+		if track == null:
+			reset_upright()
+		elif not held:
+			reset_to_road()
 	accelerate_input = Input.get_action_strength("accelerate")
 	brake_input = Input.get_action_strength("brake")
 	# In Godot, a positive steering angle turns left.
@@ -220,8 +225,33 @@ func reset_upright() -> void:
 
 ## Puts the car in the middle of the road, this far along it, facing forwards.
 func put_on_road(along: float) -> void:
-	var spot := track.get_spot(along, 0.0)
-	var forward := track.get_spot(along + 2.0, 0.0) - spot
+	_place_on_road(along, 0.0)
+
+
+## Puts the car on the nearest free part of the road, facing forwards.
+func reset_to_road() -> void:
+	var along := track.get_along(global_position)
+	var widest := track.road_width / 2.0 - ROAD_EDGE_ROOM
+	var nearest := clampf(track.get_side_offset(global_position, along), -widest, widest)
+	# If another car is there, try the middle, then the other side of the road.
+	for side: float in [nearest, 0.0, -nearest]:
+		if is_clear(track.get_spot(along, side)):
+			_place_on_road(along, side)
+			return
+	_place_on_road(along, nearest)
+
+
+## True if no other car is close to this place.
+func is_clear(spot: Vector3, room: float = 3.0) -> bool:
+	for other: Car in get_tree().get_nodes_in_group("cars"):
+		if other != self and other.global_position.distance_to(spot) < room:
+			return false
+	return true
+
+
+func _place_on_road(along: float, side: float) -> void:
+	var spot := track.get_spot(along, side)
+	var forward := track.get_spot(along + 2.0, side) - spot
 	var facing := Basis(Vector3.UP, atan2(forward.x, forward.z))
 	_place_car(Transform3D(facing, spot + Vector3.UP * 0.3))
 
