@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://scripts/choice_button.gd" id="choice"]
+[ext_resource type="PackedScene" path="res://scenes/daylight.tscn" id="daylight"]
+[ext_resource type="PackedScene" path="res://scenes/circuit.tscn" id="circuit"]
+[ext_resource type="PackedScene" path="res://scenes/car.tscn" id="car"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 40.0
+content_margin_top = 28.0
+content_margin_right = 40.0
+content_margin_bottom = 36.0
+bg_color = Color(0.05, 0.06, 0.08, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="LabelSettings" id="title"]
+font_size = 48
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("menu")
+
+[node name="Daylight" parent="." instance=ExtResource("daylight")]
+show_fps = false
+
+[node name="Track" parent="." instance=ExtResource("circuit")]
+
+[node name="Car" parent="." instance=ExtResource("car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.05, -96)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(0.819, 0, 0.574, 0, 1, 0, -0.574, 0, 0.819, -1.5, 0.75, -96)
+
+[node name="Camera" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.9848, 0.1736, 0, -0.1736, 0.9848, 0, 1.1, 6.6)
+h_offset = -1.5
+current = true
+fov = 45.0
+far = 1200.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="Ui"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 70.0
+offset_top = -230.0
+offset_right = 480.0
+offset_bottom = 230.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Ui/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Ui/Panel/Rows"]
+layout_mode = 2
+text = "Racing Game"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Race" type="Button" parent="Ui/Panel/Rows"]
+custom_minimum_size = Vector2(330, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Race"
+
+[node name="Laps" type="Button" parent="Ui/Panel/Rows"]
+custom_minimum_size = Vector2(330, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Laps"
+choices = PackedStringArray("1", "3", "5", "10")
+text = "Laps"
+
+[node name="Difficulty" type="Button" parent="Ui/Panel/Rows"]
+custom_minimum_size = Vector2(330, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Difficulty"
+choices = PackedStringArray("Easy", "Normal", "Hard")
+text = "Difficulty"
+
+[node name="Graphics" type="Button" parent="Ui/Panel/Rows"]
+custom_minimum_size = Vector2(330, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Graphics"
+choices = PackedStringArray("Low", "Medium", "High")
+text = "Graphics"
+
+[node name="Quit" type="Button" parent="Ui/Panel/Rows"]
+custom_minimum_size = Vector2(330, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit"

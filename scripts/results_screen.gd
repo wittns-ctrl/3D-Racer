@@ -16,6 +16,7 @@ var _time_since_finish: float = -1.0
 @onready var _title: Label = $Centre/Panel/Rows/Title
 @onready var _table: GridContainer = $Centre/Panel/Rows/Table
 @onready var _again_button: Button = $Centre/Panel/Rows/Again
+@onready var _menu_button: Button = $Centre/Panel/Rows/Menu
 @onready var _quit_button: Button = $Centre/Panel/Rows/Quit
 
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	add_to_group("restartable")
 	race.player_finished.connect(_on_player_finished)
 	_again_button.pressed.connect(_race_again)
+	_menu_button.pressed.connect(_go_to_menu)
 	_quit_button.pressed.connect(_quit)
 	restart()
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 func restart() -> void:
 	_time_since_finish = -1.0
 	_again_button.disabled = true
+	_menu_button.disabled = true
 	_quit_button.disabled = true
 	hide()
 
@@ -44,6 +47,7 @@ func _process(delta: float) -> void:
 	show()
 	if _again_button.disabled and _time_since_finish > DELAY + BUTTON_DELAY:
 		_again_button.disabled = false
+		_menu_button.disabled = false
 		_quit_button.disabled = false
 		_again_button.grab_focus()
 
@@ -75,6 +79,10 @@ func _fill_table() -> void:
 
 func _race_again() -> void:
 	get_tree().call_group("restartable", "restart")
+
+
+func _go_to_menu() -> void:
+	get_tree().change_scene_to_file(GameSettings.MENU_SCENE)
 
 
 func _quit() -> void:

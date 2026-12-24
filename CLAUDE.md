@@ -6,8 +6,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 ## Goals
 - Done: one drivable car, a realistic road circuit, lap timer, speedometer,
   engine and crash sounds, slippery grass, a pause menu, three opponents, a race
-  with countdown, places, laps, results and a map, and the first test area.
-- Later, only when asked: main menu, more tracks and cars.
+  with countdown, places, laps, results and a map, a main menu, and the first
+  test area.
+- Later, only when asked: more tracks and cars.
 
 ## Rules
 - Build only what was asked for. Suggest extras; don't add them.
@@ -23,7 +24,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The car model is CC BY-NC-SA 4.0, so the game must stay non-commercial.
 
 ## Layout
-- `scenes/`: `main` (road circuit), `test_area` (grid floor with ramps and
+- `scenes/`: `main_menu` (the game starts here), `main` (the race), `circuit`
+  (track and ground, shared by the menu and the race), `test_area` (grid floor with ramps and
   cones), `daylight`, `hud`, `pause_menu`, `results_screen`,
   `car`, `opponent` (inherits `car`), `cone`, `ramp`
 - `scripts/`: one script per behaviour
@@ -64,7 +66,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
   `has_finished` on the player's car, which then brakes by itself.
-- The number of laps is on the Race node in `main.tscn`. Maps without a Race node
+- `GameSettings` holds the laps, difficulty and graphics chosen in the menu, and
+  saves them in `user://settings.cfg`. Difficulty is added to each opponent's `pace`.
+- Maps without a Race node
   leave `race` empty on the Hud, which hides the countdown, place and map.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).
 - `crash_sound.gd` reacts to sudden speed changes while the car's body touches
@@ -78,6 +82,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 
 ## Commands
 - Play: `godot --path .`
+- Skip the menu: `godot --path . scenes/main.tscn`
 - Play the old test area: `godot --path . scenes/test_area.tscn`
 - Open the editor: `godot -e --path .`
 - Import and check for errors: `godot --headless --path . --import`

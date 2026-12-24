@@ -63,6 +63,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Restart"
 
+[node name="Menu" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Main menu"
+
 [node name="Quit" type="Button" parent="Shade/Centre/Panel/Rows"]
 custom_minimum_size = Vector2(280, 54)
 layout_mode = 2

@@ -5,7 +5,8 @@ extends Car
 ## round other cars.
 
 @export_group("Opponent")
-## How fast this driver is. 1 = as fast as they dare, 0.8 = easy to beat.
+## How fast this driver is. 1 = very fast, 0.8 = easy to beat. The difficulty
+## chosen in the main menu makes everyone a little faster or slower.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.95
 ## Seconds before this driver reacts at the start.
 @export_range(0.0, 2.0, 0.05, "suffix:s") var reaction_time: float = 0.3
@@ -66,10 +67,11 @@ func _get_ready() -> void:
 ## Works out how fast to go everywhere, slowing down in time for each corner.
 func _plan_speeds() -> void:
 	var count := _line.bends.size()
+	var real_pace := pace + GameSettings.PACE_CHANGE[GameSettings.difficulty]
 	_speeds.resize(count)
 	for i in count:
 		var corner_speed := sqrt(corner_grip / maxf(_line.bends[i], 0.0001))
-		_speeds[i] = minf(corner_speed, top_speed / 3.6) * pace
+		_speeds[i] = minf(corner_speed, top_speed / 3.6) * real_pace
 	# Go backwards from each corner. Twice, because the track is a loop.
 	for n in range(count * 2 - 1, -1, -1):
 		var next := _speeds[(n + 1) % count]

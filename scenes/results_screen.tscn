@@ -54,6 +54,13 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Race again"
 
+[node name="Menu" type="Button" parent="Centre/Panel/Rows"]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Main menu"
+
 [node name="Quit" type="Button" parent="Centre/Panel/Rows"]
 custom_minimum_size = Vector2(280, 54)
 layout_mode = 2

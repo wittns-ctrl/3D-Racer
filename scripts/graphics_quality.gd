@@ -3,10 +3,10 @@ extends Node3D
 ## This is part of the Daylight scene, so it works on every map.
 ## Keys: F1 Low, F2 Medium, F3 High, F4 show or hide the FPS counter.
 
+signal quality_chosen(new_quality: Quality)
+
 enum Quality { LOW, MEDIUM, HIGH }
 
-## The quality the game starts with.
-@export var start_quality: Quality = Quality.LOW
 ## Show the FPS counter when the game starts.
 @export var show_fps: bool = true
 
@@ -29,16 +29,16 @@ func _ready() -> void:
 	_notice_timer.timeout.connect(_notice_label.hide)
 	_fps_timer.timeout.connect(_update_fps)
 	# Wait until the whole map is loaded, so the grass exists.
-	set_quality.call_deferred(start_quality)
+	set_quality.call_deferred(GameSettings.graphics as Quality)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("graphics_low"):
-		_choose(Quality.LOW)
+		choose_quality(Quality.LOW)
 	elif event.is_action_pressed("graphics_medium"):
-		_choose(Quality.MEDIUM)
+		choose_quality(Quality.MEDIUM)
 	elif event.is_action_pressed("graphics_high"):
-		_choose(Quality.HIGH)
+		choose_quality(Quality.HIGH)
 	elif event.is_action_pressed("toggle_fps"):
 		_fps_label.visible = not _fps_label.visible
 
@@ -74,8 +74,12 @@ func set_quality(new_quality: Quality) -> void:
 	RenderingServer.environment_set_ssr_half_size(true)
 
 
-func _choose(new_quality: Quality) -> void:
+## Changes the quality and remembers it for next time.
+func choose_quality(new_quality: Quality) -> void:
 	set_quality(new_quality)
+	GameSettings.graphics = new_quality
+	GameSettings.save()
+	quality_chosen.emit(new_quality)
 	_notice_label.text = "Graphics: %s" % _get_quality_name()
 	_notice_label.show()
 	_notice_timer.start(NOTICE_TIME)

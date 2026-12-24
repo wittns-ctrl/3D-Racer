@@ -7,8 +7,6 @@ signal player_finished
 
 @export var track: Track
 @export var player: Car
-## Number of laps to win.
-@export_range(1, 50, 1) var laps: int = 3
 ## The countdown starts from this number.
 @export_range(1, 10, 1) var countdown_from: int = 3
 ## Quiet moment before the countdown, so nobody is surprised.
@@ -26,6 +24,8 @@ class Racer:
 	var finish_time: float = 0.0
 
 
+## Number of laps to win, chosen in the main menu.
+var laps: int = GameSettings.laps
 ## Every car, with the leader first.
 var standings: Array[Racer] = []
 ## Seconds until GO. Zero or less once the race is on.
