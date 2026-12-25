@@ -15,5 +15,5 @@ positional = true
 [node name="TireSound" parent="." index="10"]
 positional = true
 
-[node name="BrakeDrift" parent="." index="14"]
+[node name="EasyDrift" parent="." index="14"]
 enabled = false

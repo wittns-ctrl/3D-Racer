@@ -5,8 +5,7 @@ extends Node
 ## spin. The car itself is only moved by its tyres, in CarDynamics.
 ##
 ## A drift isn't a special mode. It happens when the rear tyres really lose their grip:
-## pull the handbrake in a corner, then hold the slide with the accelerator. The easy
-## drift of the brake key is in BrakeDrift.
+## accelerate too hard out of a slow corner, for example. The drift key is in EasyDrift.
 
 signal drift_started
 signal drift_ended
@@ -17,10 +16,10 @@ signal drift_ended
 ## Higher = the wheels turn further.
 @export_range(0.5, 1.5, 0.05) var steering_sensitivity: float = 1.0
 ## Seconds from straight to full steering when slow, and at 200 km/h.
-@export_range(0.02, 1.0, 0.01, "suffix:s") var turn_in_time: float = 0.16
-@export_range(0.02, 1.0, 0.01, "suffix:s") var turn_in_time_fast: float = 0.3
+@export_range(0.02, 1.0, 0.01, "suffix:s") var turn_in_time: float = 0.09
+@export_range(0.02, 1.0, 0.01, "suffix:s") var turn_in_time_fast: float = 0.16
 ## Seconds for the wheels to straighten when you let go.
-@export_range(0.02, 1.0, 0.01, "suffix:s") var straighten_time: float = 0.12
+@export_range(0.02, 1.0, 0.01, "suffix:s") var straighten_time: float = 0.07
 ## 1 = the inner wheel turns exactly as much further as it should (Ackermann), 0 = both
 ## turn the same.
 @export_range(0.0, 1.5, 0.05) var ackermann: float = 0.8
@@ -29,11 +28,14 @@ signal drift_ended
 ## How much of a slide the wheels correct by themselves.
 @export_range(0.0, 1.5, 0.05) var counter_steer: float = 0.8
 ## Turns the car towards where you steer. 0 = only the tyres do that.
-@export_range(0.0, 10.0, 0.1) var stability: float = 4.0
+@export_range(0.0, 10.0, 0.1) var stability: float = 9.0
 ## The most it may push, in rad/s². Low = you can still spin.
-@export_range(0.0, 20.0, 0.5) var stability_limit: float = 5.0
+@export_range(0.0, 20.0, 0.5) var stability_limit: float = 16.0
 ## Traction control: the most wheelspin, as a slip ratio. 0 = off.
 @export_range(0.0, 1.0, 0.01) var wheelspin: float = 0.13
+## The share of it that is left with full steering, so the tyres stay quiet when you
+## accelerate through a corner.
+@export_range(0.1, 1.0, 0.05) var corner_wheelspin: float = 0.4
 
 ## How firmly a car on two wheels is put back on four. 0 = it can roll over.
 @export_range(0.0, 100.0, 1.0) var roll_help: float = 45.0
@@ -113,6 +115,17 @@ func get_slide_angle() -> float:
 	return atan2(car.linear_velocity.dot(car.global_basis.x), ahead)
 
 
+## The same angle at the rear axle.
+func _get_rear_angle() -> float:
+	var ahead := car.get_forward_speed()
+	if ahead < 4.0:
+		return 0.0
+	var to_axle := car.wheels[2].home.z - car.center_of_mass.z
+	var aside := car.linear_velocity.dot(car.global_basis.x) \
+			+ car.angular_velocity.dot(car.global_basis.y) * to_axle
+	return atan2(aside, ahead)
+
+
 ## The most the front wheels turn at this speed: enough for the corner, plus the angle at
 ## which the tyres grip best.
 func get_max_steering_angle() -> float:
@@ -140,7 +153,8 @@ func get_wheelspin_limit() -> float:
 		return slide_wheelspin
 	# A little smoke when setting off.
 	var slow := 1.0 - clampf(absf(car.get_forward_speed()) / LAUNCH_SPEED, 0.0, 1.0)
-	return lerpf(wheelspin, maxf(wheelspin, launch_wheelspin), slow)
+	return lerpf(wheelspin, maxf(wheelspin, launch_wheelspin), slow) \
+			* lerpf(1.0, corner_wheelspin, absf(_steer))
 
 
 ## Turning force from the assists, for the whole physics step.
@@ -179,8 +193,8 @@ func _get_yaw_push(turning: float) -> float:
 	var speed := car.get_forward_speed()
 	if speed < 6.0:
 		return 0.0
-	if car.brake_drift.is_active:
-		return car.brake_drift.get_yaw_push(turning, _get_path_turning())
+	if car.easy_drift.is_active:
+		return car.easy_drift.get_yaw_push(turning, _get_path_turning())
 	var slide := get_slide_angle()
 	if absf(slide) > deg_to_rad(drift_start_angle):
 		# In a slide, only slow down a spin: the nose turning away much faster than the
@@ -242,7 +256,11 @@ func _turn_wheels() -> void:
 
 ## Notices a real slide of the rear tyres.
 func _watch_slide() -> void:
-	var angle := absf(rad_to_deg(get_slide_angle()))
+	# Only when the middle and the back of the car both slide the same way. In a tight slow
+	# corner, one of them always points away from its path.
+	var middle := rad_to_deg(get_slide_angle())
+	var rear := rad_to_deg(_get_rear_angle())
+	var angle := minf(absf(middle), absf(rear)) if middle * rear > 0.0 else 0.0
 	var is_fast := car.get_forward_speed() > SLOWEST_DRIFT
 	var start := drift_start_angle * (END_SHARE if is_drifting else 1.0)
 	var slides := is_fast and _air_time < 0.25 and angle > start and not _is_on_dirt()

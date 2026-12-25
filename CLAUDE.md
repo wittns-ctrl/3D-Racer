@@ -52,8 +52,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
-- The driving is realistic but forgiving (the owner asked for this instead of the older
-  arcade driving). `Car` is a RigidBody3D with four `CarWheel` nodes, and calls these in
+- The springs, tyres and engine are realistic, but steering, corners and drifts are
+  arcade-like, as in Asphalt 8 (the owner asked for both). `Car` is a RigidBody3D with four `CarWheel` nodes, and calls these in
   each physics step: `Powertrain` (engine, clutch, gears, drive split, differential),
   `DriverAssists` (steering, counter-steer, traction control, spin help) and `CarDynamics`
   (springs, roll bars, tyres, brakes with ABS, air). Tune them in the Inspector of
@@ -61,12 +61,14 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The brake key brakes in any direction (also after a spin). The car only reverses when it
   stands still: on a new press at once, or after holding on for `Car.REVERSE_DELAY`.
   `CarDynamics.abs_slip` sets how well the car steers while braking.
-- There are two drifts. The handbrake one is real: the rear tyres slide, and the accelerator
-  holds it. The brake one (`BrakeDrift`, the owner asked for braking like in Asphalt 8) is a
-  mode: brake while steering above 50 km/h starts it, it keeps its speed, and straightening or
-  a second tap ends it. Holding the brake slows it down. In a straight line the brake only
-  brakes. It is off for the rivals (`enabled` in `opponent.tscn`).
-- `handling.is_drifting` notices both kinds, for sounds and smoke.
+- The brake key only brakes, also while steering (the owner's wish). The drift key
+  (`handbrake`, Space) works like in Asphalt 8 (`EasyDrift`): tap it while steering above
+  50 km/h, and the drift keeps its speed until you straighten, tap again or brake. Without
+  steering, or when slow, it is a real handbrake. It is off for the rivals (`enabled` in
+  `opponent.tscn`). `handling.is_drifting` notices every slide, for sounds and smoke.
+- Steering is like in Asphalt 8 too: quick (`DriverAssists.turn_in_time`), and
+  `CarDynamics.corner_help` lets every car corner tighter than real tyres can. Rivals and the
+  braking line count on a part of that (`RacingLine.CORNER_TRUST`).
 - `CarDynamics` only pushes with impulses. Never set a moving car's `linear_velocity` in the
   game. Tests that do must also set every wheel's `spin_speed`, or the car skids.
 - The nitrous (`Powertrain.has_nitrous`) is off: the owner had nitro removed. It has no
@@ -136,7 +138,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
   opponents have the same physics as the player. They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  opponents lap in 29.3, 29.8 and 30.9 s without traffic. The owner's best lap of 26.79 s is
+  opponents lap in 27.7, 28.5 and 29.7 s without traffic. The owner's best lap of 26.79 s is
   from the older arcade driving.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.

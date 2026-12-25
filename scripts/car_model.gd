@@ -182,8 +182,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_lamps(delta: float) -> void:
 	var car := get_parent() as Car
-	var is_braking := car.handbrake_input or car.get_braking() > 0.05 \
-			or (car.brake_drift.is_active and car.brake_input > 0.3)
+	var is_braking := car.is_handbrake_on() or car.get_braking() > 0.05
 	var wanted := 1.0 if is_braking or car.held else 0.0
 	if wanted != _braking:
 		_braking = move_toward(_braking, wanted, delta / LAMP_TIME)

@@ -8,6 +8,9 @@ const PASSES: Array[int] = [16, 8, 4, 2]
 const ROUNDS: int = 50
 ## How hard the road may drop away under a car, in m/s². Gravity is 9.8.
 const CREST_GRIP: float = 4.5
+## Corners can be taken with more than real grip (see CarDynamics.corner_help). This is the
+## part of it that the rivals and the braking line count on.
+const CORNER_TRUST: float = 1.2
 
 ## How far to the right of the middle of the road the line is, at each slice.
 var offsets: PackedFloat32Array
@@ -61,7 +64,7 @@ func get_speeds(grip: float, braking: float, fastest: float, pace: float) -> Pac
 	var speeds := PackedFloat32Array()
 	speeds.resize(count)
 	for i in count:
-		var corner_speed := sqrt(grip / maxf(bends[i], 0.0001))
+		var corner_speed := sqrt(grip * CORNER_TRUST / maxf(bends[i], 0.0001))
 		# Any faster over a hilltop, and the car would take off.
 		var crest_speed := sqrt(CREST_GRIP / maxf(crests[i], 0.0001))
 		speeds[i] = minf(minf(corner_speed, crest_speed), fastest) * pace

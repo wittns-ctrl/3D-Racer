@@ -39,6 +39,12 @@ extends Node
 @export_range(0.3, 5.0, 0.1) var wheel_inertia: float = 1.3
 @export_range(0.0, 0.1, 0.001) var rolling_resistance: float = 0.013
 
+@export_group("Cornering")
+## Makes corners tighter than real tyres can, like in arcade racing games. 1 = real.
+@export_range(1.0, 2.5, 0.05) var corner_help: float = 1.8
+## The same at 300 km/h. Lower = calmer when very fast.
+@export_range(1.0, 2.5, 0.05) var corner_help_fast: float = 1.35
+
 @export_group("Surfaces")
 @export_range(0.1, 1.2, 0.05) var wet_grip: float = 0.78
 @export_range(0.1, 1.2, 0.05) var kerb_grip: float = 0.92
@@ -51,6 +57,9 @@ extends Node
 @export_range(5.0, 150.0, 1.0) var brake_torque: float = 52.0
 ## The share of the braking that the front wheels do.
 @export_range(0.3, 0.9, 0.01) var brake_balance: float = 0.6
+## The same with full steering. Higher = the back of the car stays calmer when braking in
+## a corner.
+@export_range(0.3, 0.95, 0.01) var corner_brake_balance: float = 0.78
 @export_range(0.0, 10000.0, 100.0, "suffix:N·m") var handbrake_torque: float = 3500.0
 ## Stops the wheels from locking.
 @export var has_abs: bool = true
@@ -104,7 +113,14 @@ func _set_up() -> void:
 ## The sideways push the tyres can give at this speed, in m/s².
 func get_corner_grip(speed: float) -> float:
 	var push := GRAVITY + (front_downforce + rear_downforce) * speed * speed / car.mass
-	return car.front_grip * grip_scale * push * 0.95
+	return car.front_grip * grip_scale * push * 0.95 * get_corner_help(speed)
+
+
+## How much more the tyres push sideways than real ones.
+func get_corner_help(speed: float) -> float:
+	var fast := clampf(speed * 3.6 / 300.0, 0.0, 1.0)
+	# Not at walking speed, so a parked car stands still.
+	return lerpf(1.0, lerpf(corner_help, corner_help_fast, fast), smoothstep(2.0, 8.0, speed))
 
 
 func update(delta: float) -> void:
@@ -141,7 +157,7 @@ func update(delta: float) -> void:
 	var velocity := car.linear_velocity
 	var turning := car.angular_velocity
 	var assist_torque := assists.get_torque(delta)
-	var drift_push := car.brake_drift.get_force()
+	var drift_push := car.easy_drift.get_force()
 	var total := Vector3.ZERO
 	var total_torque := Vector3.ZERO
 	var step := delta / STEPS
@@ -163,7 +179,8 @@ func update(delta: float) -> void:
 	var bend := tan(PI / (2.0 * grip_falloff))
 	var to_body := basis.inverse()
 	var mass := car.mass
-	var slides_rear := car.handbrake_input
+	var slides_rear := car.is_handbrake_on()
+	var extra_side := get_corner_help(velocity.length()) - 1.0
 	var abs_limit := peak_slip_ratio * abs_slip
 	var axles := basis.z * (wheels[0].home.z - _middle.z)
 	var rear_axles := basis.z * (wheels[2].home.z - _middle.z)
@@ -215,7 +232,8 @@ func update(delta: float) -> void:
 				wheel.side_force = y * per_slip
 				var tire_force := forwards[i] * wheel.forward_force + lefts[i] * wheel.side_force
 				tire_force += normals[i] * loads[i]
-				force += tire_force
+				# The help pushes at the middle of the car, so it doesn't make it lean.
+				force += tire_force + lefts[i] * wheel.side_force * extra_side
 				torque += arms[i].cross(tire_force)
 				stiffness = per_slip / (peak_slip_ratio * least) * radius * radius
 
@@ -233,6 +251,10 @@ func update(delta: float) -> void:
 					wheel.slip_angle = atan2(-aside, least)
 					wheel.slip = slip
 			else:
+				# A wheel that lifts in a corner mustn't spin up, or it squeals when it lands.
+				if touches.count(true) >= 2 and push * speed > 0.0 and absf(wheel.spin_speed * radius) \
+						> absf(speed) + slip_limit * maxf(absf(speed), SLOWEST):
+					push = 0.0
 				wheel.slip = 0.0
 				wheel.forward_force = 0.0
 				wheel.side_force = 0.0
@@ -277,8 +299,9 @@ func _get_loads(velocity: Vector3, turning: Vector3, arms: Array[Vector3],
 
 func _get_brake_torques() -> PackedFloat32Array:
 	var pedal := car.get_braking() * car.brake_strength * brake_torque
-	var front := pedal * brake_balance / 0.6
-	var rear := pedal * (1.0 - brake_balance) / 0.6
+	var balance := lerpf(brake_balance, corner_brake_balance, absf(car.handling.get_steering()))
+	var front := pedal * balance / 0.6
+	var rear := pedal * (1.0 - balance) / 0.6
 	if car.is_handbrake_on():
 		rear = maxf(rear, handbrake_torque)
 		if car.held:

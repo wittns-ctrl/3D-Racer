@@ -101,7 +101,7 @@ var puddle_grip: float = 1.0
 @onready var handling: DriverAssists = $DriverAssists
 @onready var dynamics: CarDynamics = $CarDynamics
 @onready var powertrain: Powertrain = $Powertrain
-@onready var brake_drift: BrakeDrift = $BrakeDrift
+@onready var easy_drift: EasyDrift = $EasyDrift
 ## Front left, front right, rear left, rear right.
 @onready var wheels: Array[CarWheel] = [
 	$WheelFrontLeft, $WheelFrontRight, $WheelRearLeft, $WheelRearRight]
@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	_read_controls(delta)
 	if has_finished:
 		_stop_after_finish()
-	brake_drift.update(delta)
+	easy_drift.update(delta)
 	_read_pedals(delta)
 	powertrain.update(delta, throttle, _wants_reverse)
 	handling.update(delta)
@@ -305,7 +305,7 @@ func _place_car(new_transform: Transform3D) -> void:
 	for wheel in wheels:
 		wheel.stop()
 	handling.stop_moves()
-	brake_drift.stop()
+	easy_drift.stop()
 	reset_physics_interpolation()
 
 
@@ -336,7 +336,7 @@ func get_braking() -> float:
 
 
 func is_handbrake_on() -> bool:
-	return handbrake_input or held
+	return (handbrake_input and easy_drift.is_handbrake_free()) or held
 
 
 ## One pair of pedals does four things: speeding up, braking, and both in reverse.
@@ -360,12 +360,12 @@ func _read_pedals(delta: float) -> void:
 		if _wants_reverse:
 			throttle = brake_input
 		else:
-			_braking = brake_drift.get_pedal(brake_input)
+			_braking = brake_input
 			# Braking comes first, but a little accelerator helps to hold a slide.
-			throttle = accelerate_input * (1.0 - _braking)
+			throttle = accelerate_input * (1.0 - brake_input)
 	if accelerate_input > 0.0 and _braking == 0.0:
 		_wants_reverse = false
-	if handbrake_input and not held and not handling.is_drifting:
+	if is_handbrake_on() and not held and not handling.is_drifting:
 		# The handbrake opens the clutch.
 		throttle = 0.0
 

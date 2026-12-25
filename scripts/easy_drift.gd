@@ -1,23 +1,22 @@
-class_name BrakeDrift
+class_name EasyDrift
 extends Node
-## The brake key works like in Asphalt 8. In a straight line it only brakes. While
-## steering, a tap throws the car into a drift that keeps its speed. Car calls this in
-## every physics step.
+## The drift key works like in Asphalt 8: tap it while steering, and the car swings into
+## a drift that keeps its speed. Car calls this in every physics step.
 ##
 ## Steer into the corner to keep drifting. Straighten up to leave the drift, or tap the
-## brake again to snap out of it. Holding the brake slows the drift down.
+## key again to snap out of it. The brake ends the drift too, and always brakes.
 ##
-## The handbrake is different: that slide comes only from the tyres.
+## Without steering, or when slow, the key is an ordinary handbrake.
 
 @export var car: Car
-## Off for the rivals, who only brake when they want to slow down.
+## Off for the rivals, who only use the handbrake to stand still.
 @export var enabled: bool = true
 
 @export_group("Start")
-## Below this speed the brake only brakes.
+## Below this speed the key is only a handbrake.
 @export_range(10.0, 150.0, 1.0, "suffix:km/h") var min_speed: float = 50.0
-## How far you must steer. Higher = small corrections while braking never start a drift.
-@export_range(0.1, 1.0, 0.05) var min_steering: float = 0.5
+## How far you must steer.
+@export_range(0.1, 1.0, 0.05) var min_steering: float = 0.4
 
 @export_group("Drift")
 ## How far the nose points into the corner with full steering.
@@ -25,18 +24,14 @@ extends Node
 ## How quickly the car swings into and out of the drift.
 @export_range(1.0, 15.0, 0.5) var response: float = 5.0
 ## How tightly the drift turns, compared with normal cornering at that speed.
-@export_range(0.5, 2.0, 0.05) var cornering: float = 1.2
+@export_range(0.5, 2.0, 0.05) var cornering: float = 1.1
 
 @export_group("Speed lost each second")
 ## With the accelerator down.
 @export_range(0.0, 20.0, 0.5, "suffix:m/s²") var loss: float = 1.0
 ## Without the accelerator.
 @export_range(0.0, 20.0, 0.5, "suffix:m/s²") var coasting_loss: float = 4.0
-## While holding the brake. A short tap costs almost nothing.
-@export_range(0.0, 20.0, 0.5, "suffix:m/s²") var braking_loss: float = 11.0
 
-## Holding the brake longer than this is braking, not a tap. In seconds.
-const TAP_TIME: float = 0.3
 ## Letting go of the steering for this long ends the drift, in seconds.
 const STRAIGHTEN_WAIT: float = 0.12
 ## The drift is over when the nose is this close to the direction of travel, in degrees.
@@ -46,7 +41,7 @@ const END_SPEED: float = 0.6
 ## A drift survives small bumps, but not a shock bigger than this.
 const BIGGEST_SHOCK: float = 0.25
 ## The most this script may push (m/s²) and turn (rad/s²) the car.
-const MOST_PUSH: float = 22.0
+const MOST_PUSH: float = 26.0
 const MOST_TURN: float = 30.0
 
 var is_active: bool = false
@@ -54,14 +49,11 @@ var is_active: bool = false
 ## 1 = drifting to the left, -1 = to the right.
 var _side: float = 0.0
 var _is_leaving: bool = false
-## The driver tapped the brake again, so steering can't keep the drift going.
+## The driver ended the drift, so steering can't keep it going.
 var _is_snapping: bool = false
 var _straight_time: float = 0.0
-var _press_time: float = 0.0
-## The brake must be let go before it can do something new.
-var _is_brake_ready: bool = true
-## This press ended a drift, so a short one doesn't brake.
-var _ended_drift: bool = false
+## This press started or ended a drift. The key must be let go before it does more.
+var _is_press_used: bool = false
 ## Extra push along the direction of travel (x) and towards the left of it (y), in m/s².
 var _push: Vector2 = Vector2.ZERO
 
@@ -71,21 +63,17 @@ func stop() -> void:
 	is_active = false
 	_is_leaving = false
 	_is_snapping = false
-	_ended_drift = false
 	_push = Vector2.ZERO
 
 
-## Reads the brake, before the pedals do their work.
 func update(delta: float) -> void:
-	var is_pressed := car.brake_input > 0.3
-	_press_time = _press_time + delta if is_pressed else 0.0
+	var is_pressed := car.handbrake_input
 	if not is_pressed:
-		_is_brake_ready = true
-		_ended_drift = false
+		_is_press_used = false
 	if is_active:
 		_watch_end(delta, is_pressed)
-	elif is_pressed and _is_brake_ready and _can_start():
-		_is_brake_ready = false
+	elif is_pressed and not _is_press_used and _can_start():
+		_is_press_used = true
 		is_active = true
 		_is_leaving = false
 		_is_snapping = false
@@ -95,11 +83,11 @@ func update(delta: float) -> void:
 		_find_push()
 
 
-## The part of the pedal that goes to the real brakes.
-func get_pedal(brake: float) -> float:
-	if is_active or (_ended_drift and _press_time < TAP_TIME):
-		return 0.0
-	return brake
+## False while the key is busy with a drift, so the rear wheels don't lock.
+func is_handbrake_free() -> bool:
+	if not _is_press_used:
+		return true
+	return not is_active and car.get_forward_speed() * 3.6 < min_speed * END_SPEED
 
 
 ## The push on the car, in newtons. It makes up for the speed that sliding tyres lose.
@@ -119,7 +107,7 @@ func get_yaw_push(turning: float, path_turning: float) -> float:
 
 
 func _can_start() -> bool:
-	return enabled and not car.held and not car.has_finished and not car.handbrake_input \
+	return enabled and not car.held and not car.has_finished and car.brake_input < 0.1 \
 			and car.get_forward_speed() * 3.6 > min_speed and car.crash.shock < BIGGEST_SHOCK \
 			and car.handling.get_steering() * signf(car.steer_input) > min_steering \
 			and car.handling.is_on_road()
@@ -129,13 +117,14 @@ func _watch_end(delta: float, is_pressed: bool) -> void:
 	# 1 = steering into the corner, -1 = out of it.
 	var into := car.steer_input * _side
 	_straight_time = _straight_time + delta if into < 0.1 else 0.0
-	if is_pressed and _is_brake_ready:
-		_is_brake_ready = false
+	if is_pressed and not _is_press_used:
+		_is_press_used = true
 		_is_snapping = true
-		_ended_drift = true
+	if car.brake_input > 0.1:
+		_is_snapping = true
 	_is_leaving = _is_snapping or _straight_time > STRAIGHTEN_WAIT
-	if car.get_forward_speed() * 3.6 < min_speed * END_SPEED or car.handbrake_input \
-			or car.has_finished or car.crash.shock > BIGGEST_SHOCK or not car.handling.is_on_road() \
+	if car.get_forward_speed() * 3.6 < min_speed * END_SPEED or car.has_finished \
+			or car.crash.shock > BIGGEST_SHOCK or not car.handling.is_on_road() \
 			or (_is_leaving and _get_angle() < deg_to_rad(END_ANGLE)):
 		is_active = false
 		_push = Vector2.ZERO
@@ -149,10 +138,11 @@ func _find_push() -> void:
 	var into := clampf(car.steer_input * _side, 0.0, 1.0)
 	var grip := car.dynamics.get_corner_grip(car.linear_velocity.length())
 	var wanted := Vector2(-loss, grip * cornering * lerpf(0.4, 1.0, into) * _side)
-	if car.brake_input > 0.3 and _press_time > TAP_TIME:
-		wanted.x = -braking_loss * car.brake_input
-	elif car.accelerate_input < 0.1:
+	if car.accelerate_input < 0.1:
 		wanted.x = -coasting_loss
+	if car.brake_input > 0.1:
+		# The brakes do their work without any push.
+		wanted.x = now.x - _push.x
 	if _is_leaving:
 		# The tyres pull the car to where its nose points.
 		wanted.y = now.y - _push.y
