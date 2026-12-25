@@ -37,6 +37,7 @@ func _ready() -> void:
 
 
 func restart() -> void:
+	Music.play(Music.RACE)
 	_time_since_finish = -1.0
 	_shows_table = false
 	_stars_before = Progress.get_stars()
@@ -66,6 +67,7 @@ func _process(delta: float) -> void:
 func _on_player_finished() -> void:
 	_time_since_finish = 0.0
 	var place := race.get_player_place()
+	Music.play(Music.WIN if place == 1 else Music.RESULTS)
 	_title.text = "You win!" if place == 1 else "You finished %s" % TextFormat.place(place)
 	if place == 1:
 		Progress.add_win(GameSettings.track)
@@ -153,6 +155,8 @@ func _show_championship_table() -> void:
 		return
 	_title.text = "You are the champion!" if place == 0 else "You came %s" % TextFormat.place(place + 1)
 	_again_button.text = "Finish"
+	if place == 0:
+		Music.play(Music.WIN)
 	_show_news()
 
 

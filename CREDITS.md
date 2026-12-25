@@ -108,9 +108,30 @@ Made from a recording chosen by the project owner:
 - **Changes made:** short parts were cut out, brought to a steady pitch and made
   into loops.
 
+## Music and crash sound
+
+Chosen by the project owner. The names come from the file names:
+
+- **Menu music** (`music_menu.ogg`): "Podcast Music Intro Version 6 (Ridingx27)" by
+  BombinSound (`bombinsound-podcast-music-intro-version-6-ridingx27-617276.mp3`)
+- **Race music** (`music_race.ogg`): "Car Car Music" by Alex Morgan
+  (`alex-morgan-car-car-music-545487.mp3`)
+- **Winning** (`music_win.ogg`): "Upbeat Background Music Logo Version Rise" by
+  BombinSound (`bombinsound-upbeat-background-music-logo-version-rise-599998.mp3`)
+- **Results music** (`music_results.ogg`): "Upbeat Advertising Version 7 (Only Time)" by
+  BombinSound (`bombinsound-upbeat-advertising-version-7-only-time-626842.mp3`)
+- **Hard crashes** (`crash_real.wav`): "Car Crash Sound Effect" by Dragon Studio
+  (`dragon-studio-car-crash-sound-effect-376874.mp3`)
+
+- **Source and license:** the file names match the style used by Pixabay
+  (https://pixabay.com/service/license-summary/). To be confirmed.
+- **Files:** `assets/audio/`
+- **Changes made:** loudness evened out, the music cut into loops (except the winning
+  piece), and the silence before the crash removed.
+
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, crash, scraping, tire and menu sounds,
+The road, curbs, barriers, grass, cones, ramps, light crash, scraping, tire and menu sounds,
 shaders and scripts were made for
 this project and use no other downloaded assets.
 

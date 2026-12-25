@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Volume, fullscreen, graphics and gamepad vibration.
+## Volume, music, fullscreen, graphics and gamepad vibration.
 ## Used by the main menu and the pause menu: call open(), then wait for closed.
 
 signal closed
@@ -14,6 +14,9 @@ var _daylight: Node
 @onready var _volume_name: Label = $Shade/Centre/Panel/Rows/Volume/Name
 @onready var _volume: HSlider = $Shade/Centre/Panel/Rows/Volume/Slider
 @onready var _volume_label: Label = $Shade/Centre/Panel/Rows/Volume/Percent
+@onready var _music_name: Label = $Shade/Centre/Panel/Rows/Music/Name
+@onready var _music: HSlider = $Shade/Centre/Panel/Rows/Music/Slider
+@onready var _music_label: Label = $Shade/Centre/Panel/Rows/Music/Percent
 @onready var _fullscreen: ChoiceButton = $Shade/Centre/Panel/Rows/Fullscreen
 @onready var _graphics: ChoiceButton = $Shade/Centre/Panel/Rows/Graphics
 @onready var _vibration: ChoiceButton = $Shade/Centre/Panel/Rows/Vibration
@@ -29,6 +32,9 @@ func _ready() -> void:
 	_volume.focus_entered.connect(_volume_name.set_modulate.bind(CHOSEN_COLOR))
 	_volume.focus_exited.connect(_volume_name.set_modulate.bind(Color.WHITE))
 	_volume.value_changed.connect(_on_volume_changed)
+	_music.focus_entered.connect(_music_name.set_modulate.bind(CHOSEN_COLOR))
+	_music.focus_exited.connect(_music_name.set_modulate.bind(Color.WHITE))
+	_music.value_changed.connect(_on_music_changed)
 	_fullscreen.chosen.connect(_on_fullscreen_chosen)
 	_graphics.chosen.connect(_daylight.choose_quality)
 	# F1, F2 and F3 work here too.
@@ -40,6 +46,7 @@ func _ready() -> void:
 
 func open() -> void:
 	_volume.set_value_no_signal(GameSettings.volume)
+	_music.set_value_no_signal(GameSettings.music)
 	_show_volume()
 	_fullscreen.show_choice(int(GameSettings.fullscreen))
 	_graphics.show_choice(GameSettings.graphics)
@@ -63,6 +70,7 @@ func _input(event: InputEvent) -> void:
 
 func _show_volume() -> void:
 	_volume_label.text = "%d%%" % GameSettings.volume
+	_music_label.text = "%d%%" % GameSettings.music
 
 
 func _on_volume_changed(value: float) -> void:
@@ -72,6 +80,13 @@ func _on_volume_changed(value: float) -> void:
 	if not _sample.playing:
 		_sample.play()
 	_sample_timer.start(SAMPLE_TIME)
+
+
+## The music itself lets the player hear the change.
+func _on_music_changed(value: float) -> void:
+	GameSettings.music = roundi(value)
+	GameSettings.apply_volume()
+	_show_volume()
 
 
 func _on_fullscreen_chosen(index: int) -> void:

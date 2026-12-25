@@ -72,6 +72,7 @@ var _is_loading: bool = false
 
 
 func _ready() -> void:
+	Music.play(Music.MENU)
 	_start_angle = _camera_pivot.rotation.y
 
 	_car_choice.choices = PackedStringArray(CarList.NAMES)

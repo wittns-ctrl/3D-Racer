@@ -64,7 +64,7 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Ui/Home/Rows"]
 layout_mode = 2
-text = "Racing Game"
+text = "Asphalt Redline"
 label_settings = SubResource("title")
 horizontal_alignment = 1
 

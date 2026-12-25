@@ -22,6 +22,8 @@ static var difficulty: Difficulty = Difficulty.NORMAL
 static var graphics: int = 0
 ## Loudness of the whole game, from 0 to 100.
 static var volume: int = 100
+## Loudness of the music, from 0 to 100.
+static var music: int = 70
 static var fullscreen: bool = false
 ## Lets the gamepad shake.
 static var vibration: bool = true
@@ -56,6 +58,7 @@ static func _load() -> void:
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
+	music = clampi(int(file.get_value("sound", "music", music)), 0, 100)
 	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
@@ -65,6 +68,9 @@ static func _load() -> void:
 static func apply_volume() -> void:
 	AudioServer.set_bus_volume_linear(0, volume / 100.0)
 	AudioServer.set_bus_mute(0, volume == 0)
+	var bus := AudioServer.get_bus_index(&"Music")
+	AudioServer.set_bus_volume_linear(bus, music / 100.0)
+	AudioServer.set_bus_mute(bus, music == 0)
 
 
 static func apply_fullscreen() -> void:
@@ -104,6 +110,7 @@ static func save() -> void:
 	file.set_value("display", "fullscreen", fullscreen)
 	file.set_value("controls", "vibration", vibration)
 	file.set_value("sound", "volume", volume)
+	file.set_value("sound", "music", music)
 	file.set_value("race", "track", track)
 	file.set_value("race", "car", car)
 	var error := file.save(SAVE_PATH)

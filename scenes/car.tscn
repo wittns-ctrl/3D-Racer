@@ -12,8 +12,7 @@
 [ext_resource type="Script" path="res://scripts/crash_sound.gd" id="c"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_1.wav" id="c0"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_2.wav" id="c1"]
-[ext_resource type="AudioStream" path="res://assets/audio/crash_hard_1.wav" id="c2"]
-[ext_resource type="AudioStream" path="res://assets/audio/crash_hard_2.wav" id="c3"]
+[ext_resource type="AudioStream" path="res://assets/audio/crash_real.wav" id="c2"]
 [ext_resource type="AudioStream" path="res://assets/audio/scrape.wav" id="c4"]
 [ext_resource type="Script" path="res://scripts/tire_effects.gd" id="tire"]
 [ext_resource type="Script" path="res://scripts/tire_sound.gd" id="tire_sound"]
@@ -36,9 +35,8 @@ stream_1/stream = ExtResource("c1")
 
 [sub_resource type="AudioStreamRandomizer" id="hard"]
 random_pitch = 1.12
-streams_count = 2
+streams_count = 1
 stream_0/stream = ExtResource("c2")
-stream_1/stream = ExtResource("c3")
 
 [sub_resource type="PlaneMesh" id="mark"]
 material = ExtResource("skid")

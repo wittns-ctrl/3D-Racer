@@ -1,4 +1,4 @@
-# Racing Game
+# Asphalt Redline
 
 A 3D racing game made with Godot 4.7.1 and GDScript. The owner is a beginner
 on Fedora KDE Plasma, so explain things simply and give exact steps.
@@ -116,8 +116,14 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Maps without a Race node
   leave `race` empty on the Hud, which hides the countdown, place and map.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).
+- `Music.play(Music.MENU)` changes the music (`music.gd`, autoload `MusicPlayer`). The menu,
+  `results_screen.gd` (race, win, results) call it. The Music slider sets the `Music` bus.
+  Each `.ogg` loops from the `loop_offset` in its import settings; the win piece doesn't loop.
+- The saves stay in the folder with the game's old name (`custom_user_dir_name` in
+  `project.godot`). Don't remove that, or players lose their stars and best laps.
 - `crash_sound.gd` reacts to sudden speed changes while the car's body touches
-  something. The crash and scrape sounds were generated for this project.
+  something. Hard hits use a downloaded
+  recording; light hits and scrapes were generated for this project.
 - The best lap of each track is saved in `user://best_lap.cfg`. Run tests that drive laps with
   `XDG_DATA_HOME` set to a temporary folder, so they don't overwrite it.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
