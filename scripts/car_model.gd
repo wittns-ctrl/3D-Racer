@@ -40,7 +40,16 @@ class WheelVisual:
 ## A parked car sinks this far into its suspension, in metres.
 const SITS_LOWER: float = 0.036
 
+## The brake lights take this long to reach full brightness, in seconds.
+const LAMP_TIME: float = 0.08
+## The LaFerrari's size, for its shadow. The other cars have it in their CarSpec.
+const LA_FERRARI_LOW := Vector3(-0.98, 0.1, -2.15)
+const LA_FERRARI_HIGH := Vector3(0.98, 1.15, 2.52)
+
 var _wheels: Array[WheelVisual] = []
+## The parts with lamps.
+var _lamps: Array[MeshInstance3D] = []
+var _braking: float = 0.0
 
 
 func _ready() -> void:
@@ -55,6 +64,10 @@ func _ready() -> void:
 		_apply_paint(car.paint)
 		_add_mirrors()
 		_set_up_la_ferrari()
+	_lamps = CarLook.improve(self, car)
+	var is_la_ferrari := car.spec == null
+	CarLook.add_shadow(car, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
+			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high)
 	_follow_wheels()
 
 
@@ -111,8 +124,18 @@ func _apply_paint(paint: Material) -> void:
 				part.set_surface_override_material(surface, paint)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_follow_wheels()
+	_update_lamps(delta)
+
+
+func _update_lamps(delta: float) -> void:
+	var car := get_parent() as Car
+	var is_braking := car.handbrake_input or (car.brake_input > 0.05 and car.get_forward_speed() > 1.0)
+	var wanted := 1.0 if is_braking or car.held else 0.0
+	if wanted != _braking:
+		_braking = move_toward(_braking, wanted, delta / LAMP_TIME)
+		CarLook.set_braking(_lamps, _braking)
 
 
 func _add_pivot(centre: Vector3) -> Node3D:

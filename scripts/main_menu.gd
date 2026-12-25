@@ -48,6 +48,7 @@ var _start_angle: float
 @onready var _summary: Label = $Ui/RacePage/Rows/Summary
 @onready var _laps: ChoiceButton = $Ui/RacePage/Rows/Laps
 @onready var _difficulty: ChoiceButton = $Ui/RacePage/Rows/Difficulty
+@onready var _traffic: ChoiceButton = $Ui/RacePage/Rows/Traffic
 @onready var _start_button: Button = $Ui/RacePage/Rows/Start
 
 @onready var _cup_page: Control = $Ui/ChampionshipPage
@@ -94,6 +95,7 @@ func _ready() -> void:
 		choice.chosen.connect(_on_laps_chosen)
 	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
 		choice.chosen.connect(_on_difficulty_chosen)
+	_traffic.chosen.connect(_on_traffic_chosen)
 	_stars.text = "%d of %d stars" % [Progress.get_stars(), Progress.get_most_stars()]
 
 	_race_button.pressed.connect(_choose_single_race)
@@ -163,6 +165,7 @@ func _show_page(page: Page) -> void:
 		choice.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
 	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
 		choice.show_choice(GameSettings.difficulty)
+	_traffic.show_choice(int(GameSettings.traffic))
 	if page == Page.CHAMPIONSHIP:
 		_show_championship()
 	if page == Page.HOME and came_from != Page.HOME and _wants_championship:
@@ -305,6 +308,11 @@ func _on_laps_chosen(index: int) -> void:
 
 func _on_difficulty_chosen(index: int) -> void:
 	GameSettings.difficulty = index as GameSettings.Difficulty
+	GameSettings.save()
+
+
+func _on_traffic_chosen(index: int) -> void:
+	GameSettings.traffic = index == 1
 	GameSettings.save()
 
 

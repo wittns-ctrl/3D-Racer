@@ -8,7 +8,7 @@ extends VehicleBody3D
 @export var spec: CarSpec
 ## Use the car chosen in the main menu.
 @export var chosen_in_menu: bool = false
-## Drive like an arcade racer, with drifts and nitro. See arcade_handling.gd.
+## Drive like an arcade racer, with drifts. See arcade_handling.gd.
 @export var arcade: bool = true
 
 @export_group("Speed")
@@ -83,8 +83,6 @@ var accelerate_input: float = 0.0
 var brake_input: float = 0.0
 var steer_input: float = 0.0
 var handbrake_input: bool = false
-## True only in the step when nitro was pressed.
-var nitro_input: bool = false
 
 ## Height of a wheel's mounting point above the middle of the wheel.
 const MOUNT_ABOVE_WHEEL: float = 0.2011
@@ -200,7 +198,6 @@ func _read_controls(_delta: float) -> void:
 	# In Godot, a positive steering angle turns left.
 	steer_input = Input.get_axis("steer_right", "steer_left")
 	handbrake_input = Input.is_action_pressed("handbrake")
-	nitro_input = Input.is_action_just_pressed("nitro")
 
 
 ## Takes over the pedals after the finish. The driver can still steer.
@@ -257,7 +254,7 @@ func reset_to_road() -> void:
 
 ## True if no other car is close to this place.
 func is_clear(spot: Vector3, room: float = 3.0) -> bool:
-	for other: Car in get_tree().get_nodes_in_group("cars"):
+	for other: Node3D in get_tree().get_nodes_in_group("cars") + get_tree().get_nodes_in_group("traffic"):
 		if other != self and other.global_position.distance_to(spot) < room:
 			return false
 	return true

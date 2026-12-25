@@ -18,6 +18,8 @@ const PACE_CHANGE: Dictionary[Difficulty, float] = {
 
 static var laps: int = 3
 static var difficulty: Difficulty = Difficulty.NORMAL
+## Ordinary cars on the road in single races.
+static var traffic: bool = true
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
 static var graphics: int = 0
 ## Loudness of the whole game, from 0 to 100.
@@ -55,6 +57,7 @@ static func _load() -> void:
 	if saved_laps in LAP_CHOICES:
 		laps = saved_laps
 	difficulty = clampi(int(file.get_value("race", "difficulty", difficulty)), 0, 2) as Difficulty
+	traffic = bool(file.get_value("race", "traffic", traffic))
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
@@ -105,6 +108,7 @@ static func save() -> void:
 	var file := ConfigFile.new()
 	file.set_value("race", "laps", laps)
 	file.set_value("race", "difficulty", difficulty)
+	file.set_value("race", "traffic", traffic)
 	file.set_value("display", "graphics", graphics)
 	file.set_value("display", "camera_view", camera_view)
 	file.set_value("display", "fullscreen", fullscreen)

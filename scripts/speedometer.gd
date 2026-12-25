@@ -27,7 +27,7 @@ func show_car(new_car: Car) -> void:
 	car = new_car
 	var fastest := car.top_speed
 	if car.handling != null:
-		fastest *= car.handling.nitro_speed[ArcadeHandling.Nitro.SHOCKWAVE]
+		fastest *= ArcadeHandling.EXIT_SPEED
 	if fastest > dial_max:
 		number_spacing = 40.0
 		dial_max = ceilf(fastest / number_spacing) * number_spacing

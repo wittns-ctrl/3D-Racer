@@ -14,6 +14,11 @@ uniform float visible_cap : hint_range(1.0, 1000.0) = 60.0;
 // starts the sky 30 degrees up in the photo.
 uniform float horizon_lift : hint_range(0.0, 0.4) = 0.0;
 
+// Turns the photo into golden hour: warm near the horizon and round the sun, and a
+// deeper blue above. White changes nothing.
+uniform vec3 horizon_tint : source_color = vec3(1.0);
+uniform vec3 top_tint : source_color = vec3(1.0);
+
 void sky() {
 	vec2 place = SKY_COORDS;
 	if (horizon_lift > 0.0) {
@@ -23,5 +28,9 @@ void sky() {
 	float cap = AT_CUBEMAP_PASS ? lighting_cap : visible_cap;
 	// Scale the whole colour down, so the capped sun keeps its tint.
 	float brightest = max(max(color.r, color.g), max(color.b, 0.0001));
-	COLOR = color * min(1.0, cap / brightest) * brightness;
+	color *= min(1.0, cap / brightest) * brightness;
+	float height = clamp(EYEDIR.y, 0.0, 1.0);
+	float near_sun = LIGHT0_ENABLED ? max(dot(EYEDIR, LIGHT0_DIRECTION), 0.0) : 0.0;
+	float warm = clamp(exp(-height * 5.0) + pow(near_sun, 5.0) * 0.6, 0.0, 1.0);
+	COLOR = color * mix(top_tint, horizon_tint, warm);
 }

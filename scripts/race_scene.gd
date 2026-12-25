@@ -21,6 +21,8 @@ func _enter_tree() -> void:
 	add_child(track)
 	move_child(track, 0)
 	$LapTimer.track = track
+	$RoadReflections.track = track
+	$Traffic.track = track
 	$Race.track = track
 	for place in grid.size():
 		grid[place].track = track

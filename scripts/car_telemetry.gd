@@ -38,7 +38,6 @@ var speed: float = 0.0
 var turbo_boost: float = 0.0
 ## True only in the step when the blow-off valve opens.
 var bov_trigger: bool = false
-var nitro_active: bool = false
 ## How hard the tyres drift or skid.
 var tire_slip: float = 0.0
 var surface: Surface = Surface.ASPHALT
@@ -57,11 +56,8 @@ func _physics_process(delta: float) -> void:
 	throttle_load = car.throttle
 	speed = clampf(absf(car.get_forward_speed()) * 3.6 / car.top_speed, 0.0, 1.0)
 	tire_slip = _tires.slide
-	nitro_active = false
-	if car.handling != null:
-		nitro_active = car.handling.is_boosting()
-		if car.handling.is_drifting:
-			tire_slip = maxf(tire_slip, car.handling.drift_amount)
+	if car.handling != null and car.handling.is_drifting:
+		tire_slip = maxf(tire_slip, car.handling.drift_amount)
 	surface = _find_surface()
 	_update_turbo(delta)
 	_update_enclosure(delta)

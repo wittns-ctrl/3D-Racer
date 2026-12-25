@@ -144,6 +144,20 @@ Chosen by the project owner:
 - **Changes made:** the steady squeal was cut out and made into a loop, and the low
   engine noise was removed.
 
+## Drift and passing sounds
+
+Chosen by the project owner. The names come from the file names:
+
+- **Drifting** (`tire_drift.wav`): number 110063 by olenchic (`olenchic--110063.mp3`)
+- **Passing another car** (`car_passing.wav`): "Fast Car Passing Sound" by moeeza3
+  (`moeeza3-fast-car-passing-sound-395038.mp3`)
+
+- **Source and license:** the file names match the style used by Pixabay
+  (https://pixabay.com/service/license-summary/). To be confirmed.
+- **Files:** `assets/audio/`
+- **Changes made:** the steady part of the drift was made into a loop with the low noise
+  removed. The passing sound was shortened, and made mono and louder.
+
 ## Logo
 
 The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.

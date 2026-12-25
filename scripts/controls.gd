@@ -14,7 +14,6 @@ const NAMES: Dictionary[StringName, String] = {
 	&"steer_left": "Steer left",
 	&"steer_right": "Steer right",
 	&"handbrake": "Drift / handbrake",
-	&"nitro": "Nitro",
 	&"reset_car": "Back to the road",
 	&"change_camera": "Change camera",
 	&"look_behind": "Look behind",

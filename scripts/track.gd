@@ -34,6 +34,13 @@ extends Path3D
 @export_range(1.0, 20.0, 0.5, "suffix:m") var barrier_gap: float = 4.0
 @export var barrier_material: Material
 
+@export_group("Street lamps")
+## Distance between lamps. They stand on both sides in turn. 0 = no lamps.
+@export_range(0.0, 200.0, 5.0, "suffix:m") var lamp_spacing: float = 45.0
+@export_range(3.0, 15.0, 0.5, "suffix:m") var lamp_height: float = 8.0
+@export var lamp_post_material: Material
+@export var lamp_light_material: Material
+
 @export_group("Grass")
 ## Grass tufts per square metre. Lower this if the game runs slowly.
 @export_range(0.0, 20.0, 0.5) var grass_density: float = 8.0
@@ -110,6 +117,15 @@ func get_grid_place(place: int) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, atan2(forward.x, forward.z)), spot)
 
 
+## How tightly the middle of the road turns here (1 / radius). Positive = left.
+func get_signed_bend(along: float) -> float:
+	return _bends[int(fposmod(along / _slice_length, _bends.size())) % _bends.size()]
+
+
+func get_bend(along: float) -> float:
+	return absf(get_signed_bend(along))
+
+
 ## The best way round, for opponents to follow. Worked out once, when first used.
 func get_racing_line() -> RacingLine:
 	if _racing_line == null:
@@ -159,7 +175,9 @@ func build() -> void:
 	_build_road()
 	_build_curbs()
 	_build_barriers()
+	_build_lamps()
 	_build_grass()
+	_generated.add_child(RubberLine.make(self))
 
 
 ## Waits a moment, so dragging a point doesn't rebuild on every tiny move.
@@ -325,6 +343,64 @@ func _build_barriers() -> void:
 		multimesh.set_instance_transform(i, posts[i])
 	var instance := MultiMeshInstance3D.new()
 	instance.name = "Posts"
+	instance.multimesh = multimesh
+	_generated.add_child(instance)
+
+
+## Lamps behind the barriers, leaning over the road.
+func _build_lamps() -> void:
+	if lamp_spacing <= 0.0:
+		return
+	var places: Array[Transform3D] = []
+	var distance := road_width / 2.0 + barrier_gap + 1.0
+	var pairs := maxi(roundi(curve.get_baked_length() / lamp_spacing / 2.0), 1)
+	for n in pairs * 2:
+		var slice := int(n * _points.size() / float(pairs * 2))
+		var side := -1.0 if n % 2 == 0 else 1.0
+		var spot := _beside(slice, side * distance, 0.0)
+		if _is_near_road(spot, distance - 0.5):
+			# Another part of the track passes here.
+			continue
+		# The arm points along -X, towards the road.
+		var arm := _rights[slice] * side
+		places.append(Transform3D(Basis(arm, Vector3.UP, arm.cross(Vector3.UP)), spot))
+
+	var post := CylinderMesh.new()
+	post.top_radius = 0.06
+	post.bottom_radius = 0.11
+	post.height = lamp_height
+	post.radial_segments = 8
+	post.rings = 1
+	_add_copies("LampPosts", post, lamp_post_material, places, Vector3(0.0, lamp_height / 2.0, 0.0))
+	var arm_mesh := BoxMesh.new()
+	arm_mesh.size = Vector3(2.4, 0.08, 0.08)
+	_add_copies("LampArms", arm_mesh, lamp_post_material, places, Vector3(-1.15, lamp_height, 0.0))
+	var head := BoxMesh.new()
+	head.size = Vector3(0.75, 0.12, 0.28)
+	_add_copies("LampHeads", head, lamp_post_material, places, Vector3(-2.4, lamp_height + 0.02, 0.0))
+	var light := BoxMesh.new()
+	light.size = Vector3(0.62, 0.04, 0.2)
+	_add_copies("LampLights", light, lamp_light_material, places, Vector3(-2.4, lamp_height - 0.055, 0.0))
+
+
+func _is_near_road(spot: Vector3, room: float) -> bool:
+	for point in _points:
+		if point.distance_to(spot) < room:
+			return true
+	return false
+
+
+func _add_copies(copies_name: String, mesh: PrimitiveMesh, material: Material,
+		places: Array[Transform3D], offset: Vector3) -> void:
+	mesh.material = material
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = places.size()
+	for i in places.size():
+		multimesh.set_instance_transform(i, places[i].translated_local(offset))
+	var instance := MultiMeshInstance3D.new()
+	instance.name = copies_name
 	instance.multimesh = multimesh
 	_generated.add_child(instance)
 

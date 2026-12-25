@@ -7,6 +7,8 @@
 [ext_resource type="Material" path="res://materials/track/barrier.tres" id="8"]
 [ext_resource type="Material" path="res://materials/track/grass_blades.tres" id="9"]
 [ext_resource type="Curve3D" path="res://resources/tracks/home.tres" id="route"]
+[ext_resource type="Material" path="res://materials/track/lamp_post.tres" id="lamp_post"]
+[ext_resource type="Material" path="res://materials/track/lamp_light.tres" id="lamp_light"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("5")
@@ -24,6 +26,8 @@ script = ExtResource("4")
 road_material = ExtResource("6")
 curb_material = ExtResource("7")
 barrier_material = ExtResource("8")
+lamp_post_material = ExtResource("lamp_post")
+lamp_light_material = ExtResource("lamp_light")
 grass_material = ExtResource("9")
 
 [node name="Ground" type="StaticBody3D" parent="."]

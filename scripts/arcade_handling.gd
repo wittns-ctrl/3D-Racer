@@ -1,20 +1,14 @@
 class_name ArcadeHandling
 extends Node
 ## Makes the player's car drive like an arcade racer: quick steering, lots of grip,
-## easy drifts, nitro and smooth landings. Car calls it every physics step.
+## easy drifts and smooth landings. Car calls it every physics step.
 ##
 ## Drift: brake (or handbrake) while steering. Steer into the corner for more, and
-## the other way for less. Straighten up to leave the drift, or press nitro or the
-## brake again to snap out of it. Drifting fills the nitro.
-##
-## Nitro: press once for a normal boost. Press again while the bar is lit for a
-## Perfect Nitro. Press twice quickly with a full bar for a Shockwave.
+## the other way for less. Straighten up to leave the drift, or press the brake again
+## to snap out of it. A long drift ends with a longer push forwards.
 
 signal drift_started
 signal drift_ended
-signal nitro_started(kind: Nitro)
-
-enum Nitro { OFF, NORMAL, PERFECT, SHOCKWAVE }
 
 @export var car: Car
 
@@ -57,32 +51,8 @@ enum Nitro { OFF, NORMAL, PERFECT, SHOCKWAVE }
 @export_range(0.0, 20.0, 0.5, "suffix:m/s²") var drift_drag: float = 4.0
 ## Speed lost each second when holding the brake in a drift. A short tap costs nothing.
 @export_range(0.0, 20.0, 0.5, "suffix:m/s²") var drift_braking: float = 9.0
-## How much nitro a full drift fills each second. 1 = the whole bar.
-@export_range(0.0, 1.0, 0.01) var drift_charge_rate: float = 0.24
 ## Push forwards when leaving a drift.
 @export_range(0.0, 30.0, 0.5, "suffix:m/s²") var exit_push: float = 8.0
-
-@export_group("Nitro")
-## In the bar at the start of a race.
-@export_range(0.0, 1.0, 0.05) var starting_nitro: float = 0.34
-## Fills by itself each second, without drifting.
-@export_range(0.0, 0.2, 0.005) var slow_charge_rate: float = 0.015
-## The part of the bar that one boost uses.
-@export_range(0.1, 1.0, 0.01) var segment: float = 1.0 / 3.0
-## The bar used each second.
-@export_range(0.05, 1.0, 0.01) var burn_rate: float = 0.18
-## When the second press counts as perfect, in seconds after the first.
-@export var perfect_window: Vector2 = Vector2(0.5, 1.0)
-## Two presses within this time make a Shockwave, if the bar is full.
-@export_range(0.1, 0.5, 0.01, "suffix:s") var double_press_time: float = 0.3
-## Extra push for each kind of nitro.
-@export var nitro_push: Dictionary[Nitro, float] = {
-	Nitro.NORMAL: 9.0, Nitro.PERFECT: 13.0, Nitro.SHOCKWAVE: 18.0,
-}
-## Top speed for each kind of nitro, compared with the normal top speed.
-@export var nitro_speed: Dictionary[Nitro, float] = {
-	Nitro.NORMAL: 1.22, Nitro.PERFECT: 1.3, Nitro.SHOCKWAVE: 1.38,
-}
 
 @export_group("In the air")
 ## How firmly the car levels itself in the air, for smooth landings.
@@ -108,7 +78,9 @@ const SUDDEN_TURN: float = 1.2
 const FASTEST_TURN: float = 2.2
 ## A drift survives small bumps, but not hits harder than this, in km/h.
 const DRIFT_BREAKING_HIT: float = 14.0
-## How quickly the car slows down to its normal top speed after nitro, in m/s².
+## Leaving a drift can push the car a little past its top speed.
+const EXIT_SPEED: float = 1.05
+## How quickly the car slows down when it is faster than that, in m/s².
 const OVERSPEED_DRAG: float = 5.0
 
 ## How suddenly the driver throws the car from one side to the other, from 0 to 1. It
@@ -117,9 +89,6 @@ var flick: float = 0.0
 var is_drifting: bool = false
 ## Angle between where the car points and where it goes, from 0 to 1.
 var drift_amount: float = 0.0
-## The nitro in the bar, from 0 to 1.
-var nitro: float = 0.0
-var nitro_kind: Nitro = Nitro.OFF
 
 ## 1 = drifting to the left, -1 = to the right.
 var _side: float = 0.0
@@ -130,9 +99,6 @@ var _air_time: float = 0.0
 var _steer: float = 0.0
 ## The brake must be let go before it can start or stop another drift.
 var _brake_ready: bool = true
-var _nitro_time: float = 0.0
-## What is left to burn in this boost.
-var _to_burn: float = 0.0
 var _push_left: float = 0.0
 var _wheels: Array[VehicleWheel3D] = []
 
@@ -147,15 +113,13 @@ func _ready() -> void:
 
 
 func restart() -> void:
-	nitro = starting_nitro
 	stop_moves()
 
 
-## Ends the drift and the boost, for when the car is put somewhere else.
+## Ends the drift, for when the car is put somewhere else.
 func stop_moves() -> void:
 	is_drifting = false
 	drift_amount = 0.0
-	nitro_kind = Nitro.OFF
 	_steer = 0.0
 	flick = 0.0
 	_push_left = 0.0
@@ -171,7 +135,6 @@ func update(delta: float) -> void:
 	var can_play := not car.held and not car.has_finished
 
 	_smooth_steering(delta)
-	_update_nitro(delta, can_play)
 	_watch_drift_button(can_play)
 	if is_drifting:
 		_drift(delta)
@@ -184,25 +147,10 @@ func update(delta: float) -> void:
 		_push_forwards(delta)
 
 
-## The top speed now, in km/h, with nitro.
-func get_top_speed() -> float:
-	return car.top_speed * nitro_speed.get(nitro_kind, 1.0)
-
-
 ## True just after a drift. The brake may still be held from the drift, but the
 ## player doesn't want to slow down now.
 func is_leaving_drift() -> bool:
 	return _push_left > 0.0 and not _brake_ready
-
-
-func is_boosting() -> bool:
-	return nitro_kind != Nitro.OFF
-
-
-## True while a second press gives a Perfect Nitro.
-func is_perfect_time() -> bool:
-	return nitro_kind == Nitro.NORMAL \
-			and _nitro_time >= perfect_window.x and _nitro_time <= perfect_window.y
 
 
 ## Stronger when setting off, for a quick start.
@@ -340,8 +288,8 @@ func _drift(delta: float) -> void:
 	var swing := clampf((wanted - angle) * drift_response, -4.0, 4.0)
 	_change_turning(up * ((turn + swing) * _side - car.angular_velocity.dot(up)))
 
-	if car.accelerate_input > 0.0 or is_boosting():
-		var limit := get_top_speed() / 3.6
+	if car.accelerate_input > 0.0:
+		var limit := car.top_speed / 3.6
 		if speed < limit:
 			speed = minf(speed + car.accelerate_input * 2.0 * delta, limit)
 	else:
@@ -350,7 +298,6 @@ func _drift(delta: float) -> void:
 	if is_holding_brake and _drift_time > TAP_TIME:
 		speed -= drift_braking * delta
 	_change_speed(moving.normalized().rotated(up.normalized(), turn * _side * delta) * speed - moving)
-	nitro = minf(nitro + drift_charge_rate * drift_amount * delta, 1.0)
 
 
 ## Stops the slide at once: the car goes exactly where it points, with a push.
@@ -389,56 +336,14 @@ func _on_hit(strength: float) -> void:
 		_end_drift()
 
 
-# --- Nitro ---
-
-func _update_nitro(delta: float, can_play: bool) -> void:
-	if can_play and car.nitro_input:
-		_press_nitro()
-	if not is_boosting():
-		if can_play:
-			nitro = minf(nitro + slow_charge_rate * delta, 1.0)
-		return
-	_nitro_time += delta
-	var burned := burn_rate * (2.0 if nitro_kind == Nitro.SHOCKWAVE else 1.0) * delta
-	nitro = maxf(nitro - burned, 0.0)
-	_to_burn -= burned
-	# Braking stops it, except that a press may only be the start of a drift.
-	var is_braking := car.brake_input > 0.3 and not is_drifting and absf(car.steer_input) < 0.3
-	if _to_burn <= 0.0 or nitro <= 0.0 or is_braking or not can_play:
-		nitro_kind = Nitro.OFF
-
-
-func _press_nitro() -> void:
-	if is_drifting:
-		_snap_out()
-	if nitro_kind == Nitro.NORMAL:
-		if _nitro_time <= double_press_time and nitro > 0.9:
-			_start_nitro(Nitro.SHOCKWAVE, nitro)
-		elif is_perfect_time():
-			_start_nitro(Nitro.PERFECT, _to_burn)
-	elif nitro_kind == Nitro.OFF and nitro > 0.05:
-		_nitro_time = 0.0
-		_start_nitro(Nitro.NORMAL, minf(segment, nitro))
-
-
-func _start_nitro(kind: Nitro, amount: float) -> void:
-	nitro_kind = kind
-	_to_burn = amount
-	nitro_started.emit(kind)
-
-
+## The short push after a drift.
 func _push_forwards(delta: float) -> void:
 	_push_left = maxf(_push_left - delta, 0.0)
 	var speed := car.get_forward_speed() * 3.6
-	var push: float = nitro_push.get(nitro_kind, 0.0)
-	var limit := get_top_speed()
-	if _push_left > 0.0 and not is_boosting():
-		push = exit_push
-		limit *= 1.05
+	var limit := car.top_speed * EXIT_SPEED
+	var push := 0.0
 	if speed > limit:
 		push = -OVERSPEED_DRAG
-	elif speed < 0.0:
-		return
-	else:
-		push *= clampf((1.0 - speed / limit) / 0.05, 0.0, 1.0)
+	elif speed > 0.0 and _push_left > 0.0:
+		push = exit_push * clampf((1.0 - speed / limit) / 0.05, 0.0, 1.0)
 	car.apply_central_force(car.global_basis.z * car.mass * push)

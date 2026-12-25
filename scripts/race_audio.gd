@@ -16,8 +16,6 @@ extends Node
 @export var turbo_sound: AudioStream
 ## Hiss when letting go of the accelerator. Not a loop.
 @export var blow_off_sound: AudioStream
-## A loop.
-@export var nitro_sound: AudioStream
 ## Driving on grass. A loop.
 @export var grass_sound: AudioStream
 ## Rumble of the kerbs. A loop.
@@ -30,7 +28,6 @@ extends Node
 @export_range(0.0, 24.0, 0.5, "suffix:dB") var crash_duck: float = 10.0
 ## For a full drift.
 @export_range(0.0, 24.0, 0.5, "suffix:dB") var drift_duck: float = 5.0
-@export_range(0.0, 24.0, 0.5, "suffix:dB") var nitro_duck: float = 6.0
 @export_range(0.0, 24.0, 0.5, "suffix:dB") var redline_duck: float = 2.5
 ## The rivals' cars go down by this much of what the music does.
 @export_range(0.0, 1.0, 0.05) var rivals_share: float = 0.5
@@ -58,7 +55,6 @@ var duck: float = 0.0
 var _crash: float = 0.0
 var _turbo: AudioStreamPlayer
 var _blow_off: AudioStreamPlayer
-var _nitro: AudioStreamPlayer
 var _grass: AudioStreamPlayer
 var _kerb: AudioStreamPlayer
 
@@ -74,7 +70,6 @@ func _ready() -> void:
 	telemetry.car.get_node("CrashSound").hit.connect(_on_hit)
 	telemetry.blow_off.connect(_on_blow_off)
 	_turbo = _add_loop(turbo_sound)
-	_nitro = _add_loop(nitro_sound)
 	_grass = _add_loop(grass_sound)
 	_kerb = _add_loop(kerb_sound)
 	if blow_off_sound != null:
@@ -106,8 +101,7 @@ func _physics_process(delta: float) -> void:
 func _get_wanted_duck() -> float:
 	var drift := smoothstep(DRIFT_START, 1.0, telemetry.tire_slip) * drift_duck
 	var redline := smoothstep(REDLINE_START, 1.0, telemetry.rpm) * redline_duck
-	var nitro := nitro_duck if telemetry.nitro_active else 0.0
-	return maxf(maxf(_crash * crash_duck, drift), maxf(redline, nitro))
+	return maxf(maxf(_crash * crash_duck, drift), redline)
 
 
 func _apply_duck(amount: float) -> void:
@@ -131,7 +125,6 @@ func _update_layers(delta: float, paused: bool) -> void:
 	var on_kerb := telemetry.surface == CarTelemetry.Surface.KERB
 	var moving := 0.0 if paused else sqrt(telemetry.speed)
 	_set_layer(_turbo, 0.0 if paused else telemetry.turbo_boost, lerpf(0.7, 1.3, telemetry.rpm), delta)
-	_set_layer(_nitro, 1.0 if telemetry.nitro_active and not paused else 0.0, 1.0, delta)
 	_set_layer(_grass, moving if on_grass else 0.0, lerpf(0.8, 1.2, telemetry.speed), delta)
 	_set_layer(_kerb, moving if on_kerb else 0.0, lerpf(0.6, 1.4, telemetry.speed), delta)
 

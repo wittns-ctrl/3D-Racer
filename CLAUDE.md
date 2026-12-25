@@ -10,6 +10,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   test area.
 - Done: nine cars, six tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
+- Done: arcade driving with drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
 ## Rules
@@ -44,15 +45,16 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
 - `materials/track/`: road, curbs, barriers and grass
-- `shaders/`: road, curbs, grass, sky and test grid
+- `shaders/`: road (`road` for the home circuit, `track_road` for the others, both with
+  `asphalt.gdshaderinc`), tyre rubber, car paint, car lamps, curbs, grass, sky and test grid
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
 - The driving is arcade-like, inspired by Asphalt 8 (the owner asked for this).
   `arcade_handling.gd` (node ArcadeHandling in every car) does steering, grip, downforce,
-  drifts, nitro and levelling in the air; tune it in the Inspector. `car.gd` does the engine
+  drifts and levelling in the air; tune it in the Inspector. `car.gd` does the engine
   and wheels. Drift: brake or handbrake while steering above 50 km/h. A tap keeps the speed,
-  holding the brake slows down. Drifts fill the nitro (Shift, RB).
+  holding the brake slows down. The owner had nitro removed, so don't add it back.
 - Never set a moving car's `linear_velocity` or `angular_velocity` every step. That undoes the
   suspension's push and the car sinks into the road. Use impulses, as `_change_speed()` does.
 - The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
@@ -96,7 +98,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
   opponents have the same physics as the player (but `can_drift` is off). They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  owner's best lap was 26.79 s; the opponents lap in 26.9, 27.6 and 28.4 s.
+  owner's best lap was 26.79 s; the opponents lap in 27.7, 28.5 and 29.7 s without traffic.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
 - In a race the HUD's big clock is the race time since GO. The lap time is below it.
@@ -112,7 +114,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   The owner wants squeal only in drifts, sudden turns and spins, not in normal corners.
 - `CarTelemetry` (in `main.tscn`) turns the player's car into numbers from 0 to 1: revs, load,
   speed, turbo, slip, surface, tunnel. `RaceAudio` uses them to turn the music down in loud
-  moments, to add tunnel echo, and to play the extra layers (turbo, blow-off, nitro, grass,
+  moments, to add tunnel echo, and to play the extra layers (turbo, blow-off, grass,
   kerb). Those have empty slots in the Inspector: the owner has no sounds for them yet.
 - Audio buses (`default_bus_layout.tres`): Engine, Effects and Rivals -> World -> Master, and
   Music -> Master. A limiter on Master stops clipping. The settings change Master and Music.
@@ -147,6 +149,24 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.
 - C: camera view. B: look behind (hold). F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
+
+- `traffic.gd` keeps a few ordinary cars (`TrafficCar`, group `traffic`) on the road ahead of
+  the player and uses them again. They glide as frozen bodies, and only become real just
+  before a hit. Get their speed with `Traffic.get_velocity()`. Off in the championship, and
+  a choice on the race page (`GameSettings.traffic`).
+- Never move a frozen body far in one step: the physics sweeps it there and it throws cars
+  away at 500 m/s. Unfreeze it, move it, call `force_update_transform()`, freeze it again.
+- Cars are also on physics layer 2, for the traffic's look ahead, and on render layer 2, so
+  the shadow under them (a Decal on layer 1) doesn't darken the car.
+- `car_look.gd` improves the materials of every car model when it loads: paint, tyres, discs
+  and lamps. It finds them by material name, so add the names of a new car's lamps there.
+- `passing_sound.gd` plays the whoosh when two cars pass each other.
+- Puddles, tar and rubber are only for looks. `wetness` is on each big track's node, and in
+  `materials/track/road.tres` for the home circuit.
+- `road_reflections.gd` places the reflection probes. A probe is black until it has taken its
+  picture, so it is only switched on after that.
+- The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
+- Medium stays under 12 ms of GPU time on the owner's laptop. High doesn't reach 60 FPS there.
 
 ## Commands
 - Play: `godot --path .`

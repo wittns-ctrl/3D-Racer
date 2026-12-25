@@ -7,11 +7,68 @@ extends Track
 
 ## The parts of the model that are road are in this group.
 const ROAD_GROUP: StringName = &"road_surface"
+const ROAD_SHADER: Shader = preload("res://shaders/track_road.gdshader")
+const STONES: Dictionary[String, Texture2D] = {
+	"color_map": preload("res://assets/textures/asphalt_track/asphalt_track_diff_4k.jpg"),
+	"normal_map": preload("res://assets/textures/asphalt_track/asphalt_track_nor_gl_4k.png"),
+	"roughness_map": preload("res://assets/textures/asphalt_track/asphalt_track_rough_4k.png"),
+}
+
+@export_group("Road surface")
+## 0 = dry, 1 = flooded. Puddles are only for looks: they don't change the grip.
+@export_range(0.0, 1.0, 0.05) var wetness: float = 0.3
+## Cracks sealed with tar.
+@export_range(0.0, 1.0, 0.05) var cracks: float = 0.6
 
 
 func build() -> void:
 	_racing_line = null
 	_measure()
+	if not Engine.is_editor_hint():
+		_improve_road()
+		_add_rubber()
+
+
+## Swaps the plain road materials for ones with stones, tar and puddles.
+func _improve_road() -> void:
+	var made: Dictionary[Material, ShaderMaterial] = {}
+	for part: MeshInstance3D in find_children("Road*", "MeshInstance3D", true, false):
+		for surface in part.mesh.get_surface_count():
+			var old := part.mesh.surface_get_material(surface) as BaseMaterial3D
+			if old == null or old.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			if not made.has(old):
+				made[old] = _make_road(old)
+			part.set_surface_override_material(surface, made[old])
+
+
+## The height of the road can be measured only when the physics has started.
+func _add_rubber() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	add_child(RubberLine.make(self, _find_height))
+
+
+func _find_height(spot: Vector3) -> float:
+	var ray := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 1.5, spot + Vector3.DOWN * 1.5)
+	var exclude: Array[RID] = []
+	for car: PhysicsBody3D in get_tree().get_nodes_in_group("cars"):
+		exclude.append(car.get_rid())
+	ray.exclude = exclude
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return spot.y if hit.is_empty() else (hit.position as Vector3).y
+
+
+func _make_road(old: BaseMaterial3D) -> ShaderMaterial:
+	var road := ShaderMaterial.new()
+	road.shader = ROAD_SHADER
+	road.set_shader_parameter("picture", old.albedo_texture)
+	road.set_shader_parameter("picture_tint", old.albedo_color)
+	for map in STONES:
+		road.set_shader_parameter(map, STONES[map])
+	road.set_shader_parameter("wetness", wetness)
+	road.set_shader_parameter("cracks", cracks)
+	return road
 
 
 ## The road can be any width here, so ask what the wheel is standing on.

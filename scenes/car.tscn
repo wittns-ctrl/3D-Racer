@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/tire_effects.gd" id="tire"]
 [ext_resource type="Script" path="res://scripts/tire_sound.gd" id="tire_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/tire_squeal.wav" id="squeal"]
+[ext_resource type="AudioStream" path="res://assets/audio/tire_drift.wav" id="drift"]
 [ext_resource type="Material" path="res://materials/car/skid_mark.tres" id="skid"]
 [ext_resource type="Material" path="res://materials/car/smoke.tres" id="smoke"]
 [ext_resource type="Material" path="res://materials/car/smoke_motion.tres" id="motion"]
@@ -55,6 +56,7 @@ mesh = SubResource("mark")
 material = ExtResource("smoke")
 
 [node name="Car" type="VehicleBody3D"]
+collision_layer = 3
 mass = 1200.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0.12, 0)
@@ -211,6 +213,10 @@ effects = NodePath("../TireEffects")
 
 [node name="Squeal" type="AudioStreamPlayer" parent="TireSound"]
 stream = ExtResource("squeal")
+bus = &"Effects"
+
+[node name="Drift" type="AudioStreamPlayer" parent="TireSound"]
+stream = ExtResource("drift")
 bus = &"Effects"
 
 [node name="ArcadeHandling" type="Node" parent="." node_paths=PackedStringArray("car")]

@@ -2,6 +2,7 @@ shader_type spatial;
 // Asphalt with painted lines. UV.x is metres from the middle of the road,
 // and UV.y is metres along it.
 #include "noise.gdshaderinc"
+#include "asphalt.gdshaderinc"
 
 group_uniforms asphalt;
 uniform sampler2D color_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -19,6 +20,14 @@ uniform float half_width = 5.0;
 uniform float dash_spacing = 9.0;
 uniform float dash_length = 3.0;
 uniform float start_line = 40.0;
+
+group_uniforms wear;
+// Cracks sealed with tar.
+uniform float cracks : hint_range(0.0, 1.0) = 0.7;
+// Square repairs of newer, darker asphalt.
+uniform float repairs : hint_range(0.0, 1.0) = 0.6;
+// 0 = dry, 1 = flooded.
+uniform float wetness : hint_range(0.0, 1.0) = 0.3;
 
 varying vec2 place;
 
@@ -65,6 +74,20 @@ void fragment() {
 	color *= 1.0 - 0.28 * tyres;
 	rough -= 0.10 * tyres;
 
+	// Repairs: one square in some of the 11 m long pieces of each lane.
+	vec2 piece = vec2(floor(UV.x / half_width), floor(UV.y / 11.0));
+	vec2 inside = vec2(fract(UV.x / half_width) * half_width, fract(UV.y / 11.0) * 11.0);
+	float chance = hash(piece + 3.0);
+	vec2 from_edge = min(inside - vec2(0.9, 2.0), vec2(half_width - 1.0, 5.0 + chance * 20.0) - inside);
+	float edge = min(from_edge.x, from_edge.y);
+	float has_repair = step(chance, 0.13) * repairs;
+	float repair = smoothstep(0.0, 0.03 + fwidth(edge), edge) * has_repair;
+	float seam = (1.0 - smoothstep(0.03, 0.06 + fwidth(edge), abs(edge))) * has_repair;
+	color *= 1.0 - 0.28 * repair;
+	float tar = max(tar_lines(place) * cracks, seam);
+	color *= 1.0 - 0.6 * tar;
+	rough = mix(rough, 0.45, tar);
+
 	// Painted lines: solid at both edges, dashed in the middle.
 	float paint = band(abs(UV.x), half_width - 0.35, 0.15);
 	float along = mod(UV.y, dash_spacing);
@@ -79,9 +102,15 @@ void fragment() {
 	// Old paint is thin and chipped.
 	paint *= mix(0.55, 1.0, smoothstep(0.15, 0.55, noise(place * 5.0) * 0.6 + noise(place * 21.0) * 0.4));
 
-	ALBEDO = mix(color, paint_color * 0.75, paint);
-	ROUGHNESS = clamp(mix(rough, 0.6, paint), 0.0, 1.0);
-	SPECULAR = 0.4;
+	color = mix(color, paint_color * 0.75, paint);
+	rough = mix(rough, 0.6, paint);
+	vec2 wet = water(place, wetness);
+	color *= 1.0 - 0.45 * wet.x;
+	rough = mix(mix(rough, rough * 0.8, wet.x), 0.04, wet.y);
+
+	ALBEDO = color;
+	ROUGHNESS = clamp(rough, 0.03, 1.0);
+	SPECULAR = mix(0.4, 0.5, wet.y);
 	NORMAL_MAP = vec3(bump * 0.5 + 0.5, 1.0);
-	NORMAL_MAP_DEPTH = bumpiness * mix(1.0, 0.4, paint);
+	NORMAL_MAP_DEPTH = bumpiness * mix(1.0, 0.4, paint) * mix(1.0 - 0.6 * wet.x, 0.02, wet.y);
 }
