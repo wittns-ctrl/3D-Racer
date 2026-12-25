@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/cars/corvette_c7/corvette_c7.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/corvette_c7.glb" id="3"]
 
 [resource]
 script = ExtResource("1")
@@ -23,3 +24,9 @@ body_high = Vector3(1.03, 1.241, 2.263)
 bumper_view = Vector3(0, 0.55, 2.313)
 cockpit_view = Vector3(0.37, 1, -0.35)
 bonnet_view = Vector3(0, 1.05, 0.6)
+gauges_style = 0
+gauges_color = Color(0.35, 0.75, 1, 1)
+gauges_place = Vector3(0.427, 0.872, 0.322)
+gauges_size = Vector2(0.268, 0.104)
+gauges_tilt = 14.0
+interior = ExtResource("3")

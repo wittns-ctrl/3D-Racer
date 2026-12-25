@@ -47,6 +47,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `materials/track/`: road, curbs, barriers and grass
 - `shaders/`: road (`road` for the home circuit, `track_road` for the others, both with
   `asphalt.gdshaderinc`), tyre rubber, car paint, car lamps, curbs, grass, sky and test grid
+- `tools/`: Blender scripts that make models
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
@@ -81,6 +82,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   height 0, and the middle of the wheelbase at the origin.
 - Rivals drive other cars but get the performance of the player's car.
 - `follow_camera.gd` has five views, changed with the `change_camera` action (C).
+- `cockpit.gd` (added by the camera, on only in the driver's view) brings the live gauges
+  (`gauges.gd`, five styles), a soft light and, for the Challenger and Corvette, a whole
+  interior. Each car's settings are in the Cockpit group of its `CarSpec`.
+- Those two interiors are made by `tools/build_cockpits.py`. Change the script, not the .glb
+  files, and run it with `blender -b --python tools/build_cockpits.py`.
+- `steering_wheel_cutter.gd` cuts the steering wheel out of the other models at import. A new
+  car needs its wheel's place there. After changing it, delete the cars' `.md5` files in
+  `.godot/imported` and touch the `.gltf` files. `CarModel.steering_ratio` sets how far it turns.
+- A car that is only looked at (the menu) must have `freeze` on, or it sinks into the road.
 - `car_model.gd` moves the visible wheels to match the physics wheels. It is
   only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
 - Restart works by calling `restart()` on everything in the `restartable` group.
@@ -181,7 +191,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `road_reflections.gd` places the reflection probes. A probe is black until it has taken its
   picture, so it is only switched on after that.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
-- Medium stays under 12 ms of GPU time on the owner's laptop. High doesn't reach 60 FPS there.
+- Medium stays under 12 ms of GPU time on the owner's laptop (up to 12.2 ms in the cockpit). High doesn't reach 60 FPS there.
 
 ## Commands
 - Play: `godot --path .`

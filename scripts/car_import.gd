@@ -1,7 +1,8 @@
 @tool
 extends EditorScenePostImport
 ## Runs when Godot imports one of the cars. Gives the body a layer of shiny
-## clear varnish, which the model files can't describe in a way Godot reads.
+## clear varnish, which the model files can't describe in a way Godot reads. It also cuts
+## out the steering wheel, so it can turn.
 
 ## Materials that get varnish: plain paint, and the AMG's printed colours. The
 ## Mustang GT3 can't have it: its faces point inwards, which turns it to chrome.
@@ -19,4 +20,5 @@ func _post_import(scene: Node) -> Object:
 					material.clearcoat_enabled = true
 					material.clearcoat = 1.0
 					material.clearcoat_roughness = 0.03
+	SteeringWheelCutter.cut(scene, get_source_file().get_file().get_basename())
 	return scene

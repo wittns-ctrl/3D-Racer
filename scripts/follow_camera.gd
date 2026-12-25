@@ -43,7 +43,11 @@ const WIDENING_SMOOTHING: float = 4.0
 ## Height of the camera at the back of the car, for looking behind.
 const BEHIND_HEIGHT: float = 0.95
 
+## The other cars have their places in their CarSpec.
+const LA_FERRARI_EYES := Vector3(0.34, 0.93, -0.14)
+
 var view: View
+var _cockpit := Cockpit.new()
 var _is_looking_behind: bool = false
 var _normal_fov: float
 var _widening: float = 0.0
@@ -58,6 +62,8 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	add_to_group("restartable")
+	target.add_child.call_deferred(_cockpit)
+	_cockpit.set_up(target)
 	_set_view(GameSettings.camera_view as View)
 
 
@@ -114,7 +120,12 @@ func _set_view(new_view: View) -> void:
 	# Inside the car, things are much closer to the camera.
 	near = 0.03 if _is_on_car() else 0.1
 	_widening = 0.0
+	_show_cockpit()
 	restart()
+
+
+func _show_cockpit() -> void:
+	_cockpit.turn_on(view == View.COCKPIT and not _is_looking_behind)
 
 
 ## Starts or stops looking behind, by jumping there instead of swinging round.
@@ -122,6 +133,7 @@ func _look_behind(wanted: bool) -> void:
 	if wanted == _is_looking_behind:
 		return
 	_is_looking_behind = wanted
+	_show_cockpit()
 	if wanted:
 		_sit_at_back()
 	elif not _is_on_car():
@@ -150,7 +162,7 @@ func _sit_on_car() -> void:
 	var tilt := 0.0
 	match view:
 		View.COCKPIT:
-			place = spec.cockpit_view if spec != null else Vector3(0.37, 0.97, 0.0)
+			place = spec.cockpit_view if spec != null else LA_FERRARI_EYES
 			tilt = cockpit_tilt
 		View.BONNET:
 			place = spec.bonnet_view if spec != null else Vector3(0.0, 0.98, 0.85)

@@ -1,6 +1,6 @@
 class_name CarModel
 extends Node3D
-## Makes the wheels of the car model follow the physics wheels.
+## Makes the wheels of the car model follow the physics wheels, and turns the steering wheel.
 ## This is only for looks. It never changes how the car drives.
 
 const MIRROR: Material = preload("res://materials/car/mirror.tres")
@@ -23,6 +23,11 @@ const WHEELS: Dictionary[String, String] = {
 ## Brake calipers. They steer with the wheel but must not spin with it.
 const CALIPERS: Array[String] = ["Object_90", "Object_7", "Object_17", "Object_12"]
 
+## The LaFerrari's steering wheel, the middle of its rim, and how far it leans back.
+const LA_FERRARI_WHEEL: String = "LOD_A_STEERING_WHEEL_mm_cab_54"
+const LA_FERRARI_WHEEL_PLACE := Vector3(0.330, 0.670, 0.540)
+const LA_FERRARI_WHEEL_TILT: float = 14.7
+
 const LA_FERRARI: String = "res://assets/cars/la_ferrari/scene.gltf"
 const RED_PAINT: Material = preload("res://materials/car/paint.tres")
 
@@ -40,7 +45,13 @@ const LAMP_TIME: float = 0.08
 const LA_FERRARI_LOW := Vector3(-0.98, 0.1, -2.15)
 const LA_FERRARI_HIGH := Vector3(0.98, 1.15, 2.52)
 
+## How much further the steering wheel turns than the front wheels. Real cars have 12 or
+## more, but then your hands would never stop in a game.
+@export_range(1.0, 16.0, 0.5) var steering_ratio: float = 7.0
+
 var _wheels: Array[WheelVisual] = []
+## The steering wheels, and how they are placed when the car drives straight.
+var _steering_wheels: Dictionary[Node3D, Basis] = {}
 ## The parts with lamps.
 var _lamps: Array[MeshInstance3D] = []
 var _braking: float = 0.0
@@ -58,12 +69,19 @@ func _ready() -> void:
 		_apply_paint(car.paint)
 		_add_mirrors()
 		_set_up_la_ferrari()
+	add_steering_wheel(find_child("SteeringWheel", true, false) as Node3D)
 	_lamps = CarLook.improve(self, car)
 	var is_la_ferrari := car.spec == null
-	CarLook.add_shadow(car, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
+	CarLook.add_shadow(self, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
 			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high,
 			car.get_node("WheelFrontLeft").position, car.get_node("WheelRearLeft").position)
 	_follow_wheels()
+
+
+## Makes this part turn when the car steers. Its Z axis has to point at the driver.
+func add_steering_wheel(steering_wheel: Node3D) -> void:
+	if steering_wheel != null:
+		_steering_wheels[steering_wheel] = steering_wheel.basis
 
 
 func _swap_model(model: PackedScene) -> void:
@@ -99,6 +117,12 @@ func _set_up_la_ferrari() -> void:
 				part.reparent(caliper)
 		group.reparent(spinning)
 		_add_wheel(physics, spinning, caliper)
+
+	# The Z axis points at the driver, like in the other models.
+	var steering_wheel := _add_pivot(LA_FERRARI_WHEEL_PLACE)
+	steering_wheel.name = "SteeringWheel"
+	steering_wheel.basis = Basis(Vector3.RIGHT, deg_to_rad(LA_FERRARI_WHEEL_TILT)) * Basis(Vector3.UP, PI)
+	find_child(LA_FERRARI_WHEEL, true, false).reparent(steering_wheel)
 
 
 ## The LaFerrari's mirrors are plain white in the model file.
@@ -148,3 +172,6 @@ func _follow_wheels() -> void:
 		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, wheel.physics.position)
 		if wheel.caliper != null:
 			wheel.caliper.global_transform = car.global_transform * Transform3D(steer, wheel.physics.position)
+	var angle := (_wheels[0].physics.steering + _wheels[1].physics.steering) / 2.0 * steering_ratio
+	for steering_wheel in _steering_wheels:
+		steering_wheel.basis = _steering_wheels[steering_wheel] * Basis(Vector3.BACK, angle)

@@ -40,3 +40,19 @@ extends Resource
 @export var cockpit_view: Vector3 = Vector3(0.37, 0.97, 0.0)
 @export var bonnet_view: Vector3 = Vector3(0.0, 1.05, 0.75)
 @export var bumper_view: Vector3 = Vector3(0.0, 0.5, 2.4)
+
+@export_group("Cockpit")
+## How the instruments look.
+@export var gauges_style: Gauges.Style = Gauges.Style.CENTRE
+@export var gauges_color: Color = Color(1.0, 0.8, 0.15)
+## Middle of the screen with the instruments.
+@export var gauges_place: Vector3 = Vector3(0.37, 0.88, 0.45)
+@export var gauges_size: Vector2 = Vector2(0.3, 0.11)
+## How far the top of the screen leans away from the driver.
+@export_range(-10.0, 45.0, 0.5, "suffix:°") var gauges_tilt: float = 0.0
+## How much closer the sides of a bent screen are than its middle.
+@export_range(0.0, 0.1, 0.005, "suffix:m") var gauges_bend: float = 0.0
+## A complete interior, for a model that has none or a very plain one.
+@export var interior: PackedScene
+## Materials of the model that block the driver's view, such as the helmet of a driver.
+@export var hidden_from_seat: Array[String] = []

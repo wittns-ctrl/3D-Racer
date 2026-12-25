@@ -72,6 +72,16 @@ var _shown_car: int = 0
 var _is_loading: bool = false
 
 
+## Nothing moves fast here, so there is time to draw the thin gaps in the car's body with
+## extra smooth edges. The race can't afford it.
+func _enter_tree() -> void:
+	get_viewport().msaa_3d = Viewport.MSAA_4X
+
+
+func _exit_tree() -> void:
+	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+
+
 func _ready() -> void:
 	Music.play(Music.MENU)
 	_start_angle = _camera_pivot.rotation.y
@@ -248,6 +258,8 @@ func _show_car(index: int) -> void:
 	add_child(_car)
 	# The car is only here to be looked at: no driving and no engine sound.
 	_car.set_physics_process(false)
+	# Without its physics nothing holds the car up, so it would sink into the road.
+	_car.freeze = true
 	_car.get_node("EngineSound").queue_free()
 	_show_bars(_car.spec)
 	var is_unlocked := Progress.is_unlocked(index)

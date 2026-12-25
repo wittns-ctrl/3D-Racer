@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/cars/challenger/challenger.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/challenger.glb" id="3"]
 
 [resource]
 script = ExtResource("1")
@@ -21,5 +22,12 @@ rear_radius = 0.3705
 body_low = Vector3(-1.03, 0.1, -2.577)
 body_high = Vector3(1.03, 1.4, 2.438)
 bumper_view = Vector3(0, 0.55, 2.488)
-cockpit_view = Vector3(0.33, 1.2, 0.62)
+cockpit_view = Vector3(0.37, 1.14, -0.17)
 bonnet_view = Vector3(0, 1.22, 0.95)
+gauges_style = 1
+gauges_color = Color(1, 0.25, 0.15, 1)
+gauges_place = Vector3(0.37, 0.898, 0.45)
+gauges_size = Vector2(0.308, 0.116)
+gauges_tilt = 14.0
+interior = ExtResource("3")
+hidden_from_seat = Array[String](["Material.001"])

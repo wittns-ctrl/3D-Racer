@@ -68,7 +68,7 @@ static func set_braking(lamps: Array[MeshInstance3D], amount: float) -> void:
 
 
 ## A soft dark patch on the road under a car, so it doesn't seem to float. front and rear
-## are the middles of the left wheels.
+## are the middles of the left wheels. car can be any node in the middle of the car.
 static func add_shadow(car: Node3D, low: Vector3, high: Vector3, front: Vector3,
 		rear: Vector3) -> MeshInstance3D:
 	var middle := (high.z + low.z) / 2.0
@@ -87,8 +87,7 @@ static func add_shadow(car: Node3D, low: Vector3, high: Vector3, front: Vector3,
 	shadow.position.z = middle
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shadow.visibility_range_end = SHADOW_DISTANCE
-	# The car may still be busy adding its own parts.
-	car.add_child.call_deferred(shadow)
+	car.add_child(shadow)
 	return shadow
 
 
