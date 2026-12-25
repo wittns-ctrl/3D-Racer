@@ -63,6 +63,7 @@ var _start_angle: float
 @onready var _difficulty: ChoiceButton = $Ui/RacePage/Rows/Difficulty
 @onready var _opponents: ChoiceButton = $Ui/RacePage/Rows/Opponents
 @onready var _traffic: ChoiceButton = $Ui/RacePage/Rows/Traffic
+@onready var _time_of_day: ChoiceButton = $Ui/RacePage/Rows/TimeOfDay
 @onready var _start_button: Button = $Ui/RacePage/Rows/Start
 
 @onready var _cup_page: Control = $Ui/ChampionshipPage
@@ -135,6 +136,7 @@ func _ready() -> void:
 	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
 		choice.chosen.connect(_on_difficulty_chosen)
 	_traffic.chosen.connect(_on_traffic_chosen)
+	_time_of_day.chosen.connect(_on_time_chosen)
 	var counts := PackedStringArray(["None"])
 	for count in range(1, GameSettings.MOST_OPPONENTS + 1):
 		counts.append(str(count))
@@ -154,6 +156,7 @@ func _ready() -> void:
 	_start_button.pressed.connect(_start_race)
 	_cup_start.pressed.connect(_start_championship)
 	_cup_new.pressed.connect(_restart_championship)
+	_show_time()
 	_race_button.grab_focus()
 
 
@@ -213,6 +216,8 @@ func _show_page(page: Page) -> void:
 		choice.show_choice(GameSettings.difficulty)
 	_traffic.show_choice(int(GameSettings.traffic))
 	_opponents.show_choice(GameSettings.opponents)
+	_time_of_day.show_choice(int(GameSettings.night))
+	_show_time()
 	_wants_zoom = false
 	if page == Page.CHAMPIONSHIP:
 		_show_championship()
@@ -434,6 +439,17 @@ func _on_difficulty_chosen(index: int) -> void:
 func _on_traffic_chosen(index: int) -> void:
 	GameSettings.traffic = index == 1
 	GameSettings.save()
+
+
+func _on_time_chosen(index: int) -> void:
+	GameSettings.night = index == 1
+	GameSettings.save()
+	_show_time()
+
+
+## The race page shows the time you chose. On the other pages it is day, to see the car well.
+func _show_time() -> void:
+	($Daylight/DayAndNight as DayAndNight).set_night(_page == Page.RACE and GameSettings.night)
 
 
 func _on_opponents_chosen(index: int) -> void:

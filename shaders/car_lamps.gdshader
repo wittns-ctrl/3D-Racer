@@ -20,6 +20,8 @@ uniform float headlight = 1.6;
 
 // From 0 to 1, for each car.
 instance uniform float braking : instance_index(0) = 0.0;
+// 1 = switched on, 0 = off, but the brake lights still work.
+instance uniform float lit : instance_index(6) = 1.0;
 // Turns a place in this part into metres in front of the middle of the car.
 instance uniform vec4 forwards : instance_index(1) = vec4(0.0, 0.0, 1.0, 0.0);
 
@@ -44,10 +46,10 @@ void fragment() {
 	float high = max(max(color.r, color.g), color.b);
 	float red = is_all_lamp ? 1.0 : smoothstep(0.04, 0.22, color.r - max(color.g, color.b));
 	float white = is_all_lamp ? 1.0 : smoothstep(0.45, 0.85, min(min(color.r, color.g), color.b));
-	vec3 rear = rear_color * red * (tail_light + brake_light * braking);
-	vec3 front = front_color * white * headlight;
+	vec3 rear = rear_color * red * (tail_light * lit + brake_light * braking);
+	vec3 front = front_color * white * headlight * lit;
 	// Red glass hides what is behind it. The headlights only add light.
 	ALBEDO = ahead < -0.6 ? rear : (ahead > 0.6 ? front : vec3(0.0));
 	ALBEDO *= works;
-	ALPHA = ahead < -0.6 ? red * 0.75 * works : 0.0;
+	ALPHA = ahead < -0.6 ? red * 0.75 * works * max(lit, braking) : 0.0;
 }

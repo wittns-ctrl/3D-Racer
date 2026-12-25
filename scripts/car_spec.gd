@@ -35,6 +35,9 @@ extends Resource
 @export var body_low: Vector3 = Vector3(-0.98, 0.1, -2.15)
 @export var body_high: Vector3 = Vector3(0.98, 1.15, 2.52)
 
+## The middle of the left headlight. The right one is on the other side.
+@export var headlight: Vector3 = Vector3(0.7, 0.65, 2.0)
+
 @export_group("Cameras")
 ## The driver's eyes.
 @export var cockpit_view: Vector3 = Vector3(0.37, 0.97, 0.0)

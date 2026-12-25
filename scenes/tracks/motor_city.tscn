@@ -10,6 +10,7 @@ curve = ExtResource("route")
 script = ExtResource("script")
 people = ExtResource("people")
 wetness = 0.2
+night_lamp_strength = 0.6
 cracks = 0.7
 road_width = 7.0
 start_line = 150.0

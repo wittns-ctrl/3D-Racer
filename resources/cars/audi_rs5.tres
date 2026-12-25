@@ -34,3 +34,4 @@ interior = ExtResource("3")
 is_interior_always_shown = true
 rims = Array[String](["audi_rim", "audi_rim_face"])
 calipers = Array[String](["audi_caliper"])
+headlight = Vector3(0.670, 0.665, 2.000)

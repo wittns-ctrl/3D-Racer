@@ -31,3 +31,4 @@ gauges_tilt = 0.0
 paint_key = Color(0.016, 0.078, 0.298, 1)
 rims = Array[String](["MI_Mercedes_AMG_GT3_Evo_Rim_Inst"])
 calipers = Array[String](["MI_Mercedes_AMG_GT3_Evo_Caliper_Inst"])
+headlight = Vector3(0.730, 0.590, 1.901)

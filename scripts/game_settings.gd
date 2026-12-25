@@ -43,6 +43,8 @@ static var difficulty: Difficulty = Difficulty.NORMAL
 static var opponents: int = 3
 ## Ordinary cars on the road in single races.
 static var traffic: bool = true
+## Single races at night.
+static var night: bool = false
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
 static var graphics: int = 0
 ## Loudness of the whole game, from 0 to 100.
@@ -85,6 +87,7 @@ static func _load() -> void:
 		laps = saved_laps
 	difficulty = clampi(int(file.get_value("race", "difficulty", difficulty)), 0, 2) as Difficulty
 	traffic = bool(file.get_value("race", "traffic", traffic))
+	night = bool(file.get_value("race", "night", night))
 	opponents = clampi(int(file.get_value("race", "opponents", opponents)), 0, MOST_OPPONENTS)
 	driving_line = clampi(int(file.get_value("display", "driving_line", driving_line)), 0, 2) as DrivingLine.Mode
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
@@ -109,6 +112,11 @@ static func apply_volume() -> void:
 static func apply_fullscreen() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen
 			else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+## The championship is always by day.
+static func is_night() -> bool:
+	return night and not Championship.is_racing
 
 
 ## How many rivals the next race has.
@@ -145,6 +153,7 @@ static func save() -> void:
 	file.set_value("race", "laps", laps)
 	file.set_value("race", "difficulty", difficulty)
 	file.set_value("race", "traffic", traffic)
+	file.set_value("race", "night", night)
 	file.set_value("race", "opponents", opponents)
 	file.set_value("display", "driving_line", driving_line)
 	file.set_value("display", "graphics", graphics)

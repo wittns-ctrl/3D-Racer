@@ -31,3 +31,4 @@ gauges_size = Vector2(0.29, 0.112)
 gauges_tilt = 20.0
 rims = Array[String](["kia_rim"])
 calipers = Array[String](["kia_roof"])
+headlight = Vector3(0.755, 0.700, 2.006)

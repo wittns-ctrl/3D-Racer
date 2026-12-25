@@ -34,3 +34,4 @@ rims = Array[String](["rally_wheel"])
 calipers = Array[String](["rally_wheel"])
 rim_edge = 0.76
 rim_depth = 0.0
+headlight = Vector3(0.550, 0.650, 1.947)

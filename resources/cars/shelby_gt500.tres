@@ -30,3 +30,4 @@ gauges_size = Vector2(0.29, 0.095)
 gauges_tilt = 10.0
 rims = Array[String](["glossblack"])
 calipers = Array[String](["brake"])
+headlight = Vector3(0.760, 0.700, 1.947)

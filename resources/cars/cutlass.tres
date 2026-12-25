@@ -36,3 +36,4 @@ paint_key = Color(0.135, 0.247, 0.385, 1)
 rims = Array[String](["cutlass_wheel"])
 rim_edge = 0.64
 rim_depth = -0.05
+headlight = Vector3(0.710, 0.670, 2.307)

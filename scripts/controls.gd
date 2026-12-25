@@ -19,6 +19,7 @@ const NAMES: Dictionary[StringName, String] = {
 	&"reset_car": "Back to the road",
 	&"change_camera": "Change camera",
 	&"look_behind": "Look behind",
+	&"headlights": "Headlights",
 }
 
 ## These always do the same thing, so they can't be used for driving.

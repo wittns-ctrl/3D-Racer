@@ -72,6 +72,12 @@ static func set_braking(lamps: Array[MeshInstance3D], amount: float) -> void:
 		part.set_instance_shader_parameter(&"braking", amount)
 
 
+## Switches the lamps on (1) or off (0). The brake lights always work.
+static func set_lights(lamps: Array[MeshInstance3D], amount: float) -> void:
+	for part in lamps:
+		part.set_instance_shader_parameter(&"lit", amount)
+
+
 ## A soft dark patch on the road under a car, so it doesn't seem to float. front and rear
 ## are the middles of the left wheels. car can be any node in the middle of the car.
 static func add_shadow(car: Node3D, low: Vector3, high: Vector3, front: Vector3,

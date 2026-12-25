@@ -102,6 +102,7 @@ var puddle_grip: float = 1.0
 @onready var dynamics: CarDynamics = $CarDynamics
 @onready var powertrain: Powertrain = $Powertrain
 @onready var easy_drift: EasyDrift = $EasyDrift
+@onready var headlights: Headlights = $Headlights
 ## Front left, front right, rear left, rear right.
 @onready var wheels: Array[CarWheel] = [
 	$WheelFrontLeft, $WheelFrontRight, $WheelRearLeft, $WheelRearRight]
@@ -214,6 +215,8 @@ func _read_controls(_delta: float) -> void:
 			reset_upright()
 		elif not held:
 			reset_to_road()
+	if Input.is_action_just_pressed("headlights"):
+		headlights.switch(not headlights.is_on)
 	accelerate_input = Input.get_action_strength("accelerate")
 	brake_input = Input.get_action_strength("brake")
 	# In Godot, a positive steering angle turns left.

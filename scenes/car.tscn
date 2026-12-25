@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/car_damage.gd" id="damage"]
+[ext_resource type="Script" path="res://scripts/headlights.gd" id="headlights"]
 [ext_resource type="Script" path="res://scripts/easy_drift.gd" id="easy_drift"]
 [ext_resource type="Script" path="res://scripts/car.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/car_model.gd" id="2"]
@@ -222,3 +223,6 @@ car = NodePath("..")
 [node name="CarDamage" type="Node" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("damage")
 car = NodePath("..")
+
+[node name="Headlights" type="Node3D" parent="."]
+script = ExtResource("headlights")

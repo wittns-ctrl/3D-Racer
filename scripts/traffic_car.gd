@@ -44,6 +44,7 @@ var _smooth_push: Vector2 = Vector2.ZERO
 var _spin: float = 0.0
 var _crash := CrashForces.new(self)
 var _damage := CarDamage.new()
+var _headlights := Headlights.new()
 var _body := Node3D.new()
 var _lamps: Array[MeshInstance3D] = []
 var _paints: Array[ShaderMaterial] = []
@@ -95,6 +96,8 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 		if not _wheels.any(func(wheel: Node3D) -> bool: return wheel == part or wheel.is_ancestor_of(part)):
 			parts.append(part)
 	_damage.add_parts(parts)
+	add_child(_headlights)
+	_headlights.set_up(_lamps, spec.headlight, spec.body_high.z, false)
 	var box := BoxShape3D.new()
 	box.size = Vector3(spec.body_high.x - spec.body_low.x, 0.75, _half_length * 2.0)
 	_add_shape(box, Vector3(0.0, 0.7, (spec.body_high.z + spec.body_low.z) / 2.0))

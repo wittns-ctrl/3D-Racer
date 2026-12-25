@@ -15,6 +15,7 @@ const COMPACT_SIZE := Vector2(144.0, 56.0)
 const MARK_COLOR := Color(0.85, 0.88, 0.92)
 const GEAR_COLOR := Color(1.0, 0.82, 0.3)
 const SHIFT_LIGHT: float = 0.92
+const LAMP_COLOR := Color(0.35, 0.95, 0.45)
 const NEEDLE_COLOR := Color(0.95, 0.2, 0.15)
 
 ## Shows only the number, for the view from the driver's seat.
@@ -64,6 +65,7 @@ func _draw() -> void:
 		_draw_centred(font, box.position + Vector2(48.0, 28.0), str(roundi(_shown_speed)), 40, Color.WHITE)
 		_draw_centred(font, box.position + Vector2(112.0, 40.0), "km/h", 14, MARK_COLOR)
 		_draw_centred(font, box.position + Vector2(112.0, 18.0), _get_gear(), 22, _get_gear_color())
+		_draw_lamp(box.position + Vector2(-24.0, 28.0))
 		return
 
 	draw_circle(centre, radius, FACE_COLOR, true, -1.0, true)
@@ -85,6 +87,17 @@ func _draw() -> void:
 	_draw_centred(font, centre + Vector2(0.0, radius * 0.48), str(roundi(_shown_speed)), 40, Color.WHITE)
 	_draw_centred(font, centre + Vector2(0.0, radius * 0.76), "km/h", 14, MARK_COLOR)
 	_draw_centred(font, centre + Vector2(0.0, -radius * 0.3), _get_gear(), 26, _get_gear_color())
+	_draw_lamp(centre + Vector2(radius * 0.36, -radius * 0.3))
+
+
+## The green sign for the headlights, as in a real car. Only when they are on.
+func _draw_lamp(middle: Vector2) -> void:
+	if not car.headlights.is_on:
+		return
+	draw_arc(middle, 7.0, -PI / 2.0, PI / 2.0, 12, LAMP_COLOR, 2.0, true)
+	draw_line(middle + Vector2(0.0, -7.0), middle + Vector2(0.0, 7.0), LAMP_COLOR, 2.0, true)
+	for y: float in [-5.0, 0.0, 5.0]:
+		draw_line(middle + Vector2(-5.0, y), middle + Vector2(-13.0, y + 3.0), LAMP_COLOR, 2.0, true)
 
 
 func _get_angle(speed: float) -> float:

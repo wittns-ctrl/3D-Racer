@@ -11,6 +11,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Done: seventeen cars, ten tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
+- Done: day and night, with street lamps and headlights.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
@@ -200,7 +201,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `scripts/graphics_quality.gd` (on the Daylight scene) sets Low, Medium and High.
   The owner's laptop has Intel Iris Xe graphics: SSAO, glow, MSAA and SSR each
   cost far more than grass or shadows. Measure with GPU time, not only FPS.
-- C: camera view. B: look behind (hold). F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
+- C: camera view. L: headlights. B: look behind (hold). F1, F2, F3: graphics quality. F4: FPS counter (hidden at first).
 
 - `traffic.gd` keeps a few ordinary cars (`TrafficCar`, group `traffic`) on the road ahead of
   the player and uses them again. They glide as frozen bodies, and only become real just
@@ -261,6 +262,18 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `GameSettings.opponents` is 0 to 7 (single races). `main.tscn` has all seven rivals, and
   `race_scene.gd` takes away the ones that aren't wanted, before the scene is on screen.
   Don't add cars later: `Race` counts them when it is ready. The championship always has 3.
+- Day and night: `GameSettings.night` (race page; the championship is always by day).
+  `DayAndNight` (in `daylight.tscn`) changes sky, sun (it becomes the moon) and fog, sets the
+  global shader value `night`, and calls `set_night()` on everything in the group `night`.
+- `StreetLamps` draws the lamp posts and gives each one a light at night. The posts are solid.
+  The home circuit always has them. On the big tracks `ModelTrack` finds places by itself at
+  night: behind the barrier, else on the grass, in towns against the wall, and on the ceiling in
+  tunnels. `night_lamp_strength` is lower on tracks with a pale road.
+- `Headlights` (one per car, also in the traffic): beams and the glow at the lamps. L switches the
+  player's (action `headlights`). They go on by themselves at night. A new car needs `headlight`
+  in its `CarSpec`: the middle of its left lamp. None of the night lights cast shadows, to stay fast.
+- A high `spot_angle_attenuation` makes the edge of a light soft, a low one makes it hard.
+- Shader values per object need their own `instance_index`: lamps use 0, 1 and 6, dents 2 to 5.
 - The sky is lifted (`horizon_lift` in `daylight.tscn`) on every map, to hide the photo's town.
 
 ## Commands

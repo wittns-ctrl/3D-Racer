@@ -82,6 +82,9 @@ func _ready() -> void:
 	CarLook.add_shadow(self, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
 			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high,
 			car.get_node("WheelFrontLeft").position, car.get_node("WheelRearLeft").position)
+	var spec := car.spec if car.spec != null else CarList.get_car(0)
+	(car.get_node("Headlights") as Headlights).set_up(
+			_lamps, spec.headlight, spec.body_high.z, car.chosen_in_menu)
 	_follow_wheels()
 
 

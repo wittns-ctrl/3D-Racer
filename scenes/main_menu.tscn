@@ -507,6 +507,15 @@ label = "Traffic cars"
 choices = PackedStringArray("Off", "On")
 text = "Traffic"
 
+[node name="TimeOfDay" type="Button" parent="Ui/RacePage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Time"
+choices = PackedStringArray("Day", "Night")
+text = "Time"
+
 [node name="Start" type="Button" parent="Ui/RacePage/Rows"]
 custom_minimum_size = Vector2(350, 56)
 layout_mode = 2

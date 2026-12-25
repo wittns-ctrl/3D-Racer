@@ -33,3 +33,4 @@ rims = Array[String](["Wheel1A"])
 calipers = Array[String](["CaliperAZonePaint", "CaliperAZone"])
 rim_edge = 0.78
 rim_depth = 0.03
+headlight = Vector3(0.780, 0.590, 2.001)

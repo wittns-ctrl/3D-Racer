@@ -12,6 +12,7 @@ people = ExtResource("people")
 road_width = 8.0
 start_line = 270.0
 speed_boost = 1.4
+night_lamp_strength = 0.75
 rival_corner_grip = 15.0
 rival_braking = 9.0
 fall_limit = -34.0

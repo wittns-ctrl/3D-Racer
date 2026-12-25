@@ -70,8 +70,8 @@ func _add_label(text: String, alignment: HorizontalAlignment) -> void:
 
 func _add_box(action: StringName, slot: Controls.Slot) -> void:
 	var box := Button.new()
-	box.custom_minimum_size = Vector2(180, 34)
-	box.add_theme_font_size_override("font_size", 18)
+	box.custom_minimum_size = Vector2(180, 31)
+	box.add_theme_font_size_override("font_size", 17)
 	box.pressed.connect(_start_waiting.bind(box))
 	_table.add_child(box)
 	_boxes[box] = [action, slot]

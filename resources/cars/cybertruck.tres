@@ -33,3 +33,4 @@ gauges_tilt = 14.0
 interior = ExtResource("3")
 is_interior_always_shown = true
 rims = Array[String](["cybertruck_Material"])
+headlight = Vector3(0.750, 0.935, 2.476)

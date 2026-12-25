@@ -34,3 +34,4 @@ interior = ExtResource("3")
 is_interior_always_shown = true
 rims = Array[String](["gallardo_rim"])
 calipers = Array[String](["gallardo_caliper"])
+headlight = Vector3(0.755, 0.620, 1.880)

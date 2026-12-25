@@ -390,22 +390,7 @@ func _build_lamps() -> void:
 		var arm := _rights[slice] * side
 		places.append(Transform3D(Basis(arm, Vector3.UP, arm.cross(Vector3.UP)), spot))
 
-	var post := CylinderMesh.new()
-	post.top_radius = 0.06
-	post.bottom_radius = 0.11
-	post.height = lamp_height
-	post.radial_segments = 8
-	post.rings = 1
-	_add_copies("LampPosts", post, lamp_post_material, places, Vector3(0.0, lamp_height / 2.0, 0.0))
-	var arm_mesh := BoxMesh.new()
-	arm_mesh.size = Vector3(2.4, 0.08, 0.08)
-	_add_copies("LampArms", arm_mesh, lamp_post_material, places, Vector3(-1.15, lamp_height, 0.0))
-	var head := BoxMesh.new()
-	head.size = Vector3(0.75, 0.12, 0.28)
-	_add_copies("LampHeads", head, lamp_post_material, places, Vector3(-2.4, lamp_height + 0.02, 0.0))
-	var light := BoxMesh.new()
-	light.size = Vector3(0.62, 0.04, 0.2)
-	_add_copies("LampLights", light, lamp_light_material, places, Vector3(-2.4, lamp_height - 0.055, 0.0))
+	_generated.add_child(StreetLamps.make(places, lamp_height, lamp_post_material, lamp_light_material))
 
 
 func _is_near_road(spot: Vector3, room: float) -> bool:
@@ -413,21 +398,6 @@ func _is_near_road(spot: Vector3, room: float) -> bool:
 		if point.distance_to(spot) < room:
 			return true
 	return false
-
-
-func _add_copies(copies_name: String, mesh: PrimitiveMesh, material: Material,
-		places: Array[Transform3D], offset: Vector3) -> void:
-	mesh.material = material
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = mesh
-	multimesh.instance_count = places.size()
-	for i in places.size():
-		multimesh.set_instance_transform(i, places[i].translated_local(offset))
-	var instance := MultiMeshInstance3D.new()
-	instance.name = copies_name
-	instance.multimesh = multimesh
-	_generated.add_child(instance)
 
 
 func _build_grass() -> void:

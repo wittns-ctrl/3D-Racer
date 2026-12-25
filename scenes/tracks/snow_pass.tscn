@@ -8,6 +8,7 @@
 [node name="SnowPass" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
+night_lamp_strength = 0.6
 people = ExtResource("people")
 wetness = 0.1
 cracks = 0.35
