@@ -3,10 +3,12 @@
 [ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/tracks/monaco/monaco.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/monaco.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/monaco.res" id="people"]
 
 [node name="Monaco" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
+people = ExtResource("people")
 road_width = 8.0
 start_line = 270.0
 speed_boost = 1.4

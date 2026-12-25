@@ -10,6 +10,7 @@ shader_parameter/panorama = ExtResource("2")
 shader_parameter/brightness = 1.0
 shader_parameter/lighting_cap = 10.0
 shader_parameter/visible_cap = 60.0
+shader_parameter/horizon_lift = 0.17
 shader_parameter/horizon_tint = Color(1, 0.8, 0.6, 1)
 shader_parameter/top_tint = Color(0.86, 0.9, 1, 1)
 

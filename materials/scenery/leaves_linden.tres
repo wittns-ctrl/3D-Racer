@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/scenery/textures/leaves_linden.png" id="2"]
+
+[resource]
+resource_name = "leaves_linden"
+shader = ExtResource("1")
+shader_parameter/picture = ExtResource("2")
+shader_parameter/brightness = 0.95
+shader_parameter/cut = 0.45

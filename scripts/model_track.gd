@@ -9,6 +9,10 @@ extends Track
 const ROAD_GROUP: StringName = &"road_surface"
 ## Those that are kerbs are in this one too.
 const KERB_GROUP: StringName = &"kerb_surface"
+## The start of the names of gravel materials. Gravel is no road, so it has no puddles.
+const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl"]
+## Ground where grass blades grow.
+const GRASS_GROUP: StringName = &"grass_surface"
 const ROAD_SHADER: Shader = preload("res://shaders/track_road.gdshader")
 const STONES: Dictionary[String, Texture2D] = {
 	"color_map": preload("res://assets/textures/asphalt_track/asphalt_track_diff_4k.jpg"),
@@ -16,18 +20,30 @@ const STONES: Dictionary[String, Texture2D] = {
 	"roughness_map": preload("res://assets/textures/asphalt_track/asphalt_track_rough_4k.png"),
 }
 
+## Where people stand and sit. Made by tools/place_people.gd.
+@export var people: CrowdPlan
+
 @export_group("Road surface")
 ## 0 = dry, 1 = flooded. Tyres grip less in puddles.
-@export_range(0.0, 1.0, 0.05) var wetness: float = 0.3
+@export_range(0.0, 1.0, 0.05) var wetness: float = 0.15
 ## Cracks sealed with tar.
 @export_range(0.0, 1.0, 0.05) var cracks: float = 0.6
+
+var _blades: TrackGrass
 
 
 func build() -> void:
 	_racing_line = null
 	_measure()
 	if not Engine.is_editor_hint():
+		Scenery.improve(self)
 		_improve_road()
+		_blades = TrackGrass.new(self)
+		add_child(_blades)
+		if people != null:
+			var crowd := People.new()
+			add_child(crowd)
+			crowd.add_plan(people)
 		_add_rubber()
 
 
@@ -37,11 +53,19 @@ func _improve_road() -> void:
 	for part: MeshInstance3D in find_children("Road*", "MeshInstance3D", true, false):
 		for surface in part.mesh.get_surface_count():
 			var old := part.mesh.surface_get_material(surface) as BaseMaterial3D
-			if old == null or old.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			if old == null or old.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED \
+					or part.get_surface_override_material(surface) != null \
+					or Scenery.starts_with_any(old.resource_name, GRAVEL):
 				continue
 			if not made.has(old):
 				made[old] = _make_road(old)
 			part.set_surface_override_material(surface, made[old])
+
+
+func set_grass_quality(amount: float, view_distance: float) -> void:
+	TrackGrass.MATERIAL.set_shader_parameter("fade_start", view_distance * 0.5)
+	TrackGrass.MATERIAL.set_shader_parameter("fade_end", view_distance)
+	_blades.set_quality(amount, view_distance)
 
 
 ## The height of the road can be measured only when the physics has started.

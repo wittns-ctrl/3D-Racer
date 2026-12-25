@@ -3,10 +3,12 @@
 [ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/tracks/spa/spa.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/spa.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/spa.res" id="people"]
 
 [node name="Spa" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
+people = ExtResource("people")
 road_width = 9.0
 start_line = 75.0
 speed_boost = 1.8

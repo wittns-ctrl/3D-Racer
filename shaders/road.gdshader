@@ -27,7 +27,7 @@ uniform float cracks : hint_range(0.0, 1.0) = 0.7;
 // Square repairs of newer, darker asphalt.
 uniform float repairs : hint_range(0.0, 1.0) = 0.6;
 // 0 = dry, 1 = flooded.
-uniform float wetness : hint_range(0.0, 1.0) = 0.3;
+uniform float wetness : hint_range(0.0, 1.0) = 0.2;
 
 varying vec2 place;
 

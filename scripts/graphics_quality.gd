@@ -60,6 +60,7 @@ func set_quality(new_quality: Quality) -> void:
 			_environment.ssr_enabled = false
 			_set_shadows(2048, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 			_set_grass(0.35, 35.0)
+			_set_people(0.45, 110.0, false)
 		Quality.MEDIUM:
 			_update_resolution()
 			_environment.ssao_enabled = true
@@ -67,6 +68,7 @@ func set_quality(new_quality: Quality) -> void:
 			_environment.ssr_enabled = false
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
 			_set_grass(0.6, 50.0)
+			_set_people(0.75, 170.0, false)
 		Quality.HIGH:
 			_update_resolution()
 			_environment.ssao_enabled = true
@@ -74,6 +76,7 @@ func set_quality(new_quality: Quality) -> void:
 			_environment.ssr_enabled = true
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, true)
 			_set_grass(1.0, 70.0)
+			_set_people(1.0, 260.0, true)
 	RenderingServer.environment_set_ssao_quality(
 			RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
 	RenderingServer.environment_set_ssr_half_size(true)
@@ -118,6 +121,10 @@ func _set_shadows(size: int, filter: RenderingServer.ShadowQuality, detailed: bo
 
 func _set_grass(amount: float, view_distance: float) -> void:
 	get_tree().call_group("tracks", "set_grass_quality", amount, view_distance)
+
+
+func _set_people(amount: float, view_distance: float, far_shadows: bool) -> void:
+	get_tree().call_group("people", "set_quality", amount, view_distance, far_shadows)
 
 
 func _update_fps() -> void:

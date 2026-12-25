@@ -174,7 +174,9 @@ The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.
 
 The road, curbs, barriers, grass, cones, ramps, light crash, scraping and menu sounds,
 shaders and scripts were made for
-this project and use no other downloaded assets.
+this project and use no other downloaded assets. So were the people (`assets/people/`), and
+the trees, houses, stands and boards of the home circuit (`assets/scenery/`). The names on
+those boards are made up.
 
 ## Engine
 

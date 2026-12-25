@@ -11,7 +11,6 @@ extends EditorScenePostImport
 const KERBS: Array[String] = [
 	"Object6321", "Object3521", "RMBL", "Curb_new", "Meshesroadrmbl", "Meshesgbrmrmbl",
 ]
-const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl"]
 
 
 func _post_import(scene: Node) -> Object:
@@ -29,23 +28,23 @@ func _make_solid(scene: Node, part: MeshInstance3D, is_road: bool) -> void:
 	var road := PackedVector3Array()
 	var kerbs := PackedVector3Array()
 	var other := PackedVector3Array()
+	var grass := PackedVector3Array()
 	for surface in part.mesh.get_surface_count():
 		var faces := _get_faces(part.mesh, surface)
 		var material := part.mesh.surface_get_material(surface)
 		var its_name := material.resource_name if material != null else ""
-		if not is_road or _starts_with_any(its_name, GRAVEL):
+		if Scenery.is_grass(its_name):
+			grass.append_array(faces)
+		elif not is_road or Scenery.starts_with_any(its_name, ModelTrack.GRAVEL):
 			other.append_array(faces)
-		elif _starts_with_any(its_name, KERBS):
+		elif Scenery.starts_with_any(its_name, KERBS):
 			kerbs.append_array(faces)
 		else:
 			road.append_array(faces)
 	_add_body(scene, part, "Body", road, [ModelTrack.ROAD_GROUP])
 	_add_body(scene, part, "Kerbs", kerbs, [ModelTrack.ROAD_GROUP, ModelTrack.KERB_GROUP])
 	_add_body(scene, part, "Ground", other, [])
-
-
-func _starts_with_any(text: String, starts: Array[String]) -> bool:
-	return starts.any(func(start: String) -> bool: return text.begins_with(start))
+	_add_body(scene, part, "Grass", grass, [ModelTrack.GRASS_GROUP])
 
 
 ## The corners of every triangle of one surface.

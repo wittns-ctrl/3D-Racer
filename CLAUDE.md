@@ -199,6 +199,22 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
 - Medium stays under 12 ms of GPU time on the owner's laptop (up to 12.2 ms in the cockpit). High doesn't reach 60 FPS there.
 
+- `crash_forces.gd` (`CrashForces`, one per car) keeps ordinary crashes on the ground: below 85 km/h
+  of sudden speed change cars push and spin, and only above 150 km/h they may fly. The car's
+  collision body has upright sides for the same reason: a wedge climbs under other cars.
+- Surroundings of the big tracks: `scenery.gd` gives trees, grass, fences and land better
+  materials when a track loads, by material name. `track_grass.gd` plants grass blades there.
+- Surroundings of the home circuit: `home_scenery.gd` (in `circuit.tscn`) builds stands, pits,
+  houses, pavement, hedges, boards and trees along the route. The models come from
+  `tools/build_scenery.py`, their textures from `tools/draw_scenery_textures.py`, and the
+  materials are in `materials/scenery/` (found by name, so keep `resource_name` in them).
+- `people.gd` draws spectators and walkers in groups (MultiMesh), animated in `people.gdshader`
+  with the poses of `people_poses.gd`. The models come from `tools/build_people.py`. They
+  only stand behind something solid. A big track's places are in `resources/tracks/people/`,
+  made by `tools/place_people.gd`: run it again after changing a track, and add the material
+  names of its stands and banks there. The home circuit makes its own places.
+- The sky is lifted (`horizon_lift` in `daylight.tscn`) on every map, to hide the photo's town.
+
 ## Commands
 - Play: `godot --path .`
 - Skip the menu: `godot --path . scenes/main.tscn`

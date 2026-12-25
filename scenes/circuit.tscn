@@ -9,6 +9,7 @@
 [ext_resource type="Curve3D" path="res://resources/tracks/home.tres" id="route"]
 [ext_resource type="Material" path="res://materials/track/lamp_post.tres" id="lamp_post"]
 [ext_resource type="Material" path="res://materials/track/lamp_light.tres" id="lamp_light"]
+[ext_resource type="Script" path="res://scripts/home_scenery.gd" id="scenery"]
 
 [sub_resource type="ShaderMaterial" id="ground_material"]
 shader = ExtResource("5")
@@ -40,3 +41,7 @@ mesh = SubResource("ground_mesh")
 [node name="Collision" type="CollisionShape3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, -1, 0)
 shape = SubResource("ground_shape")
+
+[node name="Scenery" type="Node3D" parent="." node_paths=PackedStringArray("track")]
+script = ExtResource("scenery")
+track = NodePath("..")

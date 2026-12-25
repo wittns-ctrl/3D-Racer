@@ -4,7 +4,7 @@ class_name Puddles
 ## noise in noise.gdshaderinc. If you change one, change the other.
 
 ## The value in the shaders.
-const USUAL_WETNESS: float = 0.3
+const USUAL_WETNESS: float = 0.2
 
 
 static func is_water(spot: Vector3, wetness: float) -> bool:

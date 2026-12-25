@@ -3,10 +3,12 @@
 [ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/tracks/nurburgring/nurburgring.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/nurburgring.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/nurburgring.res" id="people"]
 
 [node name="Nurburgring" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
+people = ExtResource("people")
 road_width = 7.6
 start_line = 40.0
 speed_boost = 1.7

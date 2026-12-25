@@ -25,6 +25,18 @@ void sky() {
 		place.y = min(place.y, 0.5) * (1.0 - 2.0 * horizon_lift);
 	}
 	vec3 color = texture(panorama, place).rgb;
+	if (horizon_lift > 0.0 && EYEDIR.y < 0.0) {
+		// Below the horizon there is only haze. Without this, the lowest line of the sky
+		// would be stretched down in stripes.
+		vec3 haze = vec3(0.0);
+		for (int i = -4; i <= 4; i++) {
+			haze += min(texture(panorama, place + vec2(float(i) * 0.02, 0.0)).rgb, vec3(2.0)) / 9.0;
+		}
+		color = mix(color, haze, smoothstep(0.0, 0.02, -EYEDIR.y));
+		if (!AT_CUBEMAP_PASS) {
+			color *= mix(1.0, 0.55, smoothstep(0.0, 0.4, -EYEDIR.y));
+		}
+	}
 	float cap = AT_CUBEMAP_PASS ? lighting_cap : visible_cap;
 	// Scale the whole colour down, so the capped sun keeps its tint.
 	float brightest = max(max(color.r, color.g), max(color.b, 0.0001));

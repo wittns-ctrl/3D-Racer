@@ -67,6 +67,9 @@ var _curbs_right: PackedFloat32Array
 var _slice_length: float
 var _generated: Node3D
 var _grass: Array[MultiMeshInstance3D] = []
+## Pavements without grass: from and to along the track, and their two sides.
+var paths: Array[Vector2] = []
+var path_edges := Vector2.ZERO
 var _grass_amount: float = 1.0
 ## Grass further away than this is hidden. Set by the graphics quality.
 var _grass_view_distance: float = 60.0
@@ -439,7 +442,7 @@ func _build_grass() -> void:
 				road_cells[_get_cell(centre + _rights[i] * offset)] = true
 				offset += GRASS_CELL * 0.8
 
-	var tuft := _make_tuft(random)
+	var tuft := make_tuft(random)
 	var per_slice := int(grass_density * _slice_length * grass_reach)
 	for first in range(0, count, GRASS_CHUNK):
 		for side: float in [-1.0, 1.0]:
@@ -453,7 +456,7 @@ func _build_grass() -> void:
 					var offset := half + 0.15 + curb_width * sizes[i] + random.randf() * grass_reach
 					var spot := _beside(i, side * offset, -0.03)
 					spot += _rights[i].cross(Vector3.UP) * (random.randf() - 0.5) * _slice_length
-					if road_cells.has(_get_cell(spot)):
+					if road_cells.has(_get_cell(spot)) or _is_on_path(i * _slice_length, side * offset):
 						continue
 					var turn := random.randf() * TAU
 					var wide := random.randf_range(0.8, 1.3)
@@ -479,12 +482,19 @@ func _build_grass() -> void:
 	set_grass_quality(_grass_amount, _grass_view_distance)
 
 
+## True on a pavement. HomeScenery sets where those are.
+func _is_on_path(along: float, offset: float) -> bool:
+	if offset < path_edges.x or offset > path_edges.y:
+		return false
+	return paths.any(func(path: Vector2) -> bool: return along > path.x and along < path.y)
+
+
 func _get_cell(spot: Vector3) -> Vector2i:
 	return Vector2i(floori(spot.x / GRASS_CELL), floori(spot.z / GRASS_CELL))
 
 
 ## A small bunch of bent, pointed blades.
-func _make_tuft(random: RandomNumberGenerator) -> ArrayMesh:
+static func make_tuft(random: RandomNumberGenerator) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for blade in 11:

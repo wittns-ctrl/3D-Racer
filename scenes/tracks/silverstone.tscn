@@ -3,10 +3,12 @@
 [ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/tracks/silverstone/silverstone.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/silverstone.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/silverstone.res" id="people"]
 
 [node name="Silverstone" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
+people = ExtResource("people")
 road_width = 9.4
 start_line = 40.0
 speed_boost = 1.8
