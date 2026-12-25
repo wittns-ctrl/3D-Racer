@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bks1dbb3orcc4"
 path.s3tc="res://.godot/imported/ROADPIT.jpg-e762b8993d54aadf599c2549268eea07.s3tc.ctex"
+path.etc2="res://.godot/imported/ROADPIT.jpg-e762b8993d54aadf599c2549268eea07.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/ROADPIT.jpg"
-dest_files=["res://.godot/imported/ROADPIT.jpg-e762b8993d54aadf599c2549268eea07.s3tc.ctex"]
+dest_files=["res://.godot/imported/ROADPIT.jpg-e762b8993d54aadf599c2549268eea07.s3tc.ctex", "res://.godot/imported/ROADPIT.jpg-e762b8993d54aadf599c2549268eea07.etc2.ctex"]
 
 [params]
 

@@ -1,69 +1,55 @@
 class_name TrackList
-## Every track in the game, in the order the menu shows them. To add a track, make
-## its scene in scenes/tracks/ and add a line to every list.
+## Every track in the game, in the order the menu shows them. To add a track, make its scene in
+## scenes/tracks/ and its route in resources/tracks/, and add a line here.
 
-const PATHS: Array[String] = [
-	"res://scenes/circuit.tscn",
-	"res://scenes/tracks/monaco.tscn",
-	"res://scenes/tracks/nurburgring.tscn",
-	"res://scenes/tracks/suzuka.tscn",
-	"res://scenes/tracks/silverstone.tscn",
-	"res://scenes/tracks/spa.tscn",
-	"res://scenes/tracks/motegi.tscn",
-	"res://scenes/tracks/snow_pass.tscn",
-	"res://scenes/tracks/highway.tscn",
-	"res://scenes/tracks/motor_city.tscn",
+## The scene, the middle of the road, the name, and the lap times in seconds for bronze, silver
+## and gold. Gold is a little slower than the quickest rival on Medium. Making medals harder
+## would take stars away from players.
+## The routes are small files, so the menu can draw a map without loading the whole track.
+const ALL: Array[Array] = [
+	["res://scenes/circuit.tscn", "home", "Home Circuit", [35.5, 32.0, 29.5]],
+	["res://scenes/tracks/monaco.tscn", "monaco", "Monaco Coast", [101.0, 91.5, 84.5]],
+	["res://scenes/tracks/nurburgring.tscn", "nurburgring", "Nürburgring GP", [124.0, 112.0, 103.5]],
+	["res://scenes/tracks/suzuka.tscn", "suzuka", "Suzuka", [156.0, 141.0, 130.5]],
+	["res://scenes/tracks/silverstone.tscn", "silverstone", "Silverstone", [149.0, 134.5, 124.5]],
+	["res://scenes/tracks/spa.tscn", "spa", "Spa 1992", [171.0, 154.0, 142.5]],
+	["res://scenes/tracks/motegi.tscn", "motegi", "Twin Ring Motegi", [139.0, 126.0, 116.0]],
+	["res://scenes/tracks/snow_pass.tscn", "snow_pass", "Snow Pass", [89.0, 80.0, 74.0]],
+	["res://scenes/tracks/highway.tscn", "highway", "Highway Loop", [86.0, 77.5, 71.5]],
+	["res://scenes/tracks/motor_city.tscn", "motor_city", "Motor City", [112.0, 101.0, 93.0]],
 ]
+const ROUTE_FOLDER: String = "res://resources/tracks/"
+## Models that Git ignores, because they may not be shared.
+const NOT_ON_GITHUB: Dictionary[String, String] = {
+	"motor_city": "res://assets/tracks/motor_city/motor_city.gltf",
+}
 
-## The model of the last track. Git ignores it.
-const LAST_MODEL: String = "res://assets/tracks/motor_city/motor_city.gltf"
-
-## The middle of each track's road, in the same order. These files are small, so
-## the menu can draw a map without loading the whole track.
-const ROUTES: Array[String] = [
-	"res://resources/tracks/home.tres",
-	"res://resources/tracks/monaco.tres",
-	"res://resources/tracks/nurburgring.tres",
-	"res://resources/tracks/suzuka.tres",
-	"res://resources/tracks/silverstone.tres",
-	"res://resources/tracks/spa.tres",
-	"res://resources/tracks/motegi.tres",
-	"res://resources/tracks/snow_pass.tres",
-	"res://resources/tracks/highway.tres",
-	"res://resources/tracks/motor_city.tres",
-]
-
-const NAMES: Array[String] = [
-	"Home Circuit", "Monaco Coast", "Nürburgring GP", "Suzuka", "Silverstone", "Spa 1992",
-	"Twin Ring Motegi", "Snow Pass", "Highway Loop", "Motor City",
-]
-
-## Lap times in seconds for bronze, silver and gold. Gold is a little slower than the quickest
-## rival on Medium, who laps in about 28.8, 79.9, 99.4, 127, 122, 140, 114, 71.5, 70 and 92
-## seconds. Making medals harder would take stars away from players.
-const MEDAL_TIMES: Array[Array] = [
-	[35.5, 32.0, 29.5],
-	[101.0, 91.5, 84.5],
-	[124.0, 112.0, 103.5],
-	[156.0, 141.0, 130.5],
-	[149.0, 134.5, 124.5],
-	[171.0, 154.0, 142.5],
-	[139.0, 126.0, 116.0],
-	[89.0, 80.0, 74.0],
-	[86.0, 77.5, 71.5],
-	[112.0, 101.0, 93.0],
-]
+## The tracks this copy of the game has. The version for everyone is made without the tracks
+## that may not be shared, so their files are missing there.
+static var paths: Array[String] = []
+static var routes: Array[String] = []
+static var names: Array[String] = []
+static var medal_times: Array[Array] = []
 
 
-## How many tracks this copy of the game has. The model of the last one may not be shared, so
-## it can be missing.
+static func _static_init() -> void:
+	for track: Array in ALL:
+		var path: String = track[0]
+		if ResourceLoader.exists(path) and ResourceLoader.exists(NOT_ON_GITHUB.get(track[1], path)):
+			paths.append(path)
+			routes.append(ROUTE_FOLDER + track[1] + ".tres")
+			names.append(track[2])
+			medal_times.append(track[3])
+
+
+## How many tracks this copy of the game has.
 static func get_count() -> int:
-	return PATHS.size() if ResourceLoader.exists(LAST_MODEL) else PATHS.size() - 1
+	return paths.size()
 
 
 static func get_route(index: int) -> Curve3D:
-	return load(ROUTES[index]) as Curve3D
+	return load(routes[index]) as Curve3D
 
 
 static func make_track(index: int) -> Track:
-	return (load(PATHS[index]) as PackedScene).instantiate() as Track
+	return (load(paths[index]) as PackedScene).instantiate() as Track

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqpkepw5okjvc"
 path.s3tc="res://.godot/imported/tvscreen.jpg-973bc771a19f5fd4543b372a893a1573.s3tc.ctex"
+path.etc2="res://.godot/imported/tvscreen.jpg-973bc771a19f5fd4543b372a893a1573.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/tvscreen.jpg"
-dest_files=["res://.godot/imported/tvscreen.jpg-973bc771a19f5fd4543b372a893a1573.s3tc.ctex"]
+dest_files=["res://.godot/imported/tvscreen.jpg-973bc771a19f5fd4543b372a893a1573.s3tc.ctex", "res://.godot/imported/tvscreen.jpg-973bc771a19f5fd4543b372a893a1573.etc2.ctex"]
 
 [params]
 

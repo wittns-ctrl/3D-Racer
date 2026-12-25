@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqtjwg1pfxwrr"
 path.s3tc="res://.godot/imported/Brake_Calipers_baseColor_5.jpg-3235708bf18ea0faa8a0d56747bed38e.s3tc.ctex"
+path.etc2="res://.godot/imported/Brake_Calipers_baseColor_5.jpg-3235708bf18ea0faa8a0d56747bed38e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/audi_rs5/textures/Brake_Calipers_baseColor_5.jpg"
-dest_files=["res://.godot/imported/Brake_Calipers_baseColor_5.jpg-3235708bf18ea0faa8a0d56747bed38e.s3tc.ctex"]
+dest_files=["res://.godot/imported/Brake_Calipers_baseColor_5.jpg-3235708bf18ea0faa8a0d56747bed38e.s3tc.ctex", "res://.godot/imported/Brake_Calipers_baseColor_5.jpg-3235708bf18ea0faa8a0d56747bed38e.etc2.ctex"]
 
 [params]
 

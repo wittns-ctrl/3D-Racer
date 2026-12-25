@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyd8ahns2bvx2"
 path.s3tc="res://.godot/imported/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png-f7cb53908140a0d318ca27a1240443c7.s3tc.ctex"
+path.etc2="res://.godot/imported/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png-f7cb53908140a0d318ca27a1240443c7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/ferrari_296/textures/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png"
-dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png-f7cb53908140a0d318ca27a1240443c7.s3tc.ctex"]
+dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png-f7cb53908140a0d318ca27a1240443c7.s3tc.ctex", "res://.godot/imported/Ferrari_296SpecialeA_2026_InteriorTillingA_Norma_17.png-f7cb53908140a0d318ca27a1240443c7.etc2.ctex"]
 
 [params]
 

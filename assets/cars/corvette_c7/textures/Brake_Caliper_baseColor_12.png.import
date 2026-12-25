@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://wfp50tv6w3nv"
 path.s3tc="res://.godot/imported/Brake_Caliper_baseColor_12.png-43b3ab9f2af34eee3cff51f537002260.s3tc.ctex"
+path.etc2="res://.godot/imported/Brake_Caliper_baseColor_12.png-43b3ab9f2af34eee3cff51f537002260.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Brake_Caliper_baseColor_12.png"
-dest_files=["res://.godot/imported/Brake_Caliper_baseColor_12.png-43b3ab9f2af34eee3cff51f537002260.s3tc.ctex"]
+dest_files=["res://.godot/imported/Brake_Caliper_baseColor_12.png-43b3ab9f2af34eee3cff51f537002260.s3tc.ctex", "res://.godot/imported/Brake_Caliper_baseColor_12.png-43b3ab9f2af34eee3cff51f537002260.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://q8sxhl0bjcws"
 path.s3tc="res://.godot/imported/PODIUM01.jpg-536e5da3328fd97b625eac9688ed698b.s3tc.ctex"
+path.etc2="res://.godot/imported/PODIUM01.jpg-536e5da3328fd97b625eac9688ed698b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/PODIUM01.jpg"
-dest_files=["res://.godot/imported/PODIUM01.jpg-536e5da3328fd97b625eac9688ed698b.s3tc.ctex"]
+dest_files=["res://.godot/imported/PODIUM01.jpg-536e5da3328fd97b625eac9688ed698b.s3tc.ctex", "res://.godot/imported/PODIUM01.jpg-536e5da3328fd97b625eac9688ed698b.etc2.ctex"]
 
 [params]
 

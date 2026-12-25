@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc44e1poxer55"
 path.s3tc="res://.godot/imported/seat_metallicRoughness_27.png-614b5932138b04a224668b912bdc9c1d.s3tc.ctex"
+path.etc2="res://.godot/imported/seat_metallicRoughness_27.png-614b5932138b04a224668b912bdc9c1d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/seat_metallicRoughness_27.png"
-dest_files=["res://.godot/imported/seat_metallicRoughness_27.png-614b5932138b04a224668b912bdc9c1d.s3tc.ctex"]
+dest_files=["res://.godot/imported/seat_metallicRoughness_27.png-614b5932138b04a224668b912bdc9c1d.s3tc.ctex", "res://.godot/imported/seat_metallicRoughness_27.png-614b5932138b04a224668b912bdc9c1d.etc2.ctex"]
 
 [params]
 

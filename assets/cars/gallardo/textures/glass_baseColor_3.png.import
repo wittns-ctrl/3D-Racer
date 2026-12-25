@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://oleefwmenybn"
 path.s3tc="res://.godot/imported/glass_baseColor_3.png-ee78cbe8d5e67f46256630f9fbdc704e.s3tc.ctex"
+path.etc2="res://.godot/imported/glass_baseColor_3.png-ee78cbe8d5e67f46256630f9fbdc704e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/glass_baseColor_3.png"
-dest_files=["res://.godot/imported/glass_baseColor_3.png-ee78cbe8d5e67f46256630f9fbdc704e.s3tc.ctex"]
+dest_files=["res://.godot/imported/glass_baseColor_3.png-ee78cbe8d5e67f46256630f9fbdc704e.s3tc.ctex", "res://.godot/imported/glass_baseColor_3.png-ee78cbe8d5e67f46256630f9fbdc704e.etc2.ctex"]
 
 [params]
 

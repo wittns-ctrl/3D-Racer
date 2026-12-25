@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://udmchumhkhnf"
 path.s3tc="res://.godot/imported/grill_baseColor_22.png-8464ee1a0c13a5be2843e5cae672aa11.s3tc.ctex"
+path.etc2="res://.godot/imported/grill_baseColor_22.png-8464ee1a0c13a5be2843e5cae672aa11.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/grill_baseColor_22.png"
-dest_files=["res://.godot/imported/grill_baseColor_22.png-8464ee1a0c13a5be2843e5cae672aa11.s3tc.ctex"]
+dest_files=["res://.godot/imported/grill_baseColor_22.png-8464ee1a0c13a5be2843e5cae672aa11.s3tc.ctex", "res://.godot/imported/grill_baseColor_22.png-8464ee1a0c13a5be2843e5cae672aa11.etc2.ctex"]
 
 [params]
 

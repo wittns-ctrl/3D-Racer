@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu2r0axy0tok"
 path.s3tc="res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-3cdad319b43a31cda0a3751e3ef4a5b8.s3tc.ctex"
+path.etc2="res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-3cdad319b43a31cda0a3751e3ef4a5b8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/spa/textures/Meshespinewallfbxpinewall1111Mtl_a.png"
-dest_files=["res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-3cdad319b43a31cda0a3751e3ef4a5b8.s3tc.ctex"]
+dest_files=["res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-3cdad319b43a31cda0a3751e3ef4a5b8.s3tc.ctex", "res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-3cdad319b43a31cda0a3751e3ef4a5b8.etc2.ctex"]
 
 [params]
 

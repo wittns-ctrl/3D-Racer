@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://desl68waqpcvh"
 path.s3tc="res://.godot/imported/BRIDGE02.jpg-f266bd7c0a3e4bebd012c9ac1b3d77ce.s3tc.ctex"
+path.etc2="res://.godot/imported/BRIDGE02.jpg-f266bd7c0a3e4bebd012c9ac1b3d77ce.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/BRIDGE02.jpg"
-dest_files=["res://.godot/imported/BRIDGE02.jpg-f266bd7c0a3e4bebd012c9ac1b3d77ce.s3tc.ctex"]
+dest_files=["res://.godot/imported/BRIDGE02.jpg-f266bd7c0a3e4bebd012c9ac1b3d77ce.s3tc.ctex", "res://.godot/imported/BRIDGE02.jpg-f266bd7c0a3e4bebd012c9ac1b3d77ce.etc2.ctex"]
 
 [params]
 

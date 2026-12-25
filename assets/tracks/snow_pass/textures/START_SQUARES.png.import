@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv4sapj3ilkxo"
 path.s3tc="res://.godot/imported/START_SQUARES.png-147c5979eae31c440a5e42a2870e5a79.s3tc.ctex"
+path.etc2="res://.godot/imported/START_SQUARES.png-147c5979eae31c440a5e42a2870e5a79.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/snow_pass/textures/START_SQUARES.png"
-dest_files=["res://.godot/imported/START_SQUARES.png-147c5979eae31c440a5e42a2870e5a79.s3tc.ctex"]
+dest_files=["res://.godot/imported/START_SQUARES.png-147c5979eae31c440a5e42a2870e5a79.s3tc.ctex", "res://.godot/imported/START_SQUARES.png-147c5979eae31c440a5e42a2870e5a79.etc2.ctex"]
 
 [params]
 

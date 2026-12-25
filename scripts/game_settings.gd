@@ -54,6 +54,8 @@ static var music: int = 70
 static var fullscreen: bool = false
 ## The player changes gear, instead of the car.
 static var manual_gears: bool = false
+## On a phone, the car accelerates by itself.
+static var auto_gas: bool = true
 ## The dashes on the road that show where to brake.
 static var driving_line: DrivingLine.Mode = DrivingLine.Mode.FULL
 ## Lets the gamepad shake.
@@ -95,6 +97,7 @@ static func _load() -> void:
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
 	music = clampi(int(file.get_value("sound", "music", music)), 0, 100)
 	manual_gears = bool(file.get_value("controls", "manual_gears", manual_gears))
+	auto_gas = bool(file.get_value("controls", "auto_gas", auto_gas))
 	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.get_count() - 1)
@@ -161,6 +164,7 @@ static func save() -> void:
 	file.set_value("display", "fullscreen", fullscreen)
 	file.set_value("controls", "vibration", vibration)
 	file.set_value("controls", "manual_gears", manual_gears)
+	file.set_value("controls", "auto_gas", auto_gas)
 	file.set_value("sound", "volume", volume)
 	file.set_value("sound", "music", music)
 	file.set_value("race", "track", track)

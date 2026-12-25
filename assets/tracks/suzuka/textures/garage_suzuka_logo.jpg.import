@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbmuwesk1uiwr"
 path.s3tc="res://.godot/imported/garage_suzuka_logo.jpg-8aa0bb55a7c470f4469ce42a6ee16205.s3tc.ctex"
+path.etc2="res://.godot/imported/garage_suzuka_logo.jpg-8aa0bb55a7c470f4469ce42a6ee16205.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/garage_suzuka_logo.jpg"
-dest_files=["res://.godot/imported/garage_suzuka_logo.jpg-8aa0bb55a7c470f4469ce42a6ee16205.s3tc.ctex"]
+dest_files=["res://.godot/imported/garage_suzuka_logo.jpg-8aa0bb55a7c470f4469ce42a6ee16205.s3tc.ctex", "res://.godot/imported/garage_suzuka_logo.jpg-8aa0bb55a7c470f4469ce42a6ee16205.etc2.ctex"]
 
 [params]
 

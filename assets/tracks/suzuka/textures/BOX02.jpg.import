@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8nur6vdawl47"
 path.s3tc="res://.godot/imported/BOX02.jpg-929f596ac42b2ba9c8724584b5296c7e.s3tc.ctex"
+path.etc2="res://.godot/imported/BOX02.jpg-929f596ac42b2ba9c8724584b5296c7e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/BOX02.jpg"
-dest_files=["res://.godot/imported/BOX02.jpg-929f596ac42b2ba9c8724584b5296c7e.s3tc.ctex"]
+dest_files=["res://.godot/imported/BOX02.jpg-929f596ac42b2ba9c8724584b5296c7e.s3tc.ctex", "res://.godot/imported/BOX02.jpg-929f596ac42b2ba9c8724584b5296c7e.etc2.ctex"]
 
 [params]
 

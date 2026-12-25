@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://jt1i2rx0nftv"
 path.s3tc="res://.godot/imported/HORN02.jpg-22b320826a67e7d808f391cc473eaaa1.s3tc.ctex"
+path.etc2="res://.godot/imported/HORN02.jpg-22b320826a67e7d808f391cc473eaaa1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/HORN02.jpg"
-dest_files=["res://.godot/imported/HORN02.jpg-22b320826a67e7d808f391cc473eaaa1.s3tc.ctex"]
+dest_files=["res://.godot/imported/HORN02.jpg-22b320826a67e7d808f391cc473eaaa1.s3tc.ctex", "res://.godot/imported/HORN02.jpg-22b320826a67e7d808f391cc473eaaa1.etc2.ctex"]
 
 [params]
 

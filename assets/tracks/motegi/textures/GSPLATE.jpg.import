@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://co623sthytere"
 path.s3tc="res://.godot/imported/GSPLATE.jpg-a04855f9563721df70513ae26b5f82de.s3tc.ctex"
+path.etc2="res://.godot/imported/GSPLATE.jpg-a04855f9563721df70513ae26b5f82de.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GSPLATE.jpg"
-dest_files=["res://.godot/imported/GSPLATE.jpg-a04855f9563721df70513ae26b5f82de.s3tc.ctex"]
+dest_files=["res://.godot/imported/GSPLATE.jpg-a04855f9563721df70513ae26b5f82de.s3tc.ctex", "res://.godot/imported/GSPLATE.jpg-a04855f9563721df70513ae26b5f82de.etc2.ctex"]
 
 [params]
 

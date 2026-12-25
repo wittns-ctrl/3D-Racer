@@ -1,9 +1,9 @@
 shader_type spatial;
 // The dark patch on the road under a car. A Decal can't hide what the road reflects, so a
-// shiny road kept glowing under the car. This multiplies the finished picture instead.
+// shiny road kept glowing under the car. This puts black over the finished picture instead.
 // It is put on a flat box around the bottom of the car. For each pixel it works out which
 // place on the road is behind it, and how dark it is there.
-render_mode unshaded, blend_mul, cull_front, depth_draw_never, depth_test_disabled, fog_disabled, shadows_disabled;
+render_mode unshaded, blend_mix, cull_front, depth_draw_never, depth_test_disabled, fog_disabled, shadows_disabled;
 
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform float darkness : hint_range(0.0, 1.0) = 0.72;
@@ -58,5 +58,6 @@ void fragment() {
 			find_step(SCREEN_UV, vec2(0.0, pixel.y), place, INV_PROJECTION_MATRIX, from_view)));
 	height *= smoothstep(0.55, 0.85, abs(facing.y));
 	float dark = max(body * darkness, tires * tire_darkness) * height;
-	ALBEDO = vec3(1.0 - dark);
+	ALBEDO = vec3(0.0);
+	ALPHA = dark;
 }

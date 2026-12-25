@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bllp4xbpccv4k"
 path.s3tc="res://.godot/imported/HOUSE_A01.jpg-ea3d4c9fcd63312e8499f9686862325c.s3tc.ctex"
+path.etc2="res://.godot/imported/HOUSE_A01.jpg-ea3d4c9fcd63312e8499f9686862325c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/HOUSE_A01.jpg"
-dest_files=["res://.godot/imported/HOUSE_A01.jpg-ea3d4c9fcd63312e8499f9686862325c.s3tc.ctex"]
+dest_files=["res://.godot/imported/HOUSE_A01.jpg-ea3d4c9fcd63312e8499f9686862325c.s3tc.ctex", "res://.godot/imported/HOUSE_A01.jpg-ea3d4c9fcd63312e8499f9686862325c.etc2.ctex"]
 
 [params]
 

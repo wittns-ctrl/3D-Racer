@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://611vwpbvgivt"
 path.s3tc="res://.godot/imported/BKA.png-80ef36dd74a5e292f95f76f7d27508d4.s3tc.ctex"
+path.etc2="res://.godot/imported/BKA.png-80ef36dd74a5e292f95f76f7d27508d4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/BKA.png"
-dest_files=["res://.godot/imported/BKA.png-80ef36dd74a5e292f95f76f7d27508d4.s3tc.ctex"]
+dest_files=["res://.godot/imported/BKA.png-80ef36dd74a5e292f95f76f7d27508d4.s3tc.ctex", "res://.godot/imported/BKA.png-80ef36dd74a5e292f95f76f7d27508d4.etc2.ctex"]
 
 [params]
 

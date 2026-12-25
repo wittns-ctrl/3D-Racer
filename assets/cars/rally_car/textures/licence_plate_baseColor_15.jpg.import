@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq1rc5ocaomyy"
 path.s3tc="res://.godot/imported/licence_plate_baseColor_15.jpg-993cba32d8004a1dfeb399d6753c479f.s3tc.ctex"
+path.etc2="res://.godot/imported/licence_plate_baseColor_15.jpg-993cba32d8004a1dfeb399d6753c479f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/licence_plate_baseColor_15.jpg"
-dest_files=["res://.godot/imported/licence_plate_baseColor_15.jpg-993cba32d8004a1dfeb399d6753c479f.s3tc.ctex"]
+dest_files=["res://.godot/imported/licence_plate_baseColor_15.jpg-993cba32d8004a1dfeb399d6753c479f.s3tc.ctex", "res://.godot/imported/licence_plate_baseColor_15.jpg-993cba32d8004a1dfeb399d6753c479f.etc2.ctex"]
 
 [params]
 

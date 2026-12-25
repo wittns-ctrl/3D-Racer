@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjne1astml1nl"
 path.s3tc="res://.godot/imported/Wipers_metallicRoughness_2.png-6c37e25265d2b6c5313c85c813015403.s3tc.ctex"
+path.etc2="res://.godot/imported/Wipers_metallicRoughness_2.png-6c37e25265d2b6c5313c85c813015403.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Wipers_metallicRoughness_2.png"
-dest_files=["res://.godot/imported/Wipers_metallicRoughness_2.png-6c37e25265d2b6c5313c85c813015403.s3tc.ctex"]
+dest_files=["res://.godot/imported/Wipers_metallicRoughness_2.png-6c37e25265d2b6c5313c85c813015403.s3tc.ctex", "res://.godot/imported/Wipers_metallicRoughness_2.png-6c37e25265d2b6c5313c85c813015403.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://db6xu7u8r1xay"
 path.s3tc="res://.godot/imported/SNOWY_ROAD.jpg-94e7f7e005664c6ea7fb2b8bfc695cc5.s3tc.ctex"
+path.etc2="res://.godot/imported/SNOWY_ROAD.jpg-94e7f7e005664c6ea7fb2b8bfc695cc5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/snow_pass/textures/SNOWY_ROAD.jpg"
-dest_files=["res://.godot/imported/SNOWY_ROAD.jpg-94e7f7e005664c6ea7fb2b8bfc695cc5.s3tc.ctex"]
+dest_files=["res://.godot/imported/SNOWY_ROAD.jpg-94e7f7e005664c6ea7fb2b8bfc695cc5.s3tc.ctex", "res://.godot/imported/SNOWY_ROAD.jpg-94e7f7e005664c6ea7fb2b8bfc695cc5.etc2.ctex"]
 
 [params]
 

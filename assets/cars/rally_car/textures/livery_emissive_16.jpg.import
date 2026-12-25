@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t4mumrftkgpk"
 path.s3tc="res://.godot/imported/livery_emissive_16.jpg-b84d88865f9b3441b65cf78784403b7a.s3tc.ctex"
+path.etc2="res://.godot/imported/livery_emissive_16.jpg-b84d88865f9b3441b65cf78784403b7a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/livery_emissive_16.jpg"
-dest_files=["res://.godot/imported/livery_emissive_16.jpg-b84d88865f9b3441b65cf78784403b7a.s3tc.ctex"]
+dest_files=["res://.godot/imported/livery_emissive_16.jpg-b84d88865f9b3441b65cf78784403b7a.s3tc.ctex", "res://.godot/imported/livery_emissive_16.jpg-b84d88865f9b3441b65cf78784403b7a.etc2.ctex"]
 
 [params]
 

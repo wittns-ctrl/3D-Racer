@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://do00mtxuyua30"
 path.s3tc="res://.godot/imported/ZHUANPAN06_a.png-7305c4a914f92f90b58d7ae0bcb6b1fc.s3tc.ctex"
+path.etc2="res://.godot/imported/ZHUANPAN06_a.png-7305c4a914f92f90b58d7ae0bcb6b1fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/ZHUANPAN06_a.png"
-dest_files=["res://.godot/imported/ZHUANPAN06_a.png-7305c4a914f92f90b58d7ae0bcb6b1fc.s3tc.ctex"]
+dest_files=["res://.godot/imported/ZHUANPAN06_a.png-7305c4a914f92f90b58d7ae0bcb6b1fc.s3tc.ctex", "res://.godot/imported/ZHUANPAN06_a.png-7305c4a914f92f90b58d7ae0bcb6b1fc.etc2.ctex"]
 
 [params]
 

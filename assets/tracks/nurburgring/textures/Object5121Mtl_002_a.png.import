@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bafgk0omo60rg"
 path.s3tc="res://.godot/imported/Object5121Mtl_002_a.png-63e5259fae8ce435a0710839ba8f6eb4.s3tc.ctex"
+path.etc2="res://.godot/imported/Object5121Mtl_002_a.png-63e5259fae8ce435a0710839ba8f6eb4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/nurburgring/textures/Object5121Mtl_002_a.png"
-dest_files=["res://.godot/imported/Object5121Mtl_002_a.png-63e5259fae8ce435a0710839ba8f6eb4.s3tc.ctex"]
+dest_files=["res://.godot/imported/Object5121Mtl_002_a.png-63e5259fae8ce435a0710839ba8f6eb4.s3tc.ctex", "res://.godot/imported/Object5121Mtl_002_a.png-63e5259fae8ce435a0710839ba8f6eb4.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://o8trb7jypln0"
 path.s3tc="res://.godot/imported/MOUNTAIN.jpg-9a332f29571d35e8add164a96b2e422f.s3tc.ctex"
+path.etc2="res://.godot/imported/MOUNTAIN.jpg-9a332f29571d35e8add164a96b2e422f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/snow_pass/textures/MOUNTAIN.jpg"
-dest_files=["res://.godot/imported/MOUNTAIN.jpg-9a332f29571d35e8add164a96b2e422f.s3tc.ctex"]
+dest_files=["res://.godot/imported/MOUNTAIN.jpg-9a332f29571d35e8add164a96b2e422f.s3tc.ctex", "res://.godot/imported/MOUNTAIN.jpg-9a332f29571d35e8add164a96b2e422f.etc2.ctex"]
 
 [params]
 

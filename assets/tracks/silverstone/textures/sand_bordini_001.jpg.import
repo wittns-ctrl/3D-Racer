@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgbbqlar2fkqk"
 path.s3tc="res://.godot/imported/sand_bordini_001.jpg-2be3655c6d653663186bdc4c6cbaf598.s3tc.ctex"
+path.etc2="res://.godot/imported/sand_bordini_001.jpg-2be3655c6d653663186bdc4c6cbaf598.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/sand_bordini_001.jpg"
-dest_files=["res://.godot/imported/sand_bordini_001.jpg-2be3655c6d653663186bdc4c6cbaf598.s3tc.ctex"]
+dest_files=["res://.godot/imported/sand_bordini_001.jpg-2be3655c6d653663186bdc4c6cbaf598.s3tc.ctex", "res://.godot/imported/sand_bordini_001.jpg-2be3655c6d653663186bdc4c6cbaf598.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu8ek5vbj7r6b"
 path.s3tc="res://.godot/imported/lMAT_Brake1_normal_23.png-3a1ccd7f56628cf1f2abf926c7a77019.s3tc.ctex"
+path.etc2="res://.godot/imported/lMAT_Brake1_normal_23.png-3a1ccd7f56628cf1f2abf926c7a77019.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/lMAT_Brake1_normal_23.png"
-dest_files=["res://.godot/imported/lMAT_Brake1_normal_23.png-3a1ccd7f56628cf1f2abf926c7a77019.s3tc.ctex"]
+dest_files=["res://.godot/imported/lMAT_Brake1_normal_23.png-3a1ccd7f56628cf1f2abf926c7a77019.s3tc.ctex", "res://.godot/imported/lMAT_Brake1_normal_23.png-3a1ccd7f56628cf1f2abf926c7a77019.etc2.ctex"]
 
 [params]
 

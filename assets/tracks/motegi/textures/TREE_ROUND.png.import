@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cft6me7njc4pb"
 path.s3tc="res://.godot/imported/TREE_ROUND.png-2623c779417d0c60049d5352f401ee32.s3tc.ctex"
+path.etc2="res://.godot/imported/TREE_ROUND.png-2623c779417d0c60049d5352f401ee32.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/TREE_ROUND.png"
-dest_files=["res://.godot/imported/TREE_ROUND.png-2623c779417d0c60049d5352f401ee32.s3tc.ctex"]
+dest_files=["res://.godot/imported/TREE_ROUND.png-2623c779417d0c60049d5352f401ee32.s3tc.ctex", "res://.godot/imported/TREE_ROUND.png-2623c779417d0c60049d5352f401ee32.etc2.ctex"]
 
 [params]
 

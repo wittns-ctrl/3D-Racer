@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://djwmldwv8mym"
 path.s3tc="res://.godot/imported/Exhaust_normal_6.png-7691488a51097c5b25ab6478e4d54b66.s3tc.ctex"
+path.etc2="res://.godot/imported/Exhaust_normal_6.png-7691488a51097c5b25ab6478e4d54b66.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Exhaust_normal_6.png"
-dest_files=["res://.godot/imported/Exhaust_normal_6.png-7691488a51097c5b25ab6478e4d54b66.s3tc.ctex"]
+dest_files=["res://.godot/imported/Exhaust_normal_6.png-7691488a51097c5b25ab6478e4d54b66.s3tc.ctex", "res://.godot/imported/Exhaust_normal_6.png-7691488a51097c5b25ab6478e4d54b66.etc2.ctex"]
 
 [params]
 

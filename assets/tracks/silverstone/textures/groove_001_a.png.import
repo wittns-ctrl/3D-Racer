@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://hrq0bb4po2po"
 path.s3tc="res://.godot/imported/groove_001_a.png-96425d3b40d510300dfeff7e6c7bbf9d.s3tc.ctex"
+path.etc2="res://.godot/imported/groove_001_a.png-96425d3b40d510300dfeff7e6c7bbf9d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/groove_001_a.png"
-dest_files=["res://.godot/imported/groove_001_a.png-96425d3b40d510300dfeff7e6c7bbf9d.s3tc.ctex"]
+dest_files=["res://.godot/imported/groove_001_a.png-96425d3b40d510300dfeff7e6c7bbf9d.s3tc.ctex", "res://.godot/imported/groove_001_a.png-96425d3b40d510300dfeff7e6c7bbf9d.etc2.ctex"]
 
 [params]
 

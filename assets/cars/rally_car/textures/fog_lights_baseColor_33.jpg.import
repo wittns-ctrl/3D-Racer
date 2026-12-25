@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boyipppmsvty7"
 path.s3tc="res://.godot/imported/fog_lights_baseColor_33.jpg-53ca2bdd1a15ab06c8b16239dd01c795.s3tc.ctex"
+path.etc2="res://.godot/imported/fog_lights_baseColor_33.jpg-53ca2bdd1a15ab06c8b16239dd01c795.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/fog_lights_baseColor_33.jpg"
-dest_files=["res://.godot/imported/fog_lights_baseColor_33.jpg-53ca2bdd1a15ab06c8b16239dd01c795.s3tc.ctex"]
+dest_files=["res://.godot/imported/fog_lights_baseColor_33.jpg-53ca2bdd1a15ab06c8b16239dd01c795.s3tc.ctex", "res://.godot/imported/fog_lights_baseColor_33.jpg-53ca2bdd1a15ab06c8b16239dd01c795.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcmum86ddhicn"
 path.s3tc="res://.godot/imported/roll_cage_baseColor_20.jpg-8d2c827edbe49ec819c18261f088067a.s3tc.ctex"
+path.etc2="res://.godot/imported/roll_cage_baseColor_20.jpg-8d2c827edbe49ec819c18261f088067a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/roll_cage_baseColor_20.jpg"
-dest_files=["res://.godot/imported/roll_cage_baseColor_20.jpg-8d2c827edbe49ec819c18261f088067a.s3tc.ctex"]
+dest_files=["res://.godot/imported/roll_cage_baseColor_20.jpg-8d2c827edbe49ec819c18261f088067a.s3tc.ctex", "res://.godot/imported/roll_cage_baseColor_20.jpg-8d2c827edbe49ec819c18261f088067a.etc2.ctex"]
 
 [params]
 

@@ -42,6 +42,8 @@ var _medal: Progress.Medal = Progress.Medal.NONE
 
 
 func _ready() -> void:
+	if Phone.is_on:
+		_make_room_for_thumbs()
 	_speedometer.show_car(car)
 	_message.hide()
 	_wrong_way.hide()
@@ -64,7 +66,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# The big dial would hide the dashboard.
-	_speedometer.compact = GameSettings.camera_view == FollowCamera.View.COCKPIT
+	_speedometer.compact = Phone.is_on or GameSettings.camera_view == FollowCamera.View.COCKPIT
 	if race != null:
 		_show_race()
 		_gap_wait -= delta
@@ -88,12 +90,30 @@ func _process(delta: float) -> void:
 	_current_label.text = TextFormat.time(lap_timer.current_time)
 
 
+## On a phone the lower corners are for the buttons.
+func _make_room_for_thumbs() -> void:
+	var margins: Vector2 = ($TouchControls as TouchControls).get_safe_margins()
+	_place_panel.position.x += margins.x
+	_lap_panel.offset_left -= margins.y
+	_lap_panel.offset_right -= margins.y
+	_map.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_map.custom_minimum_size = Vector2.ZERO
+	_map.position = Vector2(16.0 + margins.x, 176.0)
+	_map.size = Vector2(150.0, 220.0)
+	_speedometer.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_speedometer.custom_minimum_size = Speedometer.COMPACT_SIZE
+	_speedometer.size = Speedometer.COMPACT_SIZE
+	_speedometer.position = Vector2(-72.0, -72.0) + Vector2(
+			_speedometer.get_parent_area_size().x / 2.0, _speedometer.get_parent_area_size().y)
+
+
 func _show_race() -> void:
 	_place_label.text = TextFormat.place(race.get_player_place())
 	_of_label.text = "of %d" % race.standings.size()
 	_current_label.text = TextFormat.time(race.get_player_time())
 	if race.is_wrong_way and not _wrong_way.visible:
-		_wrong_way_help.text = "Press %s to turn round" % Controls.get_hint(&"reset_car")
+		_wrong_way_help.text = ("Tap the round arrow at the top to turn round" if Phone.is_on
+				else "Press %s to turn round" % Controls.get_hint(&"reset_car"))
 	_wrong_way.visible = race.is_wrong_way
 	if car.has_finished:
 		_lap_label.text = "Finished"

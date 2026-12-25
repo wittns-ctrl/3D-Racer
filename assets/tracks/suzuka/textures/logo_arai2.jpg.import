@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkla5v0up630i"
 path.s3tc="res://.godot/imported/logo_arai2.jpg-a6ca63850a7770bba27445a70de611f0.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_arai2.jpg-a6ca63850a7770bba27445a70de611f0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_arai2.jpg"
-dest_files=["res://.godot/imported/logo_arai2.jpg-a6ca63850a7770bba27445a70de611f0.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_arai2.jpg-a6ca63850a7770bba27445a70de611f0.s3tc.ctex", "res://.godot/imported/logo_arai2.jpg-a6ca63850a7770bba27445a70de611f0.etc2.ctex"]
 
 [params]
 

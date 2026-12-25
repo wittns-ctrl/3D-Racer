@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ch65ygp7vwrp4"
 path.s3tc="res://.godot/imported/OUTPOST.jpg-d93b4e2e731e4052907ed86c22d38a12.s3tc.ctex"
+path.etc2="res://.godot/imported/OUTPOST.jpg-d93b4e2e731e4052907ed86c22d38a12.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/OUTPOST.jpg"
-dest_files=["res://.godot/imported/OUTPOST.jpg-d93b4e2e731e4052907ed86c22d38a12.s3tc.ctex"]
+dest_files=["res://.godot/imported/OUTPOST.jpg-d93b4e2e731e4052907ed86c22d38a12.s3tc.ctex", "res://.godot/imported/OUTPOST.jpg-d93b4e2e731e4052907ed86c22d38a12.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnmehowvp6e4d"
 path.s3tc="res://.godot/imported/SNOW_LAND.jpg-9addc20519e6a9c8206f6f0fc695eb22.s3tc.ctex"
+path.etc2="res://.godot/imported/SNOW_LAND.jpg-9addc20519e6a9c8206f6f0fc695eb22.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/snow_pass/textures/SNOW_LAND.jpg"
-dest_files=["res://.godot/imported/SNOW_LAND.jpg-9addc20519e6a9c8206f6f0fc695eb22.s3tc.ctex"]
+dest_files=["res://.godot/imported/SNOW_LAND.jpg-9addc20519e6a9c8206f6f0fc695eb22.s3tc.ctex", "res://.godot/imported/SNOW_LAND.jpg-9addc20519e6a9c8206f6f0fc695eb22.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1qmixrkwvb1k"
 path.s3tc="res://.godot/imported/GRLTA_a.png-7404d3fd61172a70360d96f038fb9934.s3tc.ctex"
+path.etc2="res://.godot/imported/GRLTA_a.png-7404d3fd61172a70360d96f038fb9934.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/GRLTA_a.png"
-dest_files=["res://.godot/imported/GRLTA_a.png-7404d3fd61172a70360d96f038fb9934.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRLTA_a.png-7404d3fd61172a70360d96f038fb9934.s3tc.ctex", "res://.godot/imported/GRLTA_a.png-7404d3fd61172a70360d96f038fb9934.etc2.ctex"]
 
 [params]
 

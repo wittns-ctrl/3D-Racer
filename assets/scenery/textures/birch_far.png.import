@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://k1ax6ro2v778"
 path.s3tc="res://.godot/imported/birch_far.png-692d2a7658b1209a25a5fc70ae3e563d.s3tc.ctex"
+path.etc2="res://.godot/imported/birch_far.png-692d2a7658b1209a25a5fc70ae3e563d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/scenery/textures/birch_far.png"
-dest_files=["res://.godot/imported/birch_far.png-692d2a7658b1209a25a5fc70ae3e563d.s3tc.ctex"]
+dest_files=["res://.godot/imported/birch_far.png-692d2a7658b1209a25a5fc70ae3e563d.s3tc.ctex", "res://.godot/imported/birch_far.png-692d2a7658b1209a25a5fc70ae3e563d.etc2.ctex"]
 
 [params]
 

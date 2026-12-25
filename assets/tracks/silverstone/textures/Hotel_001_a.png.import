@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6axqky18m7yb"
 path.s3tc="res://.godot/imported/Hotel_001_a.png-00236fc1e7b55e9c9cbcdc8ef0000e69.s3tc.ctex"
+path.etc2="res://.godot/imported/Hotel_001_a.png-00236fc1e7b55e9c9cbcdc8ef0000e69.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/Hotel_001_a.png"
-dest_files=["res://.godot/imported/Hotel_001_a.png-00236fc1e7b55e9c9cbcdc8ef0000e69.s3tc.ctex"]
+dest_files=["res://.godot/imported/Hotel_001_a.png-00236fc1e7b55e9c9cbcdc8ef0000e69.s3tc.ctex", "res://.godot/imported/Hotel_001_a.png-00236fc1e7b55e9c9cbcdc8ef0000e69.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbe7lk0ywf5lr"
 path.s3tc="res://.godot/imported/logo_allianz.jpg-18bdc3160039890f5d3ba8c47d46d870.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_allianz.jpg-18bdc3160039890f5d3ba8c47d46d870.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_allianz.jpg"
-dest_files=["res://.godot/imported/logo_allianz.jpg-18bdc3160039890f5d3ba8c47d46d870.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_allianz.jpg-18bdc3160039890f5d3ba8c47d46d870.s3tc.ctex", "res://.godot/imported/logo_allianz.jpg-18bdc3160039890f5d3ba8c47d46d870.etc2.ctex"]
 
 [params]
 

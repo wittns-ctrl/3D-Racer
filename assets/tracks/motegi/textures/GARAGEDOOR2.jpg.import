@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2qt4t70kmiym"
 path.s3tc="res://.godot/imported/GARAGEDOOR2.jpg-f2b38690178030bbd1f2762ce2af05c0.s3tc.ctex"
+path.etc2="res://.godot/imported/GARAGEDOOR2.jpg-f2b38690178030bbd1f2762ce2af05c0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GARAGEDOOR2.jpg"
-dest_files=["res://.godot/imported/GARAGEDOOR2.jpg-f2b38690178030bbd1f2762ce2af05c0.s3tc.ctex"]
+dest_files=["res://.godot/imported/GARAGEDOOR2.jpg-f2b38690178030bbd1f2762ce2af05c0.s3tc.ctex", "res://.godot/imported/GARAGEDOOR2.jpg-f2b38690178030bbd1f2762ce2af05c0.etc2.ctex"]
 
 [params]
 

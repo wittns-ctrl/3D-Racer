@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3ttpcxd48j8w"
 path.s3tc="res://.godot/imported/bottom_metallicRoughness_13.png-517e378efa0afe6588d50ec8bf0be396.s3tc.ctex"
+path.etc2="res://.godot/imported/bottom_metallicRoughness_13.png-517e378efa0afe6588d50ec8bf0be396.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/bottom_metallicRoughness_13.png"
-dest_files=["res://.godot/imported/bottom_metallicRoughness_13.png-517e378efa0afe6588d50ec8bf0be396.s3tc.ctex"]
+dest_files=["res://.godot/imported/bottom_metallicRoughness_13.png-517e378efa0afe6588d50ec8bf0be396.s3tc.ctex", "res://.godot/imported/bottom_metallicRoughness_13.png-517e378efa0afe6588d50ec8bf0be396.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckbp022c4w584"
 path.s3tc="res://.godot/imported/SIGN02.jpg-926c4d3aaaf9730557b6b39a970213ab.s3tc.ctex"
+path.etc2="res://.godot/imported/SIGN02.jpg-926c4d3aaaf9730557b6b39a970213ab.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/SIGN02.jpg"
-dest_files=["res://.godot/imported/SIGN02.jpg-926c4d3aaaf9730557b6b39a970213ab.s3tc.ctex"]
+dest_files=["res://.godot/imported/SIGN02.jpg-926c4d3aaaf9730557b6b39a970213ab.s3tc.ctex", "res://.godot/imported/SIGN02.jpg-926c4d3aaaf9730557b6b39a970213ab.etc2.ctex"]
 
 [params]
 

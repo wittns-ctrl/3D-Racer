@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/car.tscn" id="car"]
 [ext_resource type="PackedScene" path="res://scenes/settings_screen.tscn" id="settings"]
 [ext_resource type="PackedScene" path="res://scenes/controls_screen.tscn" id="controls"]
+[ext_resource type="PackedScene" path="res://scenes/credits_screen.tscn" id="credits"]
 [ext_resource type="Script" path="res://scripts/track_preview.gd" id="preview"]
 [ext_resource type="Texture2D" path="res://assets/logo/logo.png" id="logo"]
 
@@ -108,6 +109,12 @@ custom_minimum_size = Vector2(350, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Controls"
+
+[node name="Credits" type="Button" parent="Ui/Home/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Credits"
 
 [node name="Quit" type="Button" parent="Ui/Home/Rows"]
 custom_minimum_size = Vector2(350, 56)
@@ -610,3 +617,5 @@ text = "Back"
 [node name="SettingsScreen" parent="." instance=ExtResource("settings")]
 
 [node name="ControlsScreen" parent="." instance=ExtResource("controls")]
+
+[node name="CreditsScreen" parent="." instance=ExtResource("credits")]

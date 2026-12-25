@@ -22,6 +22,7 @@ var _daylight: Node
 @onready var _driving_line: ChoiceButton = $Shade/Centre/Panel/Rows/DrivingLine
 @onready var _vibration: ChoiceButton = $Shade/Centre/Panel/Rows/Vibration
 @onready var _gears: ChoiceButton = $Shade/Centre/Panel/Rows/Gears
+@onready var _gas: ChoiceButton = $Shade/Centre/Panel/Rows/Gas
 @onready var _back_button: Button = $Shade/Centre/Panel/Rows/Back
 @onready var _sample: AudioStreamPlayer = $Sample
 @onready var _sample_timer: Timer = $SampleTimer
@@ -45,6 +46,11 @@ func _ready() -> void:
 		GameSettings.driving_line = index as DrivingLine.Mode)
 	_vibration.chosen.connect(func(index: int) -> void: GameSettings.vibration = index == 1)
 	_gears.chosen.connect(func(index: int) -> void: GameSettings.manual_gears = index == 1)
+	_gas.chosen.connect(func(index: int) -> void: GameSettings.auto_gas = index == 0)
+	# A phone is always fullscreen, and has no gears or gamepad.
+	_gas.visible = Phone.is_on
+	for row: Control in [_fullscreen, _vibration, _gears]:
+		row.visible = not Phone.is_on
 	_back_button.pressed.connect(close)
 	_sample_timer.timeout.connect(_sample.stop)
 
@@ -58,6 +64,7 @@ func open() -> void:
 	_driving_line.show_choice(GameSettings.driving_line)
 	_vibration.show_choice(int(GameSettings.vibration))
 	_gears.show_choice(int(GameSettings.manual_gears))
+	_gas.show_choice(0 if GameSettings.auto_gas else 1)
 	show()
 	_volume.grab_focus()
 

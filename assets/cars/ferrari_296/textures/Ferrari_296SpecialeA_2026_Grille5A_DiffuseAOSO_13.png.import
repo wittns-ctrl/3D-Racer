@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0h2u0o23ns8l"
 path.s3tc="res://.godot/imported/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png-522fd5eff160331e4e427a44754470e2.s3tc.ctex"
+path.etc2="res://.godot/imported/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png-522fd5eff160331e4e427a44754470e2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/ferrari_296/textures/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png"
-dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png-522fd5eff160331e4e427a44754470e2.s3tc.ctex"]
+dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png-522fd5eff160331e4e427a44754470e2.s3tc.ctex", "res://.godot/imported/Ferrari_296SpecialeA_2026_Grille5A_DiffuseAOSO_13.png-522fd5eff160331e4e427a44754470e2.etc2.ctex"]
 
 [params]
 

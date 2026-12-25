@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg6jnw36unwkh"
 path.s3tc="res://.godot/imported/MOTEGIBANNER01.jpg-c914307a2c536c3a22bcb229bfa3c3dc.s3tc.ctex"
+path.etc2="res://.godot/imported/MOTEGIBANNER01.jpg-c914307a2c536c3a22bcb229bfa3c3dc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/MOTEGIBANNER01.jpg"
-dest_files=["res://.godot/imported/MOTEGIBANNER01.jpg-c914307a2c536c3a22bcb229bfa3c3dc.s3tc.ctex"]
+dest_files=["res://.godot/imported/MOTEGIBANNER01.jpg-c914307a2c536c3a22bcb229bfa3c3dc.s3tc.ctex", "res://.godot/imported/MOTEGIBANNER01.jpg-c914307a2c536c3a22bcb229bfa3c3dc.etc2.ctex"]
 
 [params]
 

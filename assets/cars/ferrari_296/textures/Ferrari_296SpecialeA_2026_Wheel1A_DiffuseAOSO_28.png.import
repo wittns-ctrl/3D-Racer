@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2rgdstvjtmma"
 path.s3tc="res://.godot/imported/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png-5b6e15b5e3d22edf0e0739bcd089f573.s3tc.ctex"
+path.etc2="res://.godot/imported/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png-5b6e15b5e3d22edf0e0739bcd089f573.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/ferrari_296/textures/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png"
-dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png-5b6e15b5e3d22edf0e0739bcd089f573.s3tc.ctex"]
+dest_files=["res://.godot/imported/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png-5b6e15b5e3d22edf0e0739bcd089f573.s3tc.ctex", "res://.godot/imported/Ferrari_296SpecialeA_2026_Wheel1A_DiffuseAOSO_28.png-5b6e15b5e3d22edf0e0739bcd089f573.etc2.ctex"]
 
 [params]
 

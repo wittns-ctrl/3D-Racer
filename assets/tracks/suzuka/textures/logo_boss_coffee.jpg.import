@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4vrss4sv1vx7"
 path.s3tc="res://.godot/imported/logo_boss_coffee.jpg-e89aaabb87c7933aa27c23da501e2498.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_boss_coffee.jpg-e89aaabb87c7933aa27c23da501e2498.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_boss_coffee.jpg"
-dest_files=["res://.godot/imported/logo_boss_coffee.jpg-e89aaabb87c7933aa27c23da501e2498.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_boss_coffee.jpg-e89aaabb87c7933aa27c23da501e2498.s3tc.ctex", "res://.godot/imported/logo_boss_coffee.jpg-e89aaabb87c7933aa27c23da501e2498.etc2.ctex"]
 
 [params]
 

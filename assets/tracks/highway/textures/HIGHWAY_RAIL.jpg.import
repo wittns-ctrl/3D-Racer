@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo8s8d3613umf"
 path.s3tc="res://.godot/imported/HIGHWAY_RAIL.jpg-e4231994c9f5eec327bc728ed7137e7e.s3tc.ctex"
+path.etc2="res://.godot/imported/HIGHWAY_RAIL.jpg-e4231994c9f5eec327bc728ed7137e7e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/highway/textures/HIGHWAY_RAIL.jpg"
-dest_files=["res://.godot/imported/HIGHWAY_RAIL.jpg-e4231994c9f5eec327bc728ed7137e7e.s3tc.ctex"]
+dest_files=["res://.godot/imported/HIGHWAY_RAIL.jpg-e4231994c9f5eec327bc728ed7137e7e.s3tc.ctex", "res://.godot/imported/HIGHWAY_RAIL.jpg-e4231994c9f5eec327bc728ed7137e7e.etc2.ctex"]
 
 [params]
 

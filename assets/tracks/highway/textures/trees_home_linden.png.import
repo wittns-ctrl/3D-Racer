@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vm8b2df17jjq"
 path.s3tc="res://.godot/imported/trees_home_linden.png-9438c238f7e39c868e82d452ad5fa45b.s3tc.ctex"
+path.etc2="res://.godot/imported/trees_home_linden.png-9438c238f7e39c868e82d452ad5fa45b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/highway/textures/trees_home_linden.png"
-dest_files=["res://.godot/imported/trees_home_linden.png-9438c238f7e39c868e82d452ad5fa45b.s3tc.ctex"]
+dest_files=["res://.godot/imported/trees_home_linden.png-9438c238f7e39c868e82d452ad5fa45b.s3tc.ctex", "res://.godot/imported/trees_home_linden.png-9438c238f7e39c868e82d452ad5fa45b.etc2.ctex"]
 
 [params]
 

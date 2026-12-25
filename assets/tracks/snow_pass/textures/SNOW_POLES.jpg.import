@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkf14q1d5ofch"
 path.s3tc="res://.godot/imported/SNOW_POLES.jpg-d447017d4ed482c786acd3dd3f32797a.s3tc.ctex"
+path.etc2="res://.godot/imported/SNOW_POLES.jpg-d447017d4ed482c786acd3dd3f32797a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/snow_pass/textures/SNOW_POLES.jpg"
-dest_files=["res://.godot/imported/SNOW_POLES.jpg-d447017d4ed482c786acd3dd3f32797a.s3tc.ctex"]
+dest_files=["res://.godot/imported/SNOW_POLES.jpg-d447017d4ed482c786acd3dd3f32797a.s3tc.ctex", "res://.godot/imported/SNOW_POLES.jpg-d447017d4ed482c786acd3dd3f32797a.etc2.ctex"]
 
 [params]
 

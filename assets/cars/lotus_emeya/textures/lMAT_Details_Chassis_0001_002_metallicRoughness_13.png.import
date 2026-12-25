@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cornbnsoud86c"
 path.s3tc="res://.godot/imported/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png-4711d338ed60275e02a838f00a835fee.s3tc.ctex"
+path.etc2="res://.godot/imported/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png-4711d338ed60275e02a838f00a835fee.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png"
-dest_files=["res://.godot/imported/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png-4711d338ed60275e02a838f00a835fee.s3tc.ctex"]
+dest_files=["res://.godot/imported/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png-4711d338ed60275e02a838f00a835fee.s3tc.ctex", "res://.godot/imported/lMAT_Details_Chassis_0001_002_metallicRoughness_13.png-4711d338ed60275e02a838f00a835fee.etc2.ctex"]
 
 [params]
 

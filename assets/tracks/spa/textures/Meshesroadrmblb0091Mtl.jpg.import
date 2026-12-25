@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjg26rp00bkfh"
 path.s3tc="res://.godot/imported/Meshesroadrmblb0091Mtl.jpg-e771a2d5beeb3a67c9326d6da365a331.s3tc.ctex"
+path.etc2="res://.godot/imported/Meshesroadrmblb0091Mtl.jpg-e771a2d5beeb3a67c9326d6da365a331.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/spa/textures/Meshesroadrmblb0091Mtl.jpg"
-dest_files=["res://.godot/imported/Meshesroadrmblb0091Mtl.jpg-e771a2d5beeb3a67c9326d6da365a331.s3tc.ctex"]
+dest_files=["res://.godot/imported/Meshesroadrmblb0091Mtl.jpg-e771a2d5beeb3a67c9326d6da365a331.s3tc.ctex", "res://.godot/imported/Meshesroadrmblb0091Mtl.jpg-e771a2d5beeb3a67c9326d6da365a331.etc2.ctex"]
 
 [params]
 

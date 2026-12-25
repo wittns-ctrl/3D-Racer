@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/speedometer.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/mini_map.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/place_tags.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="5"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 18.0
@@ -219,3 +220,10 @@ text = "3"
 label_settings = SubResource("countdown")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TouchControls" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")

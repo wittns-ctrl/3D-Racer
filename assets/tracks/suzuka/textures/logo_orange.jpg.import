@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b83o5yyp367qr"
 path.s3tc="res://.godot/imported/logo_orange.jpg-ef275ff874d34cd9c94cca7229751e3e.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_orange.jpg-ef275ff874d34cd9c94cca7229751e3e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_orange.jpg"
-dest_files=["res://.godot/imported/logo_orange.jpg-ef275ff874d34cd9c94cca7229751e3e.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_orange.jpg-ef275ff874d34cd9c94cca7229751e3e.s3tc.ctex", "res://.godot/imported/logo_orange.jpg-ef275ff874d34cd9c94cca7229751e3e.etc2.ctex"]
 
 [params]
 

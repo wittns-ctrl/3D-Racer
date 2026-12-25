@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0h14jqw8um2g"
 path.s3tc="res://.godot/imported/START_BANNER.jpg-ef78f87e66f85bc32132be02fd132018.s3tc.ctex"
+path.etc2="res://.godot/imported/START_BANNER.jpg-ef78f87e66f85bc32132be02fd132018.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/highway/textures/START_BANNER.jpg"
-dest_files=["res://.godot/imported/START_BANNER.jpg-ef78f87e66f85bc32132be02fd132018.s3tc.ctex"]
+dest_files=["res://.godot/imported/START_BANNER.jpg-ef78f87e66f85bc32132be02fd132018.s3tc.ctex", "res://.godot/imported/START_BANNER.jpg-ef78f87e66f85bc32132be02fd132018.etc2.ctex"]
 
 [params]
 

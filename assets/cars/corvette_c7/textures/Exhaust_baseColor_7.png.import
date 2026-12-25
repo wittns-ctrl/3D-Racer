@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfm1r6anylcom"
 path.s3tc="res://.godot/imported/Exhaust_baseColor_7.png-967400cd1bbd11003d44c539db78cde1.s3tc.ctex"
+path.etc2="res://.godot/imported/Exhaust_baseColor_7.png-967400cd1bbd11003d44c539db78cde1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Exhaust_baseColor_7.png"
-dest_files=["res://.godot/imported/Exhaust_baseColor_7.png-967400cd1bbd11003d44c539db78cde1.s3tc.ctex"]
+dest_files=["res://.godot/imported/Exhaust_baseColor_7.png-967400cd1bbd11003d44c539db78cde1.s3tc.ctex", "res://.godot/imported/Exhaust_baseColor_7.png-967400cd1bbd11003d44c539db78cde1.etc2.ctex"]
 
 [params]
 

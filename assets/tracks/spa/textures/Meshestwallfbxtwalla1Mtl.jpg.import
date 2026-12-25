@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh118ng2hhhfq"
 path.s3tc="res://.godot/imported/Meshestwallfbxtwalla1Mtl.jpg-8043cdb019eb04daf5b59fcf60c37fd0.s3tc.ctex"
+path.etc2="res://.godot/imported/Meshestwallfbxtwalla1Mtl.jpg-8043cdb019eb04daf5b59fcf60c37fd0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/spa/textures/Meshestwallfbxtwalla1Mtl.jpg"
-dest_files=["res://.godot/imported/Meshestwallfbxtwalla1Mtl.jpg-8043cdb019eb04daf5b59fcf60c37fd0.s3tc.ctex"]
+dest_files=["res://.godot/imported/Meshestwallfbxtwalla1Mtl.jpg-8043cdb019eb04daf5b59fcf60c37fd0.s3tc.ctex", "res://.godot/imported/Meshestwallfbxtwalla1Mtl.jpg-8043cdb019eb04daf5b59fcf60c37fd0.etc2.ctex"]
 
 [params]
 

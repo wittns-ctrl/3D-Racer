@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbh0n8cnqimci"
 path.s3tc="res://.godot/imported/BRICK01.jpg-d7796ebdb0632fd5384140296885ae4d.s3tc.ctex"
+path.etc2="res://.godot/imported/BRICK01.jpg-d7796ebdb0632fd5384140296885ae4d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/BRICK01.jpg"
-dest_files=["res://.godot/imported/BRICK01.jpg-d7796ebdb0632fd5384140296885ae4d.s3tc.ctex"]
+dest_files=["res://.godot/imported/BRICK01.jpg-d7796ebdb0632fd5384140296885ae4d.s3tc.ctex", "res://.godot/imported/BRICK01.jpg-d7796ebdb0632fd5384140296885ae4d.etc2.ctex"]
 
 [params]
 

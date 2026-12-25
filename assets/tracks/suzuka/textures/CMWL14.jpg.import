@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctc7q3epjfpbo"
 path.s3tc="res://.godot/imported/CMWL14.jpg-1311e7d6ae323650f7ec0a8ce40fbccc.s3tc.ctex"
+path.etc2="res://.godot/imported/CMWL14.jpg-1311e7d6ae323650f7ec0a8ce40fbccc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/CMWL14.jpg"
-dest_files=["res://.godot/imported/CMWL14.jpg-1311e7d6ae323650f7ec0a8ce40fbccc.s3tc.ctex"]
+dest_files=["res://.godot/imported/CMWL14.jpg-1311e7d6ae323650f7ec0a8ce40fbccc.s3tc.ctex", "res://.godot/imported/CMWL14.jpg-1311e7d6ae323650f7ec0a8ce40fbccc.etc2.ctex"]
 
 [params]
 

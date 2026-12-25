@@ -229,5 +229,10 @@ those boards are made up.
 ## Engine
 
 Made with Godot Engine (https://godotengine.org), which uses the MIT license
-(https://godotengine.org/license). Include Godot's license text if you share an
-exported copy of the game.
+(https://godotengine.org/license). The page Credits in the game shows the license text.
+
+## The version for everyone
+
+The downloads leave out every car and track above whose license is unknown or doesn't allow
+sharing: Ferrari 296, Mustang GT3, Kia K4, Monaco Coast, Nürburgring, Suzuka, Silverstone, Spa
+and Motor City.

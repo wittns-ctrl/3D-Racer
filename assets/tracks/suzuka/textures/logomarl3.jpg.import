@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkybtsel1eh16"
 path.s3tc="res://.godot/imported/logomarl3.jpg-430d0e1cdc44c1fd4f11e1da05ba2c99.s3tc.ctex"
+path.etc2="res://.godot/imported/logomarl3.jpg-430d0e1cdc44c1fd4f11e1da05ba2c99.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logomarl3.jpg"
-dest_files=["res://.godot/imported/logomarl3.jpg-430d0e1cdc44c1fd4f11e1da05ba2c99.s3tc.ctex"]
+dest_files=["res://.godot/imported/logomarl3.jpg-430d0e1cdc44c1fd4f11e1da05ba2c99.s3tc.ctex", "res://.godot/imported/logomarl3.jpg-430d0e1cdc44c1fd4f11e1da05ba2c99.etc2.ctex"]
 
 [params]
 

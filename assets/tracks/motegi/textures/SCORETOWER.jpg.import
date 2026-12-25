@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://by5sjopayk4mx"
 path.s3tc="res://.godot/imported/SCORETOWER.jpg-48ef48cf11dab7285b32d867c5d02ede.s3tc.ctex"
+path.etc2="res://.godot/imported/SCORETOWER.jpg-48ef48cf11dab7285b32d867c5d02ede.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/SCORETOWER.jpg"
-dest_files=["res://.godot/imported/SCORETOWER.jpg-48ef48cf11dab7285b32d867c5d02ede.s3tc.ctex"]
+dest_files=["res://.godot/imported/SCORETOWER.jpg-48ef48cf11dab7285b32d867c5d02ede.s3tc.ctex", "res://.godot/imported/SCORETOWER.jpg-48ef48cf11dab7285b32d867c5d02ede.etc2.ctex"]
 
 [params]
 

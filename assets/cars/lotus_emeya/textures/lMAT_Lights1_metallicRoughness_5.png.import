@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://coj5ht7ld6gb6"
 path.s3tc="res://.godot/imported/lMAT_Lights1_metallicRoughness_5.png-dbc10c94d6c3075145b16d35e2793cd6.s3tc.ctex"
+path.etc2="res://.godot/imported/lMAT_Lights1_metallicRoughness_5.png-dbc10c94d6c3075145b16d35e2793cd6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/lMAT_Lights1_metallicRoughness_5.png"
-dest_files=["res://.godot/imported/lMAT_Lights1_metallicRoughness_5.png-dbc10c94d6c3075145b16d35e2793cd6.s3tc.ctex"]
+dest_files=["res://.godot/imported/lMAT_Lights1_metallicRoughness_5.png-dbc10c94d6c3075145b16d35e2793cd6.s3tc.ctex", "res://.godot/imported/lMAT_Lights1_metallicRoughness_5.png-dbc10c94d6c3075145b16d35e2793cd6.etc2.ctex"]
 
 [params]
 

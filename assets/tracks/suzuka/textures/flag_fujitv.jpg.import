@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://wj8q8t50vyf4"
 path.s3tc="res://.godot/imported/flag_fujitv.jpg-a8dcc34742ac1df2bb310e52c515ce9a.s3tc.ctex"
+path.etc2="res://.godot/imported/flag_fujitv.jpg-a8dcc34742ac1df2bb310e52c515ce9a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/flag_fujitv.jpg"
-dest_files=["res://.godot/imported/flag_fujitv.jpg-a8dcc34742ac1df2bb310e52c515ce9a.s3tc.ctex"]
+dest_files=["res://.godot/imported/flag_fujitv.jpg-a8dcc34742ac1df2bb310e52c515ce9a.s3tc.ctex", "res://.godot/imported/flag_fujitv.jpg-a8dcc34742ac1df2bb310e52c515ce9a.etc2.ctex"]
 
 [params]
 

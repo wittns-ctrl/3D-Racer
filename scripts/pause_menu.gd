@@ -30,6 +30,7 @@ func _ready() -> void:
 	_resume_button.pressed.connect(_set_paused.bind(false))
 	_restart_button.pressed.connect(_ask.bind(_restart_button, "Restart the race?", _restart))
 	_settings_button.pressed.connect(_open.bind($SettingsScreen, _settings_button))
+	_controls_button.visible = not Phone.is_on
 	_controls_button.pressed.connect(_open.bind($ControlsScreen, _controls_button))
 	_menu_button.pressed.connect(_ask.bind(_menu_button, "Leave the race?", _go_to_menu))
 	_quit_button.pressed.connect(_ask.bind(_quit_button, "Quit the game?", _quit))
@@ -55,6 +56,14 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("pause"):
 		_set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()
+
+
+## The back button of a phone, and going to another app.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		Phone.press_once(&"pause")
+	elif what == NOTIFICATION_APPLICATION_PAUSED and not get_tree().paused:
+		_set_paused(true)
 
 
 func _set_paused(paused: bool) -> void:

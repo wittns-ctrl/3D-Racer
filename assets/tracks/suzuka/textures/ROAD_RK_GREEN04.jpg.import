@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpc5ws0dpgu6c"
 path.s3tc="res://.godot/imported/ROAD_RK_GREEN04.jpg-66bb505db2bcd915b7c982fe0c94b953.s3tc.ctex"
+path.etc2="res://.godot/imported/ROAD_RK_GREEN04.jpg-66bb505db2bcd915b7c982fe0c94b953.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/ROAD_RK_GREEN04.jpg"
-dest_files=["res://.godot/imported/ROAD_RK_GREEN04.jpg-66bb505db2bcd915b7c982fe0c94b953.s3tc.ctex"]
+dest_files=["res://.godot/imported/ROAD_RK_GREEN04.jpg-66bb505db2bcd915b7c982fe0c94b953.s3tc.ctex", "res://.godot/imported/ROAD_RK_GREEN04.jpg-66bb505db2bcd915b7c982fe0c94b953.etc2.ctex"]
 
 [params]
 

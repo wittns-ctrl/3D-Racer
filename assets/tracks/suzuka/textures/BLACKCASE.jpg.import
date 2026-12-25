@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5glvg62v1naq"
 path.s3tc="res://.godot/imported/BLACKCASE.jpg-e472acccc889bb6ccc5345ae34db73dc.s3tc.ctex"
+path.etc2="res://.godot/imported/BLACKCASE.jpg-e472acccc889bb6ccc5345ae34db73dc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/BLACKCASE.jpg"
-dest_files=["res://.godot/imported/BLACKCASE.jpg-e472acccc889bb6ccc5345ae34db73dc.s3tc.ctex"]
+dest_files=["res://.godot/imported/BLACKCASE.jpg-e472acccc889bb6ccc5345ae34db73dc.s3tc.ctex", "res://.godot/imported/BLACKCASE.jpg-e472acccc889bb6ccc5345ae34db73dc.etc2.ctex"]
 
 [params]
 

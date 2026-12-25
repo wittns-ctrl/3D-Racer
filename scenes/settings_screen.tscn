@@ -150,6 +150,15 @@ label = "Gears"
 choices = PackedStringArray("Automatic", "Manual")
 text = "Gears"
 
+[node name="Gas" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(380, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Gas"
+choices = PackedStringArray("Automatic", "Pedal")
+text = "Gas"
+
 [node name="Back" type="Button" parent="Shade/Centre/Panel/Rows"]
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2

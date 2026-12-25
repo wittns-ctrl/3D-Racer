@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://f7twywl5hkco"
 path.s3tc="res://.godot/imported/TIRETOPB.jpg-7e3f94041052b36285cea13e960b3839.s3tc.ctex"
+path.etc2="res://.godot/imported/TIRETOPB.jpg-7e3f94041052b36285cea13e960b3839.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/TIRETOPB.jpg"
-dest_files=["res://.godot/imported/TIRETOPB.jpg-7e3f94041052b36285cea13e960b3839.s3tc.ctex"]
+dest_files=["res://.godot/imported/TIRETOPB.jpg-7e3f94041052b36285cea13e960b3839.s3tc.ctex", "res://.godot/imported/TIRETOPB.jpg-7e3f94041052b36285cea13e960b3839.etc2.ctex"]
 
 [params]
 

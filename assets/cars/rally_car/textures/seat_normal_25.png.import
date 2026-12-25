@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://28ahbya0j8gk"
 path.s3tc="res://.godot/imported/seat_normal_25.png-0bbfd4834f8283b86dbf0c55de0f3d4c.s3tc.ctex"
+path.etc2="res://.godot/imported/seat_normal_25.png-0bbfd4834f8283b86dbf0c55de0f3d4c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/seat_normal_25.png"
-dest_files=["res://.godot/imported/seat_normal_25.png-0bbfd4834f8283b86dbf0c55de0f3d4c.s3tc.ctex"]
+dest_files=["res://.godot/imported/seat_normal_25.png-0bbfd4834f8283b86dbf0c55de0f3d4c.s3tc.ctex", "res://.godot/imported/seat_normal_25.png-0bbfd4834f8283b86dbf0c55de0f3d4c.etc2.ctex"]
 
 [params]
 

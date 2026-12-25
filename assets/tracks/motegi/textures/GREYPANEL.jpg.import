@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmbnriyja4415"
 path.s3tc="res://.godot/imported/GREYPANEL.jpg-23ef99b792b2322ebaca0b5fda373d73.s3tc.ctex"
+path.etc2="res://.godot/imported/GREYPANEL.jpg-23ef99b792b2322ebaca0b5fda373d73.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GREYPANEL.jpg"
-dest_files=["res://.godot/imported/GREYPANEL.jpg-23ef99b792b2322ebaca0b5fda373d73.s3tc.ctex"]
+dest_files=["res://.godot/imported/GREYPANEL.jpg-23ef99b792b2322ebaca0b5fda373d73.s3tc.ctex", "res://.godot/imported/GREYPANEL.jpg-23ef99b792b2322ebaca0b5fda373d73.etc2.ctex"]
 
 [params]
 

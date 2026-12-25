@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ew7mbgm724wx"
 path.s3tc="res://.godot/imported/PITCONCRETE.jpg-545548b7c2d6c6912211ccc664dbb8d5.s3tc.ctex"
+path.etc2="res://.godot/imported/PITCONCRETE.jpg-545548b7c2d6c6912211ccc664dbb8d5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/PITCONCRETE.jpg"
-dest_files=["res://.godot/imported/PITCONCRETE.jpg-545548b7c2d6c6912211ccc664dbb8d5.s3tc.ctex"]
+dest_files=["res://.godot/imported/PITCONCRETE.jpg-545548b7c2d6c6912211ccc664dbb8d5.s3tc.ctex", "res://.godot/imported/PITCONCRETE.jpg-545548b7c2d6c6912211ccc664dbb8d5.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://4q7klj2jcymk"
 path.s3tc="res://.godot/imported/glass_transp_001_a.png-f17040a6427934fe1516c9cb8ff641bc.s3tc.ctex"
+path.etc2="res://.godot/imported/glass_transp_001_a.png-f17040a6427934fe1516c9cb8ff641bc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/glass_transp_001_a.png"
-dest_files=["res://.godot/imported/glass_transp_001_a.png-f17040a6427934fe1516c9cb8ff641bc.s3tc.ctex"]
+dest_files=["res://.godot/imported/glass_transp_001_a.png-f17040a6427934fe1516c9cb8ff641bc.s3tc.ctex", "res://.godot/imported/glass_transp_001_a.png-f17040a6427934fe1516c9cb8ff641bc.etc2.ctex"]
 
 [params]
 

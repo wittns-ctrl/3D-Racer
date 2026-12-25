@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf04mcwfflqhh"
 path.s3tc="res://.godot/imported/GSTANDBARE.jpg-16a675a207ad552f3b4c0b55daf4180d.s3tc.ctex"
+path.etc2="res://.godot/imported/GSTANDBARE.jpg-16a675a207ad552f3b4c0b55daf4180d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/GSTANDBARE.jpg"
-dest_files=["res://.godot/imported/GSTANDBARE.jpg-16a675a207ad552f3b4c0b55daf4180d.s3tc.ctex"]
+dest_files=["res://.godot/imported/GSTANDBARE.jpg-16a675a207ad552f3b4c0b55daf4180d.s3tc.ctex", "res://.godot/imported/GSTANDBARE.jpg-16a675a207ad552f3b4c0b55daf4180d.etc2.ctex"]
 
 [params]
 

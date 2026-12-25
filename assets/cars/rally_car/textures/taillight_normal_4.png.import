@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5xm16ov65g3w"
 path.s3tc="res://.godot/imported/taillight_normal_4.png-54cf2f3de71b66f75a8153d870c51ea8.s3tc.ctex"
+path.etc2="res://.godot/imported/taillight_normal_4.png-54cf2f3de71b66f75a8153d870c51ea8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/taillight_normal_4.png"
-dest_files=["res://.godot/imported/taillight_normal_4.png-54cf2f3de71b66f75a8153d870c51ea8.s3tc.ctex"]
+dest_files=["res://.godot/imported/taillight_normal_4.png-54cf2f3de71b66f75a8153d870c51ea8.s3tc.ctex", "res://.godot/imported/taillight_normal_4.png-54cf2f3de71b66f75a8153d870c51ea8.etc2.ctex"]
 
 [params]
 

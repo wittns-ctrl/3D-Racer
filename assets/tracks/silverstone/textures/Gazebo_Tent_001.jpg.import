@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ivyjdfdbm5ug"
 path.s3tc="res://.godot/imported/Gazebo_Tent_001.jpg-b54682596e5fd0efd5174406dceb1bff.s3tc.ctex"
+path.etc2="res://.godot/imported/Gazebo_Tent_001.jpg-b54682596e5fd0efd5174406dceb1bff.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/Gazebo_Tent_001.jpg"
-dest_files=["res://.godot/imported/Gazebo_Tent_001.jpg-b54682596e5fd0efd5174406dceb1bff.s3tc.ctex"]
+dest_files=["res://.godot/imported/Gazebo_Tent_001.jpg-b54682596e5fd0efd5174406dceb1bff.s3tc.ctex", "res://.godot/imported/Gazebo_Tent_001.jpg-b54682596e5fd0efd5174406dceb1bff.etc2.ctex"]
 
 [params]
 

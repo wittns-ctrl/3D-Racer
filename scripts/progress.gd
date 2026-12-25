@@ -64,19 +64,19 @@ static func get_medal_for(track: int, lap_time: float) -> Medal:
 
 
 static func get_medal_time(track: int, medal: Medal) -> float:
-	return TrackList.MEDAL_TIMES[track][medal - 1]
+	return TrackList.medal_times[track][medal - 1]
 
 
 static func is_unlocked(car: int) -> bool:
-	return get_stars() >= CarList.STARS_NEEDED[car]
+	return get_stars() >= CarList.stars_needed[car]
 
 
 ## The names of the cars that this many stars unlock and fewer did not.
 static func get_new_cars(stars_before: int, stars_now: int) -> PackedStringArray:
 	var cars := PackedStringArray()
 	for i in CarList.get_count():
-		if CarList.STARS_NEEDED[i] > stars_before and CarList.STARS_NEEDED[i] <= stars_now:
-			cars.append(CarList.NAMES[i])
+		if CarList.stars_needed[i] > stars_before and CarList.stars_needed[i] <= stars_now:
+			cars.append(CarList.names[i])
 	return cars
 
 

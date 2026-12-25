@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwf1yb187w31b"
 path.s3tc="res://.godot/imported/PITROAD.jpg-0c51fcde2fb22e05e0f331702fa9de34.s3tc.ctex"
+path.etc2="res://.godot/imported/PITROAD.jpg-0c51fcde2fb22e05e0f331702fa9de34.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/PITROAD.jpg"
-dest_files=["res://.godot/imported/PITROAD.jpg-0c51fcde2fb22e05e0f331702fa9de34.s3tc.ctex"]
+dest_files=["res://.godot/imported/PITROAD.jpg-0c51fcde2fb22e05e0f331702fa9de34.s3tc.ctex", "res://.godot/imported/PITROAD.jpg-0c51fcde2fb22e05e0f331702fa9de34.etc2.ctex"]
 
 [params]
 

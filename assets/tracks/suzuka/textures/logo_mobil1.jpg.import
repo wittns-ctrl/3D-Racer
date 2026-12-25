@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvthk8sfwltr4"
 path.s3tc="res://.godot/imported/logo_mobil1.jpg-13023c70fe05395cee36b62f1af17361.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_mobil1.jpg-13023c70fe05395cee36b62f1af17361.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_mobil1.jpg"
-dest_files=["res://.godot/imported/logo_mobil1.jpg-13023c70fe05395cee36b62f1af17361.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_mobil1.jpg-13023c70fe05395cee36b62f1af17361.s3tc.ctex", "res://.godot/imported/logo_mobil1.jpg-13023c70fe05395cee36b62f1af17361.etc2.ctex"]
 
 [params]
 

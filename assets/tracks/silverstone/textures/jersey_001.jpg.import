@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chssh8f3moxcq"
 path.s3tc="res://.godot/imported/jersey_001.jpg-7f8a840146a341262b823daf1ef6125c.s3tc.ctex"
+path.etc2="res://.godot/imported/jersey_001.jpg-7f8a840146a341262b823daf1ef6125c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/jersey_001.jpg"
-dest_files=["res://.godot/imported/jersey_001.jpg-7f8a840146a341262b823daf1ef6125c.s3tc.ctex"]
+dest_files=["res://.godot/imported/jersey_001.jpg-7f8a840146a341262b823daf1ef6125c.s3tc.ctex", "res://.godot/imported/jersey_001.jpg-7f8a840146a341262b823daf1ef6125c.etc2.ctex"]
 
 [params]
 

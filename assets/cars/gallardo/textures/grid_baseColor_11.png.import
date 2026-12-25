@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxoa2ohg3ocy2"
 path.s3tc="res://.godot/imported/grid_baseColor_11.png-61a573a54ed28e4699b3bfc9b87018b0.s3tc.ctex"
+path.etc2="res://.godot/imported/grid_baseColor_11.png-61a573a54ed28e4699b3bfc9b87018b0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/grid_baseColor_11.png"
-dest_files=["res://.godot/imported/grid_baseColor_11.png-61a573a54ed28e4699b3bfc9b87018b0.s3tc.ctex"]
+dest_files=["res://.godot/imported/grid_baseColor_11.png-61a573a54ed28e4699b3bfc9b87018b0.s3tc.ctex", "res://.godot/imported/grid_baseColor_11.png-61a573a54ed28e4699b3bfc9b87018b0.etc2.ctex"]
 
 [params]
 

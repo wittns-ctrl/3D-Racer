@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl1me8s3k462c"
 path.s3tc="res://.godot/imported/bottom_baseColor_12.jpg-c47a7187eb823de20c92e6460afe4bd5.s3tc.ctex"
+path.etc2="res://.godot/imported/bottom_baseColor_12.jpg-c47a7187eb823de20c92e6460afe4bd5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/bottom_baseColor_12.jpg"
-dest_files=["res://.godot/imported/bottom_baseColor_12.jpg-c47a7187eb823de20c92e6460afe4bd5.s3tc.ctex"]
+dest_files=["res://.godot/imported/bottom_baseColor_12.jpg-c47a7187eb823de20c92e6460afe4bd5.s3tc.ctex", "res://.godot/imported/bottom_baseColor_12.jpg-c47a7187eb823de20c92e6460afe4bd5.etc2.ctex"]
 
 [params]
 

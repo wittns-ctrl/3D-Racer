@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy1i0olucp67v"
 path.s3tc="res://.godot/imported/HIGHWAY_ROAD.jpg-b612835b9fe1f13f4110f74cf6d76ff6.s3tc.ctex"
+path.etc2="res://.godot/imported/HIGHWAY_ROAD.jpg-b612835b9fe1f13f4110f74cf6d76ff6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/highway/textures/HIGHWAY_ROAD.jpg"
-dest_files=["res://.godot/imported/HIGHWAY_ROAD.jpg-b612835b9fe1f13f4110f74cf6d76ff6.s3tc.ctex"]
+dest_files=["res://.godot/imported/HIGHWAY_ROAD.jpg-b612835b9fe1f13f4110f74cf6d76ff6.s3tc.ctex", "res://.godot/imported/HIGHWAY_ROAD.jpg-b612835b9fe1f13f4110f74cf6d76ff6.etc2.ctex"]
 
 [params]
 

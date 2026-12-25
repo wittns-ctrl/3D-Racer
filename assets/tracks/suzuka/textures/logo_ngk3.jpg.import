@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwe83mmced8p1"
 path.s3tc="res://.godot/imported/logo_ngk3.jpg-f890a0bf510f04fd1e5d7a974104da1e.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_ngk3.jpg-f890a0bf510f04fd1e5d7a974104da1e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_ngk3.jpg"
-dest_files=["res://.godot/imported/logo_ngk3.jpg-f890a0bf510f04fd1e5d7a974104da1e.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_ngk3.jpg-f890a0bf510f04fd1e5d7a974104da1e.s3tc.ctex", "res://.godot/imported/logo_ngk3.jpg-f890a0bf510f04fd1e5d7a974104da1e.etc2.ctex"]
 
 [params]
 

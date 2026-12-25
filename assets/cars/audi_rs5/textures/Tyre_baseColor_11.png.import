@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuva4hhvkkq5f"
 path.s3tc="res://.godot/imported/Tyre_baseColor_11.png-305db3d343dbfc0ffa7304f7d3427771.s3tc.ctex"
+path.etc2="res://.godot/imported/Tyre_baseColor_11.png-305db3d343dbfc0ffa7304f7d3427771.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/audi_rs5/textures/Tyre_baseColor_11.png"
-dest_files=["res://.godot/imported/Tyre_baseColor_11.png-305db3d343dbfc0ffa7304f7d3427771.s3tc.ctex"]
+dest_files=["res://.godot/imported/Tyre_baseColor_11.png-305db3d343dbfc0ffa7304f7d3427771.s3tc.ctex", "res://.godot/imported/Tyre_baseColor_11.png-305db3d343dbfc0ffa7304f7d3427771.etc2.ctex"]
 
 [params]
 

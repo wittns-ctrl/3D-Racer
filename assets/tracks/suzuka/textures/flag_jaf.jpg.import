@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mw8vh8um5vsx"
 path.s3tc="res://.godot/imported/flag_jaf.jpg-b9b838c6f2079c674f0057cf7ff5b9fc.s3tc.ctex"
+path.etc2="res://.godot/imported/flag_jaf.jpg-b9b838c6f2079c674f0057cf7ff5b9fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/flag_jaf.jpg"
-dest_files=["res://.godot/imported/flag_jaf.jpg-b9b838c6f2079c674f0057cf7ff5b9fc.s3tc.ctex"]
+dest_files=["res://.godot/imported/flag_jaf.jpg-b9b838c6f2079c674f0057cf7ff5b9fc.s3tc.ctex", "res://.godot/imported/flag_jaf.jpg-b9b838c6f2079c674f0057cf7ff5b9fc.etc2.ctex"]
 
 [params]
 

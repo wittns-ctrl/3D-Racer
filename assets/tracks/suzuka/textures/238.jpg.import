@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://i6s00bs1xbt8"
 path.s3tc="res://.godot/imported/238.jpg-be326b1ace57b7e3d1b7a380b2621170.s3tc.ctex"
+path.etc2="res://.godot/imported/238.jpg-be326b1ace57b7e3d1b7a380b2621170.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/238.jpg"
-dest_files=["res://.godot/imported/238.jpg-be326b1ace57b7e3d1b7a380b2621170.s3tc.ctex"]
+dest_files=["res://.godot/imported/238.jpg-be326b1ace57b7e3d1b7a380b2621170.s3tc.ctex", "res://.godot/imported/238.jpg-be326b1ace57b7e3d1b7a380b2621170.etc2.ctex"]
 
 [params]
 

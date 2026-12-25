@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csy1f83sw6dn"
 path.s3tc="res://.godot/imported/BLACK01.jpg-c981be42d4f57ccf1d2a76bbbb059568.s3tc.ctex"
+path.etc2="res://.godot/imported/BLACK01.jpg-c981be42d4f57ccf1d2a76bbbb059568.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/BLACK01.jpg"
-dest_files=["res://.godot/imported/BLACK01.jpg-c981be42d4f57ccf1d2a76bbbb059568.s3tc.ctex"]
+dest_files=["res://.godot/imported/BLACK01.jpg-c981be42d4f57ccf1d2a76bbbb059568.s3tc.ctex", "res://.godot/imported/BLACK01.jpg-c981be42d4f57ccf1d2a76bbbb059568.etc2.ctex"]
 
 [params]
 

@@ -103,7 +103,7 @@ static func get_table() -> Array[int]:
 
 
 static func get_driver_name(driver: int) -> String:
-	return "You" if driver == PLAYER else CarList.NAMES[driver]
+	return "You" if driver == PLAYER else CarList.names[driver]
 
 
 ## Forgets a finished or abandoned championship.

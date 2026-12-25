@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfvxhwdl6nr5s"
 path.s3tc="res://.godot/imported/ROAD2.jpg-0dfe98e07fd4b149e61a20ee728e621a.s3tc.ctex"
+path.etc2="res://.godot/imported/ROAD2.jpg-0dfe98e07fd4b149e61a20ee728e621a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/ROAD2.jpg"
-dest_files=["res://.godot/imported/ROAD2.jpg-0dfe98e07fd4b149e61a20ee728e621a.s3tc.ctex"]
+dest_files=["res://.godot/imported/ROAD2.jpg-0dfe98e07fd4b149e61a20ee728e621a.s3tc.ctex", "res://.godot/imported/ROAD2.jpg-0dfe98e07fd4b149e61a20ee728e621a.etc2.ctex"]
 
 [params]
 

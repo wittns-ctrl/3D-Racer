@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxtq4a20r470i"
 path.s3tc="res://.godot/imported/Image_15_14.png-bf194203c0f9757111c66ad9c74a9f15.s3tc.ctex"
+path.etc2="res://.godot/imported/Image_15_14.png-bf194203c0f9757111c66ad9c74a9f15.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/bmw_m4/textures/Image_15_14.png"
-dest_files=["res://.godot/imported/Image_15_14.png-bf194203c0f9757111c66ad9c74a9f15.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_15_14.png-bf194203c0f9757111c66ad9c74a9f15.s3tc.ctex", "res://.godot/imported/Image_15_14.png-bf194203c0f9757111c66ad9c74a9f15.etc2.ctex"]
 
 [params]
 

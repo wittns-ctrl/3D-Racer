@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3hqwidmfqvhm"
 path.s3tc="res://.godot/imported/asphalt_track_rough_4k.png-92c607c7570f251c4a6dce57c9f25c20.s3tc.ctex"
+path.etc2="res://.godot/imported/asphalt_track_rough_4k.png-92c607c7570f251c4a6dce57c9f25c20.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/asphalt_track/asphalt_track_rough_4k.png"
-dest_files=["res://.godot/imported/asphalt_track_rough_4k.png-92c607c7570f251c4a6dce57c9f25c20.s3tc.ctex"]
+dest_files=["res://.godot/imported/asphalt_track_rough_4k.png-92c607c7570f251c4a6dce57c9f25c20.s3tc.ctex", "res://.godot/imported/asphalt_track_rough_4k.png-92c607c7570f251c4a6dce57c9f25c20.etc2.ctex"]
 
 [params]
 

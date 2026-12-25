@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmbdcsdiiwv1x"
 path.s3tc="res://.godot/imported/Tyre_Emblem_metallicRoughness_9.png-473af602dc34f93a979d25b4f99aa2ce.s3tc.ctex"
+path.etc2="res://.godot/imported/Tyre_Emblem_metallicRoughness_9.png-473af602dc34f93a979d25b4f99aa2ce.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/audi_rs5/textures/Tyre_Emblem_metallicRoughness_9.png"
-dest_files=["res://.godot/imported/Tyre_Emblem_metallicRoughness_9.png-473af602dc34f93a979d25b4f99aa2ce.s3tc.ctex"]
+dest_files=["res://.godot/imported/Tyre_Emblem_metallicRoughness_9.png-473af602dc34f93a979d25b4f99aa2ce.s3tc.ctex", "res://.godot/imported/Tyre_Emblem_metallicRoughness_9.png-473af602dc34f93a979d25b4f99aa2ce.etc2.ctex"]
 
 [params]
 

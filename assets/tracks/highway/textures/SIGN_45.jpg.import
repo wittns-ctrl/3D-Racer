@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://btdndotbscjdh"
 path.s3tc="res://.godot/imported/SIGN_45.jpg-a09d98f9d7bd596690c3c8300e9d10b1.s3tc.ctex"
+path.etc2="res://.godot/imported/SIGN_45.jpg-a09d98f9d7bd596690c3c8300e9d10b1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/highway/textures/SIGN_45.jpg"
-dest_files=["res://.godot/imported/SIGN_45.jpg-a09d98f9d7bd596690c3c8300e9d10b1.s3tc.ctex"]
+dest_files=["res://.godot/imported/SIGN_45.jpg-a09d98f9d7bd596690c3c8300e9d10b1.s3tc.ctex", "res://.godot/imported/SIGN_45.jpg-a09d98f9d7bd596690c3c8300e9d10b1.etc2.ctex"]
 
 [params]
 

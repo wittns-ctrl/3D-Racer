@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn08o3lrnslij"
 path.s3tc="res://.godot/imported/Wipers_baseColor_1.png-e305b19d676edcdc5e23f8109c8ee588.s3tc.ctex"
+path.etc2="res://.godot/imported/Wipers_baseColor_1.png-e305b19d676edcdc5e23f8109c8ee588.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Wipers_baseColor_1.png"
-dest_files=["res://.godot/imported/Wipers_baseColor_1.png-e305b19d676edcdc5e23f8109c8ee588.s3tc.ctex"]
+dest_files=["res://.godot/imported/Wipers_baseColor_1.png-e305b19d676edcdc5e23f8109c8ee588.s3tc.ctex", "res://.godot/imported/Wipers_baseColor_1.png-e305b19d676edcdc5e23f8109c8ee588.etc2.ctex"]
 
 [params]
 

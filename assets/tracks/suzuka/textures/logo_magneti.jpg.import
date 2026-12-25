@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvwanwi7nxyxy"
 path.s3tc="res://.godot/imported/logo_magneti.jpg-d93a81f46011439a2531555f85734773.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_magneti.jpg-d93a81f46011439a2531555f85734773.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_magneti.jpg"
-dest_files=["res://.godot/imported/logo_magneti.jpg-d93a81f46011439a2531555f85734773.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_magneti.jpg-d93a81f46011439a2531555f85734773.s3tc.ctex", "res://.godot/imported/logo_magneti.jpg-d93a81f46011439a2531555f85734773.etc2.ctex"]
 
 [params]
 

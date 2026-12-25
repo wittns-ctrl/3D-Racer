@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gncqlulj67df"
 path.s3tc="res://.godot/imported/linden_far.png-3e317fa8e5a87a08f15f9a23a0b5b9b0.s3tc.ctex"
+path.etc2="res://.godot/imported/linden_far.png-3e317fa8e5a87a08f15f9a23a0b5b9b0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/scenery/textures/linden_far.png"
-dest_files=["res://.godot/imported/linden_far.png-3e317fa8e5a87a08f15f9a23a0b5b9b0.s3tc.ctex"]
+dest_files=["res://.godot/imported/linden_far.png-3e317fa8e5a87a08f15f9a23a0b5b9b0.s3tc.ctex", "res://.godot/imported/linden_far.png-3e317fa8e5a87a08f15f9a23a0b5b9b0.etc2.ctex"]
 
 [params]
 

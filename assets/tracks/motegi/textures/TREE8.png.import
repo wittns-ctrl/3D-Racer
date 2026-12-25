@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ultoxuyd7lq"
 path.s3tc="res://.godot/imported/TREE8.png-45ca84216747e009d6a1a74db1108fa2.s3tc.ctex"
+path.etc2="res://.godot/imported/TREE8.png-45ca84216747e009d6a1a74db1108fa2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/TREE8.png"
-dest_files=["res://.godot/imported/TREE8.png-45ca84216747e009d6a1a74db1108fa2.s3tc.ctex"]
+dest_files=["res://.godot/imported/TREE8.png-45ca84216747e009d6a1a74db1108fa2.s3tc.ctex", "res://.godot/imported/TREE8.png-45ca84216747e009d6a1a74db1108fa2.etc2.ctex"]
 
 [params]
 

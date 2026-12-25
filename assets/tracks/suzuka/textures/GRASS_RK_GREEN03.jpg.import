@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmawfrm8l50dy"
 path.s3tc="res://.godot/imported/GRASS_RK_GREEN03.jpg-0f9a880966cda939dc06cc2a9a9f4e10.s3tc.ctex"
+path.etc2="res://.godot/imported/GRASS_RK_GREEN03.jpg-0f9a880966cda939dc06cc2a9a9f4e10.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/GRASS_RK_GREEN03.jpg"
-dest_files=["res://.godot/imported/GRASS_RK_GREEN03.jpg-0f9a880966cda939dc06cc2a9a9f4e10.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRASS_RK_GREEN03.jpg-0f9a880966cda939dc06cc2a9a9f4e10.s3tc.ctex", "res://.godot/imported/GRASS_RK_GREEN03.jpg-0f9a880966cda939dc06cc2a9a9f4e10.etc2.ctex"]
 
 [params]
 

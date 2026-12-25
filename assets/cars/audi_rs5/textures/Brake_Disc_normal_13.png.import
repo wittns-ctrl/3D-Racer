@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bddi6rkauu5w4"
 path.s3tc="res://.godot/imported/Brake_Disc_normal_13.png-855c4b0c6bd6452e5c13efc40221507c.s3tc.ctex"
+path.etc2="res://.godot/imported/Brake_Disc_normal_13.png-855c4b0c6bd6452e5c13efc40221507c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/audi_rs5/textures/Brake_Disc_normal_13.png"
-dest_files=["res://.godot/imported/Brake_Disc_normal_13.png-855c4b0c6bd6452e5c13efc40221507c.s3tc.ctex"]
+dest_files=["res://.godot/imported/Brake_Disc_normal_13.png-855c4b0c6bd6452e5c13efc40221507c.s3tc.ctex", "res://.godot/imported/Brake_Disc_normal_13.png-855c4b0c6bd6452e5c13efc40221507c.etc2.ctex"]
 
 [params]
 

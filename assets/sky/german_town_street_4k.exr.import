@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr1ghn0bqnc7o"
 path.bptc="res://.godot/imported/german_town_street_4k.exr-92d44a4d3378d868e60243825a80371f.bptc.ctex"
+path.astc="res://.godot/imported/german_town_street_4k.exr-92d44a4d3378d868e60243825a80371f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sky/german_town_street_4k.exr"
-dest_files=["res://.godot/imported/german_town_street_4k.exr-92d44a4d3378d868e60243825a80371f.bptc.ctex"]
+dest_files=["res://.godot/imported/german_town_street_4k.exr-92d44a4d3378d868e60243825a80371f.bptc.ctex", "res://.godot/imported/german_town_street_4k.exr-92d44a4d3378d868e60243825a80371f.astc.ctex"]
 
 [params]
 

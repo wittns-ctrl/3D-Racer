@@ -37,6 +37,7 @@ var _start_angle: float
 @onready var _championship_button: Button = $Ui/Home/Rows/Championship
 @onready var _settings_button: Button = $Ui/Home/Rows/Settings
 @onready var _controls_button: Button = $Ui/Home/Rows/Controls
+@onready var _credits_button: Button = $Ui/Home/Rows/Credits
 @onready var _quit_button: Button = $Ui/Home/Rows/Quit
 
 @onready var _car_page: Control = $Ui/CarPage
@@ -115,7 +116,7 @@ func _ready() -> void:
 	Music.play(Music.MENU)
 	_start_angle = _camera_pivot.rotation.y
 
-	_car_choice.choices = PackedStringArray(CarList.NAMES.slice(0, CarList.get_count()))
+	_car_choice.choices = PackedStringArray(CarList.names)
 	Championship.is_racing = false
 	if Championship.is_complete():
 		# The game was closed before the final table.
@@ -127,7 +128,7 @@ func _ready() -> void:
 	_car_choice.chosen.connect(_on_car_chosen)
 	_set_up_style_page()
 	_show_car(_shown_car)
-	_track_choice.choices = PackedStringArray(TrackList.NAMES.slice(0, TrackList.get_count()))
+	_track_choice.choices = PackedStringArray(TrackList.names)
 	_track_choice.show_choice(GameSettings.track)
 	_track_choice.chosen.connect(_on_track_chosen)
 	_show_track()
@@ -148,6 +149,8 @@ func _ready() -> void:
 	_championship_button.pressed.connect(_choose_championship)
 	_settings_button.pressed.connect(_open.bind($SettingsScreen, _settings_button))
 	_controls_button.pressed.connect(_open.bind($ControlsScreen, _controls_button))
+	_controls_button.visible = not Phone.is_on
+	_credits_button.pressed.connect(_open.bind($CreditsScreen, _credits_button))
 	_quit_button.pressed.connect(_quit)
 	for number in range(1, _pages.size()):
 		(_pages[number].get_node("Rows/Back") as Button).pressed.connect(_go_back)
@@ -165,6 +168,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and _page != Page.HOME and not _is_loading:
 		_go_back()
 		get_viewport().set_input_as_handled()
+
+
+## The back button of a phone.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _page == Page.HOME and $Ui.visible:
+			_quit()
+		else:
+			Phone.press_once(&"ui_cancel")
 
 
 func _choose_single_race() -> void:
@@ -209,7 +221,7 @@ func _show_page(page: Page) -> void:
 		# A locked car, or the championship's car, was on screen.
 		_show_car(GameSettings.car)
 	_car_step.text = "Step 1 of 2" if _wants_championship else "Step 1 of 3"
-	_summary.text = "%s\n%s" % [CarList.NAMES[GameSettings.car], TrackList.NAMES[GameSettings.track]]
+	_summary.text = "%s\n%s" % [CarList.names[GameSettings.car], TrackList.names[GameSettings.track]]
 	for choice: ChoiceButton in [_laps, _cup_laps]:
 		choice.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
 	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
@@ -245,7 +257,7 @@ func _show_championship() -> void:
 				TrackList.get_count(), ", ".join(PackedStringArray(Championship.POINTS.map(str)))]
 		return
 	_cup_summary.text = "Race %d of %d: %s" % [
-			number + 1, TrackList.get_count(), TrackList.NAMES[number]]
+			number + 1, TrackList.get_count(), TrackList.names[number]]
 	for old in _cup_table.get_children():
 		old.free()
 	var table := Championship.get_table()
@@ -362,7 +374,7 @@ func _show_car(index: int) -> void:
 	_car_next.disabled = not is_unlocked
 	# The line stays when it is empty, so the buttons don't move under the mouse.
 	_lock.text = "" if is_unlocked else "Locked: you have %d of %d stars" % [
-			Progress.get_stars(), CarList.STARS_NEEDED[index]]
+			Progress.get_stars(), CarList.stars_needed[index]]
 
 
 ## Puts the shown car on the road, in its style.

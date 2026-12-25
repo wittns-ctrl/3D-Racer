@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://7jogi15mbqam"
 path.s3tc="res://.godot/imported/exhaust_grid_normal_18.png-514167f02d701b47ee447bfd422595e2.s3tc.ctex"
+path.etc2="res://.godot/imported/exhaust_grid_normal_18.png-514167f02d701b47ee447bfd422595e2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/exhaust_grid_normal_18.png"
-dest_files=["res://.godot/imported/exhaust_grid_normal_18.png-514167f02d701b47ee447bfd422595e2.s3tc.ctex"]
+dest_files=["res://.godot/imported/exhaust_grid_normal_18.png-514167f02d701b47ee447bfd422595e2.s3tc.ctex", "res://.godot/imported/exhaust_grid_normal_18.png-514167f02d701b47ee447bfd422595e2.etc2.ctex"]
 
 [params]
 

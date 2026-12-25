@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8vpskd1h084h"
 path.s3tc="res://.godot/imported/flag2_001.jpg-ddd63bdc9267e9844679755af86e07a5.s3tc.ctex"
+path.etc2="res://.godot/imported/flag2_001.jpg-ddd63bdc9267e9844679755af86e07a5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/flag2_001.jpg"
-dest_files=["res://.godot/imported/flag2_001.jpg-ddd63bdc9267e9844679755af86e07a5.s3tc.ctex"]
+dest_files=["res://.godot/imported/flag2_001.jpg-ddd63bdc9267e9844679755af86e07a5.s3tc.ctex", "res://.godot/imported/flag2_001.jpg-ddd63bdc9267e9844679755af86e07a5.etc2.ctex"]
 
 [params]
 

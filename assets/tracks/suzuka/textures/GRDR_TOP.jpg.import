@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bncx7x6phrpno"
 path.s3tc="res://.godot/imported/GRDR_TOP.jpg-515bb8d9147d456c22d68f1a38a12773.s3tc.ctex"
+path.etc2="res://.godot/imported/GRDR_TOP.jpg-515bb8d9147d456c22d68f1a38a12773.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/GRDR_TOP.jpg"
-dest_files=["res://.godot/imported/GRDR_TOP.jpg-515bb8d9147d456c22d68f1a38a12773.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRDR_TOP.jpg-515bb8d9147d456c22d68f1a38a12773.s3tc.ctex", "res://.godot/imported/GRDR_TOP.jpg-515bb8d9147d456c22d68f1a38a12773.etc2.ctex"]
 
 [params]
 

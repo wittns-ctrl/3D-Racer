@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://h6syec8svykd"
 path.s3tc="res://.godot/imported/DIANTA02.jpg-3928fd23637509ff3e15229c8547418e.s3tc.ctex"
+path.etc2="res://.godot/imported/DIANTA02.jpg-3928fd23637509ff3e15229c8547418e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/DIANTA02.jpg"
-dest_files=["res://.godot/imported/DIANTA02.jpg-3928fd23637509ff3e15229c8547418e.s3tc.ctex"]
+dest_files=["res://.godot/imported/DIANTA02.jpg-3928fd23637509ff3e15229c8547418e.s3tc.ctex", "res://.godot/imported/DIANTA02.jpg-3928fd23637509ff3e15229c8547418e.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf1q8ttrk44jt"
 path.s3tc="res://.godot/imported/marshall.jpg-1f00fa39c7d493e293a0aa1b615931ec.s3tc.ctex"
+path.etc2="res://.godot/imported/marshall.jpg-1f00fa39c7d493e293a0aa1b615931ec.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/marshall.jpg"
-dest_files=["res://.godot/imported/marshall.jpg-1f00fa39c7d493e293a0aa1b615931ec.s3tc.ctex"]
+dest_files=["res://.godot/imported/marshall.jpg-1f00fa39c7d493e293a0aa1b615931ec.s3tc.ctex", "res://.godot/imported/marshall.jpg-1f00fa39c7d493e293a0aa1b615931ec.etc2.ctex"]
 
 [params]
 

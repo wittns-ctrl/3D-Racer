@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://eb0m50je1f8v"
 path.s3tc="res://.godot/imported/fog_lights_emissive_31.jpg-b7f8f5d66b61c1ebdf48f5282116cb75.s3tc.ctex"
+path.etc2="res://.godot/imported/fog_lights_emissive_31.jpg-b7f8f5d66b61c1ebdf48f5282116cb75.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/fog_lights_emissive_31.jpg"
-dest_files=["res://.godot/imported/fog_lights_emissive_31.jpg-b7f8f5d66b61c1ebdf48f5282116cb75.s3tc.ctex"]
+dest_files=["res://.godot/imported/fog_lights_emissive_31.jpg-b7f8f5d66b61c1ebdf48f5282116cb75.s3tc.ctex", "res://.godot/imported/fog_lights_emissive_31.jpg-b7f8f5d66b61c1ebdf48f5282116cb75.etc2.ctex"]
 
 [params]
 

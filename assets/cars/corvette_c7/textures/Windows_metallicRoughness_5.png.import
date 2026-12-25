@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsqi0sn1pyqgj"
 path.s3tc="res://.godot/imported/Windows_metallicRoughness_5.png-7d7964eba13febe8afcf405ca6866423.s3tc.ctex"
+path.etc2="res://.godot/imported/Windows_metallicRoughness_5.png-7d7964eba13febe8afcf405ca6866423.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Windows_metallicRoughness_5.png"
-dest_files=["res://.godot/imported/Windows_metallicRoughness_5.png-7d7964eba13febe8afcf405ca6866423.s3tc.ctex"]
+dest_files=["res://.godot/imported/Windows_metallicRoughness_5.png-7d7964eba13febe8afcf405ca6866423.s3tc.ctex", "res://.godot/imported/Windows_metallicRoughness_5.png-7d7964eba13febe8afcf405ca6866423.etc2.ctex"]
 
 [params]
 

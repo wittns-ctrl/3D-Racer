@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4ea17tut3plx"
 path.s3tc="res://.godot/imported/PITEXITLINE_a.png-f846fdb28d65cf49286cb9e70d259444.s3tc.ctex"
+path.etc2="res://.godot/imported/PITEXITLINE_a.png-f846fdb28d65cf49286cb9e70d259444.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/PITEXITLINE_a.png"
-dest_files=["res://.godot/imported/PITEXITLINE_a.png-f846fdb28d65cf49286cb9e70d259444.s3tc.ctex"]
+dest_files=["res://.godot/imported/PITEXITLINE_a.png-f846fdb28d65cf49286cb9e70d259444.s3tc.ctex", "res://.godot/imported/PITEXITLINE_a.png-f846fdb28d65cf49286cb9e70d259444.etc2.ctex"]
 
 [params]
 

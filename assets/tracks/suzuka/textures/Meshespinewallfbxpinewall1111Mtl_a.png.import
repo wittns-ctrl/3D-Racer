@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwxcydhvnxlf2"
 path.s3tc="res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-1564bef011fa58c5eb2988a9f00e150e.s3tc.ctex"
+path.etc2="res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-1564bef011fa58c5eb2988a9f00e150e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/Meshespinewallfbxpinewall1111Mtl_a.png"
-dest_files=["res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-1564bef011fa58c5eb2988a9f00e150e.s3tc.ctex"]
+dest_files=["res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-1564bef011fa58c5eb2988a9f00e150e.s3tc.ctex", "res://.godot/imported/Meshespinewallfbxpinewall1111Mtl_a.png-1564bef011fa58c5eb2988a9f00e150e.etc2.ctex"]
 
 [params]
 

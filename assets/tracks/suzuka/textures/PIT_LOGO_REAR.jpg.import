@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://h4xa8yv61xei"
 path.s3tc="res://.godot/imported/PIT_LOGO_REAR.jpg-44a1289803a8311422f50fe8f72a74b1.s3tc.ctex"
+path.etc2="res://.godot/imported/PIT_LOGO_REAR.jpg-44a1289803a8311422f50fe8f72a74b1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/PIT_LOGO_REAR.jpg"
-dest_files=["res://.godot/imported/PIT_LOGO_REAR.jpg-44a1289803a8311422f50fe8f72a74b1.s3tc.ctex"]
+dest_files=["res://.godot/imported/PIT_LOGO_REAR.jpg-44a1289803a8311422f50fe8f72a74b1.s3tc.ctex", "res://.godot/imported/PIT_LOGO_REAR.jpg-44a1289803a8311422f50fe8f72a74b1.etc2.ctex"]
 
 [params]
 

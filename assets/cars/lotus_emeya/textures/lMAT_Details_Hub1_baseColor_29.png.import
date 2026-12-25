@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmxo0uid43kyd"
 path.s3tc="res://.godot/imported/lMAT_Details_Hub1_baseColor_29.png-9c12b4be462c43ce832a9517543ddfb3.s3tc.ctex"
+path.etc2="res://.godot/imported/lMAT_Details_Hub1_baseColor_29.png-9c12b4be462c43ce832a9517543ddfb3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/lMAT_Details_Hub1_baseColor_29.png"
-dest_files=["res://.godot/imported/lMAT_Details_Hub1_baseColor_29.png-9c12b4be462c43ce832a9517543ddfb3.s3tc.ctex"]
+dest_files=["res://.godot/imported/lMAT_Details_Hub1_baseColor_29.png-9c12b4be462c43ce832a9517543ddfb3.s3tc.ctex", "res://.godot/imported/lMAT_Details_Hub1_baseColor_29.png-9c12b4be462c43ce832a9517543ddfb3.etc2.ctex"]
 
 [params]
 

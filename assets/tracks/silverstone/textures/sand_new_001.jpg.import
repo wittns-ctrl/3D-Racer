@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6oytvrhouilo"
 path.s3tc="res://.godot/imported/sand_new_001.jpg-e971b1a0899657e492c4f78ca0c3114f.s3tc.ctex"
+path.etc2="res://.godot/imported/sand_new_001.jpg-e971b1a0899657e492c4f78ca0c3114f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/sand_new_001.jpg"
-dest_files=["res://.godot/imported/sand_new_001.jpg-e971b1a0899657e492c4f78ca0c3114f.s3tc.ctex"]
+dest_files=["res://.godot/imported/sand_new_001.jpg-e971b1a0899657e492c4f78ca0c3114f.s3tc.ctex", "res://.godot/imported/sand_new_001.jpg-e971b1a0899657e492c4f78ca0c3114f.etc2.ctex"]
 
 [params]
 

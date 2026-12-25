@@ -15,6 +15,8 @@ const NOTICE_TIME: float = 2.0
 ## Low and Medium never draw the 3D view with more lines than this. Without a
 ## limit, fullscreen would be much slower than a small window.
 const MOST_LINES: float = 720.0
+## The same for Low on a phone.
+const PHONE_LINES: float = 540.0
 
 var quality: Quality
 
@@ -63,7 +65,7 @@ func set_quality(new_quality: Quality) -> void:
 			_set_people(0.45, 110.0, false)
 		Quality.MEDIUM:
 			_update_resolution()
-			_environment.ssao_enabled = true
+			_environment.ssao_enabled = _has_all_effects()
 			_environment.glow_enabled = false
 			_environment.ssr_enabled = false
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
@@ -71,15 +73,22 @@ func set_quality(new_quality: Quality) -> void:
 			_set_people(0.75, 170.0, false)
 		Quality.HIGH:
 			_update_resolution()
-			_environment.ssao_enabled = true
+			_environment.ssao_enabled = _has_all_effects()
 			_environment.glow_enabled = true
-			_environment.ssr_enabled = true
+			_environment.ssr_enabled = _has_all_effects()
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, true)
 			_set_grass(1.0, 70.0)
 			_set_people(1.0, 260.0, true)
+	if not _has_all_effects():
+		return
 	RenderingServer.environment_set_ssao_quality(
 			RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
 	RenderingServer.environment_set_ssr_half_size(true)
+
+
+## Phones use a simpler renderer, without SSAO and SSR.
+func _has_all_effects() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus"
 
 
 ## Changes the quality and remembers it for next time.
@@ -99,7 +108,8 @@ func choose_quality(new_quality: Quality) -> void:
 func _update_resolution() -> void:
 	var viewport := get_viewport()
 	var lines := float(get_window().size.y)
-	viewport.scaling_3d_scale = 1.0 if quality == Quality.HIGH else minf(0.85, MOST_LINES / lines)
+	var most := PHONE_LINES if Phone.is_on and quality == Quality.LOW else MOST_LINES
+	viewport.scaling_3d_scale = 1.0 if quality == Quality.HIGH else minf(0.85, most / lines)
 	# FXAA is a cheap way to smooth jagged edges.
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 

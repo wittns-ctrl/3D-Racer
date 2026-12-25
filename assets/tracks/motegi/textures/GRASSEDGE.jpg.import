@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://pg8s7fiwbsxl"
 path.s3tc="res://.godot/imported/GRASSEDGE.jpg-fa8aafae8c7642b67f8e70f7bc9dbf6e.s3tc.ctex"
+path.etc2="res://.godot/imported/GRASSEDGE.jpg-fa8aafae8c7642b67f8e70f7bc9dbf6e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GRASSEDGE.jpg"
-dest_files=["res://.godot/imported/GRASSEDGE.jpg-fa8aafae8c7642b67f8e70f7bc9dbf6e.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRASSEDGE.jpg-fa8aafae8c7642b67f8e70f7bc9dbf6e.s3tc.ctex", "res://.godot/imported/GRASSEDGE.jpg-fa8aafae8c7642b67f8e70f7bc9dbf6e.etc2.ctex"]
 
 [params]
 

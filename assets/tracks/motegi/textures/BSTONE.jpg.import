@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdlwge205v2wl"
 path.s3tc="res://.godot/imported/BSTONE.jpg-b4ee39ae31617caf62339d6b723c1052.s3tc.ctex"
+path.etc2="res://.godot/imported/BSTONE.jpg-b4ee39ae31617caf62339d6b723c1052.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/BSTONE.jpg"
-dest_files=["res://.godot/imported/BSTONE.jpg-b4ee39ae31617caf62339d6b723c1052.s3tc.ctex"]
+dest_files=["res://.godot/imported/BSTONE.jpg-b4ee39ae31617caf62339d6b723c1052.s3tc.ctex", "res://.godot/imported/BSTONE.jpg-b4ee39ae31617caf62339d6b723c1052.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://25m4fbu7npdw"
 path.s3tc="res://.godot/imported/WALL5.jpg-5386baf12d4d839b945bd31bd05a7a2c.s3tc.ctex"
+path.etc2="res://.godot/imported/WALL5.jpg-5386baf12d4d839b945bd31bd05a7a2c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/WALL5.jpg"
-dest_files=["res://.godot/imported/WALL5.jpg-5386baf12d4d839b945bd31bd05a7a2c.s3tc.ctex"]
+dest_files=["res://.godot/imported/WALL5.jpg-5386baf12d4d839b945bd31bd05a7a2c.s3tc.ctex", "res://.godot/imported/WALL5.jpg-5386baf12d4d839b945bd31bd05a7a2c.etc2.ctex"]
 
 [params]
 

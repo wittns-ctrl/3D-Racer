@@ -141,4 +141,4 @@ func save_for(car: int) -> void:
 
 ## The name of the car's file, so a style stays with its car when the list changes.
 static func _get_section(car: int) -> String:
-	return CarList.PATHS[car].get_file().get_basename()
+	return CarList.paths[car].get_file().get_basename()

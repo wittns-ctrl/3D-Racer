@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://s7plil5ilnkp"
 path.s3tc="res://.godot/imported/serraglio_001.jpg-106531c18c85fd0676662614469b65fd.s3tc.ctex"
+path.etc2="res://.godot/imported/serraglio_001.jpg-106531c18c85fd0676662614469b65fd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/serraglio_001.jpg"
-dest_files=["res://.godot/imported/serraglio_001.jpg-106531c18c85fd0676662614469b65fd.s3tc.ctex"]
+dest_files=["res://.godot/imported/serraglio_001.jpg-106531c18c85fd0676662614469b65fd.s3tc.ctex", "res://.godot/imported/serraglio_001.jpg-106531c18c85fd0676662614469b65fd.etc2.ctex"]
 
 [params]
 

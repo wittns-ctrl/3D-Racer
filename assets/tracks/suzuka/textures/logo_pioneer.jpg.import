@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bob11lqovnm3d"
 path.s3tc="res://.godot/imported/logo_pioneer.jpg-4da823641fae72efcfc442516d1dcfd6.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_pioneer.jpg-4da823641fae72efcfc442516d1dcfd6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_pioneer.jpg"
-dest_files=["res://.godot/imported/logo_pioneer.jpg-4da823641fae72efcfc442516d1dcfd6.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_pioneer.jpg-4da823641fae72efcfc442516d1dcfd6.s3tc.ctex", "res://.godot/imported/logo_pioneer.jpg-4da823641fae72efcfc442516d1dcfd6.etc2.ctex"]
 
 [params]
 

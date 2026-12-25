@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dleqnia886tjc"
 path.s3tc="res://.godot/imported/exhaust_grid_baseColor_19.png-411d6635b74fcc3f17ae4686f517b12d.s3tc.ctex"
+path.etc2="res://.godot/imported/exhaust_grid_baseColor_19.png-411d6635b74fcc3f17ae4686f517b12d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/exhaust_grid_baseColor_19.png"
-dest_files=["res://.godot/imported/exhaust_grid_baseColor_19.png-411d6635b74fcc3f17ae4686f517b12d.s3tc.ctex"]
+dest_files=["res://.godot/imported/exhaust_grid_baseColor_19.png-411d6635b74fcc3f17ae4686f517b12d.s3tc.ctex", "res://.godot/imported/exhaust_grid_baseColor_19.png-411d6635b74fcc3f17ae4686f517b12d.etc2.ctex"]
 
 [params]
 

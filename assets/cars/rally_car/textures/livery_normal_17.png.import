@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxtjdtonwdo2j"
 path.s3tc="res://.godot/imported/livery_normal_17.png-ae446d08a10881bc919c967daa7c4000.s3tc.ctex"
+path.etc2="res://.godot/imported/livery_normal_17.png-ae446d08a10881bc919c967daa7c4000.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/livery_normal_17.png"
-dest_files=["res://.godot/imported/livery_normal_17.png-ae446d08a10881bc919c967daa7c4000.s3tc.ctex"]
+dest_files=["res://.godot/imported/livery_normal_17.png-ae446d08a10881bc919c967daa7c4000.s3tc.ctex", "res://.godot/imported/livery_normal_17.png-ae446d08a10881bc919c967daa7c4000.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtap2aec80gkt"
 path.s3tc="res://.godot/imported/spruce_far.png-1c8b34699078b8ac24b26e5e9a0c8809.s3tc.ctex"
+path.etc2="res://.godot/imported/spruce_far.png-1c8b34699078b8ac24b26e5e9a0c8809.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/scenery/textures/spruce_far.png"
-dest_files=["res://.godot/imported/spruce_far.png-1c8b34699078b8ac24b26e5e9a0c8809.s3tc.ctex"]
+dest_files=["res://.godot/imported/spruce_far.png-1c8b34699078b8ac24b26e5e9a0c8809.s3tc.ctex", "res://.godot/imported/spruce_far.png-1c8b34699078b8ac24b26e5e9a0c8809.etc2.ctex"]
 
 [params]
 

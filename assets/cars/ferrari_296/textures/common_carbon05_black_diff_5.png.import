@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0dipr8s36ib0"
 path.s3tc="res://.godot/imported/common_carbon05_black_diff_5.png-d1cdcf8597f5ee3f53523806d4c7441f.s3tc.ctex"
+path.etc2="res://.godot/imported/common_carbon05_black_diff_5.png-d1cdcf8597f5ee3f53523806d4c7441f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/ferrari_296/textures/common_carbon05_black_diff_5.png"
-dest_files=["res://.godot/imported/common_carbon05_black_diff_5.png-d1cdcf8597f5ee3f53523806d4c7441f.s3tc.ctex"]
+dest_files=["res://.godot/imported/common_carbon05_black_diff_5.png-d1cdcf8597f5ee3f53523806d4c7441f.s3tc.ctex", "res://.godot/imported/common_carbon05_black_diff_5.png-d1cdcf8597f5ee3f53523806d4c7441f.etc2.ctex"]
 
 [params]
 

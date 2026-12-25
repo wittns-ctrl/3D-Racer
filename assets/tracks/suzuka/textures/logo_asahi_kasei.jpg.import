@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8rqlvdx5qj6s"
 path.s3tc="res://.godot/imported/logo_asahi_kasei.jpg-3d51a7d89cdff791b155ec5714df8385.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_asahi_kasei.jpg-3d51a7d89cdff791b155ec5714df8385.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_asahi_kasei.jpg"
-dest_files=["res://.godot/imported/logo_asahi_kasei.jpg-3d51a7d89cdff791b155ec5714df8385.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_asahi_kasei.jpg-3d51a7d89cdff791b155ec5714df8385.s3tc.ctex", "res://.godot/imported/logo_asahi_kasei.jpg-3d51a7d89cdff791b155ec5714df8385.etc2.ctex"]
 
 [params]
 

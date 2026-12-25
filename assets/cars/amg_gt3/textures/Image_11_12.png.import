@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1g81d4g7qne8"
 path.s3tc="res://.godot/imported/Image_11_12.png-5b02082d9f887bcaa19e0b2c9a8af5fa.s3tc.ctex"
+path.etc2="res://.godot/imported/Image_11_12.png-5b02082d9f887bcaa19e0b2c9a8af5fa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/amg_gt3/textures/Image_11_12.png"
-dest_files=["res://.godot/imported/Image_11_12.png-5b02082d9f887bcaa19e0b2c9a8af5fa.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_11_12.png-5b02082d9f887bcaa19e0b2c9a8af5fa.s3tc.ctex", "res://.godot/imported/Image_11_12.png-5b02082d9f887bcaa19e0b2c9a8af5fa.etc2.ctex"]
 
 [params]
 

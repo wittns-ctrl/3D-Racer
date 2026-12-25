@@ -96,7 +96,7 @@ func _cross_line(time_since_line: float) -> void:
 
 ## Every track has its own part of the file.
 static func _get_section(track_index: int) -> String:
-	return "best" if track_index == 0 else TrackList.NAMES[track_index]
+	return "best" if track_index == 0 else TrackList.names[track_index]
 
 
 ## The saved best lap of a track in TrackList, or 0.0 if there is none.

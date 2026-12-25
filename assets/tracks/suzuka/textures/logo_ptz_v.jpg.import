@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brbj873bwws2b"
 path.s3tc="res://.godot/imported/logo_ptz_v.jpg-af4bb904e6b41a574ff6bf7b235380eb.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_ptz_v.jpg-af4bb904e6b41a574ff6bf7b235380eb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_ptz_v.jpg"
-dest_files=["res://.godot/imported/logo_ptz_v.jpg-af4bb904e6b41a574ff6bf7b235380eb.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_ptz_v.jpg-af4bb904e6b41a574ff6bf7b235380eb.s3tc.ctex", "res://.godot/imported/logo_ptz_v.jpg-af4bb904e6b41a574ff6bf7b235380eb.etc2.ctex"]
 
 [params]
 

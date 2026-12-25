@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b346sib86nwq7"
 path.s3tc="res://.godot/imported/DOW.jpg-c7e2678560aa17929de846e349699a9b.s3tc.ctex"
+path.etc2="res://.godot/imported/DOW.jpg-c7e2678560aa17929de846e349699a9b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/DOW.jpg"
-dest_files=["res://.godot/imported/DOW.jpg-c7e2678560aa17929de846e349699a9b.s3tc.ctex"]
+dest_files=["res://.godot/imported/DOW.jpg-c7e2678560aa17929de846e349699a9b.s3tc.ctex", "res://.godot/imported/DOW.jpg-c7e2678560aa17929de846e349699a9b.etc2.ctex"]
 
 [params]
 

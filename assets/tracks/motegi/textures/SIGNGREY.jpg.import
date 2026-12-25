@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccamh0nqj3sug"
 path.s3tc="res://.godot/imported/SIGNGREY.jpg-dd133875c290a9f251ef54835a3a337d.s3tc.ctex"
+path.etc2="res://.godot/imported/SIGNGREY.jpg-dd133875c290a9f251ef54835a3a337d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/SIGNGREY.jpg"
-dest_files=["res://.godot/imported/SIGNGREY.jpg-dd133875c290a9f251ef54835a3a337d.s3tc.ctex"]
+dest_files=["res://.godot/imported/SIGNGREY.jpg-dd133875c290a9f251ef54835a3a337d.s3tc.ctex", "res://.godot/imported/SIGNGREY.jpg-dd133875c290a9f251ef54835a3a337d.etc2.ctex"]
 
 [params]
 

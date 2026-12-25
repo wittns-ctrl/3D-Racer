@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://xipun1235hb2"
 path.s3tc="res://.godot/imported/TIESIWANG01_a.png-2c645efa9de0a634646a5e450b74cc4f.s3tc.ctex"
+path.etc2="res://.godot/imported/TIESIWANG01_a.png-2c645efa9de0a634646a5e450b74cc4f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/TIESIWANG01_a.png"
-dest_files=["res://.godot/imported/TIESIWANG01_a.png-2c645efa9de0a634646a5e450b74cc4f.s3tc.ctex"]
+dest_files=["res://.godot/imported/TIESIWANG01_a.png-2c645efa9de0a634646a5e450b74cc4f.s3tc.ctex", "res://.godot/imported/TIESIWANG01_a.png-2c645efa9de0a634646a5e450b74cc4f.etc2.ctex"]
 
 [params]
 

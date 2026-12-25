@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3molkub82tih"
 path.s3tc="res://.godot/imported/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png-c7e23050db30a92590cffabf3d1f55c0.s3tc.ctex"
+path.etc2="res://.godot/imported/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png-c7e23050db30a92590cffabf3d1f55c0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png"
-dest_files=["res://.godot/imported/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png-c7e23050db30a92590cffabf3d1f55c0.s3tc.ctex"]
+dest_files=["res://.godot/imported/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png-c7e23050db30a92590cffabf3d1f55c0.s3tc.ctex", "res://.godot/imported/MMercedesAMG_G63SUVRewardRecycled_2020_Wheel1A_3_22.png-c7e23050db30a92590cffabf3d1f55c0.etc2.ctex"]
 
 [params]
 

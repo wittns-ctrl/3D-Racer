@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmowx846hij44"
 path.s3tc="res://.godot/imported/Brake_Disc_baseColor_15.png-c8ebfaf5c9ed53ca8d29c8658dd0d339.s3tc.ctex"
+path.etc2="res://.godot/imported/Brake_Disc_baseColor_15.png-c8ebfaf5c9ed53ca8d29c8658dd0d339.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/Brake_Disc_baseColor_15.png"
-dest_files=["res://.godot/imported/Brake_Disc_baseColor_15.png-c8ebfaf5c9ed53ca8d29c8658dd0d339.s3tc.ctex"]
+dest_files=["res://.godot/imported/Brake_Disc_baseColor_15.png-c8ebfaf5c9ed53ca8d29c8658dd0d339.s3tc.ctex", "res://.godot/imported/Brake_Disc_baseColor_15.png-c8ebfaf5c9ed53ca8d29c8658dd0d339.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxj8s6yj4crlr"
 path.s3tc="res://.godot/imported/TIREWALLB.jpg-519ac7ce23cc9dc145316a7b475a896d.s3tc.ctex"
+path.etc2="res://.godot/imported/TIREWALLB.jpg-519ac7ce23cc9dc145316a7b475a896d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/TIREWALLB.jpg"
-dest_files=["res://.godot/imported/TIREWALLB.jpg-519ac7ce23cc9dc145316a7b475a896d.s3tc.ctex"]
+dest_files=["res://.godot/imported/TIREWALLB.jpg-519ac7ce23cc9dc145316a7b475a896d.s3tc.ctex", "res://.godot/imported/TIREWALLB.jpg-519ac7ce23cc9dc145316a7b475a896d.etc2.ctex"]
 
 [params]
 

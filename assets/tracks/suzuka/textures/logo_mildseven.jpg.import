@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkfqf45ektvq2"
 path.s3tc="res://.godot/imported/logo_mildseven.jpg-7ee61fe6a135ef36e9dbace2d461fbbb.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_mildseven.jpg-7ee61fe6a135ef36e9dbace2d461fbbb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_mildseven.jpg"
-dest_files=["res://.godot/imported/logo_mildseven.jpg-7ee61fe6a135ef36e9dbace2d461fbbb.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_mildseven.jpg-7ee61fe6a135ef36e9dbace2d461fbbb.s3tc.ctex", "res://.godot/imported/logo_mildseven.jpg-7ee61fe6a135ef36e9dbace2d461fbbb.etc2.ctex"]
 
 [params]
 

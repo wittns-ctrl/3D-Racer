@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7el5ycolwj3e"
 path.s3tc="res://.godot/imported/common_carbon05_norm_4.png-e5e919f8d17292ef1818babbdfeb3f97.s3tc.ctex"
+path.etc2="res://.godot/imported/common_carbon05_norm_4.png-e5e919f8d17292ef1818babbdfeb3f97.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/ferrari_296/textures/common_carbon05_norm_4.png"
-dest_files=["res://.godot/imported/common_carbon05_norm_4.png-e5e919f8d17292ef1818babbdfeb3f97.s3tc.ctex"]
+dest_files=["res://.godot/imported/common_carbon05_norm_4.png-e5e919f8d17292ef1818babbdfeb3f97.s3tc.ctex", "res://.godot/imported/common_carbon05_norm_4.png-e5e919f8d17292ef1818babbdfeb3f97.etc2.ctex"]
 
 [params]
 

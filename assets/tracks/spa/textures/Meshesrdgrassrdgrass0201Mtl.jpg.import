@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnxhsrojcuyoa"
 path.s3tc="res://.godot/imported/Meshesrdgrassrdgrass0201Mtl.jpg-5e76eeec781a98859cb3d7be453330ab.s3tc.ctex"
+path.etc2="res://.godot/imported/Meshesrdgrassrdgrass0201Mtl.jpg-5e76eeec781a98859cb3d7be453330ab.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/spa/textures/Meshesrdgrassrdgrass0201Mtl.jpg"
-dest_files=["res://.godot/imported/Meshesrdgrassrdgrass0201Mtl.jpg-5e76eeec781a98859cb3d7be453330ab.s3tc.ctex"]
+dest_files=["res://.godot/imported/Meshesrdgrassrdgrass0201Mtl.jpg-5e76eeec781a98859cb3d7be453330ab.s3tc.ctex", "res://.godot/imported/Meshesrdgrassrdgrass0201Mtl.jpg-5e76eeec781a98859cb3d7be453330ab.etc2.ctex"]
 
 [params]
 

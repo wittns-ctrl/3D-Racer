@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8mdtnxiqjqeg"
 path.s3tc="res://.godot/imported/logo_potenza.jpg-d686ef4d5ab67dd42483fc2386be01ad.s3tc.ctex"
+path.etc2="res://.godot/imported/logo_potenza.jpg-d686ef4d5ab67dd42483fc2386be01ad.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/logo_potenza.jpg"
-dest_files=["res://.godot/imported/logo_potenza.jpg-d686ef4d5ab67dd42483fc2386be01ad.s3tc.ctex"]
+dest_files=["res://.godot/imported/logo_potenza.jpg-d686ef4d5ab67dd42483fc2386be01ad.s3tc.ctex", "res://.godot/imported/logo_potenza.jpg-d686ef4d5ab67dd42483fc2386be01ad.etc2.ctex"]
 
 [params]
 

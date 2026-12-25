@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://xl0bjp87u4nk"
 path.s3tc="res://.godot/imported/GRASSPADDOCK.jpg-49bef5d3d9e36f19316ad1456a80cfea.s3tc.ctex"
+path.etc2="res://.godot/imported/GRASSPADDOCK.jpg-49bef5d3d9e36f19316ad1456a80cfea.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GRASSPADDOCK.jpg"
-dest_files=["res://.godot/imported/GRASSPADDOCK.jpg-49bef5d3d9e36f19316ad1456a80cfea.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRASSPADDOCK.jpg-49bef5d3d9e36f19316ad1456a80cfea.s3tc.ctex", "res://.godot/imported/GRASSPADDOCK.jpg-49bef5d3d9e36f19316ad1456a80cfea.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvywui5u2wsbh"
 path.s3tc="res://.godot/imported/Union1Mtl.jpg-eaa8fe64d20de1da56df31ab7440da52.s3tc.ctex"
+path.etc2="res://.godot/imported/Union1Mtl.jpg-eaa8fe64d20de1da56df31ab7440da52.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/nurburgring/textures/Union1Mtl.jpg"
-dest_files=["res://.godot/imported/Union1Mtl.jpg-eaa8fe64d20de1da56df31ab7440da52.s3tc.ctex"]
+dest_files=["res://.godot/imported/Union1Mtl.jpg-eaa8fe64d20de1da56df31ab7440da52.s3tc.ctex", "res://.godot/imported/Union1Mtl.jpg-eaa8fe64d20de1da56df31ab7440da52.etc2.ctex"]
 
 [params]
 

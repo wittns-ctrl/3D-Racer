@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0m5wunpaq1np"
 path.s3tc="res://.godot/imported/headlights_normal_9.png-253dd34907d91bc6d4a7125a7f75d331.s3tc.ctex"
+path.etc2="res://.godot/imported/headlights_normal_9.png-253dd34907d91bc6d4a7125a7f75d331.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/headlights_normal_9.png"
-dest_files=["res://.godot/imported/headlights_normal_9.png-253dd34907d91bc6d4a7125a7f75d331.s3tc.ctex"]
+dest_files=["res://.godot/imported/headlights_normal_9.png-253dd34907d91bc6d4a7125a7f75d331.s3tc.ctex", "res://.godot/imported/headlights_normal_9.png-253dd34907d91bc6d4a7125a7f75d331.etc2.ctex"]
 
 [params]
 

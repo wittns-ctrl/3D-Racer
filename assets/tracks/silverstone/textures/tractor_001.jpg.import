@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsoscgnr8leqe"
 path.s3tc="res://.godot/imported/tractor_001.jpg-4cb0ba7bf35a8f7da26c2e834161ad7c.s3tc.ctex"
+path.etc2="res://.godot/imported/tractor_001.jpg-4cb0ba7bf35a8f7da26c2e834161ad7c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/tractor_001.jpg"
-dest_files=["res://.godot/imported/tractor_001.jpg-4cb0ba7bf35a8f7da26c2e834161ad7c.s3tc.ctex"]
+dest_files=["res://.godot/imported/tractor_001.jpg-4cb0ba7bf35a8f7da26c2e834161ad7c.s3tc.ctex", "res://.godot/imported/tractor_001.jpg-4cb0ba7bf35a8f7da26c2e834161ad7c.etc2.ctex"]
 
 [params]
 

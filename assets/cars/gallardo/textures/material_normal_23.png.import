@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2n6kj5eeu5sf"
 path.s3tc="res://.godot/imported/material_normal_23.png-fa49cfc2d58483453dcd07406d9d5e66.s3tc.ctex"
+path.etc2="res://.godot/imported/material_normal_23.png-fa49cfc2d58483453dcd07406d9d5e66.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/material_normal_23.png"
-dest_files=["res://.godot/imported/material_normal_23.png-fa49cfc2d58483453dcd07406d9d5e66.s3tc.ctex"]
+dest_files=["res://.godot/imported/material_normal_23.png-fa49cfc2d58483453dcd07406d9d5e66.s3tc.ctex", "res://.godot/imported/material_normal_23.png-fa49cfc2d58483453dcd07406d9d5e66.etc2.ctex"]
 
 [params]
 

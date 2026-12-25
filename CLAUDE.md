@@ -12,6 +12,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: day and night, with street lamps and headlights.
+- Done: a version for everyone, for Linux and Windows. Android is prepared.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
@@ -100,9 +101,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   run it with `blender -b --python tools/build_cockpits.py -- gallardo` (or other names). The
   Audi, Skyline, Cutlass, Gallardo and Cybertruck always show theirs
   (`is_interior_always_shown`). The Skyline's wheel is on the right (`cockpit_view.x` below 0).
-- The Kia's model may not be shared: Git ignores `assets/cars/kia_k4/`. It must stay the last
-  car in `CarList`, which leaves it out when the file is missing. Use `CarList.get_count()`,
-  never `PATHS.size()`.
+- The Kia's model may not be shared: Git ignores `assets/cars/kia_k4/`. `CarList` and `TrackList`
+  leave out every car and track whose files are missing (`NOT_ON_GITHUB` names the models Git
+  ignores). Their `names`, `paths` and so on hold only what this copy has.
 - `driver.gd` is the driver you see in that view: gloved hands on the wheel, arms, body and
   legs. It bends the arms itself, and finds the rim by looking at the wheel's model. In tight
   turns the hands let the wheel slide through. The model is made by `tools/build_driver.py`.
@@ -161,8 +162,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Audio buses (`default_bus_layout.tres`): Engine, Effects and Rivals -> World -> Master, and
   Music -> Master. A limiter on Master stops clipping. The settings change Master and Music.
 - `MenuSounds` is an autoload that gives every button a sound.
-- `Progress` counts stars: medals (from the saved best laps and `TrackList.MEDAL_TIMES`),
-  first wins and the championship. `CarList.STARS_NEEDED` says how many unlock each car.
+- `Progress` counts stars: medals (from the saved best laps and `TrackList.medal_times`),
+  first wins and the championship. `CarList.stars_needed` says how many unlock each car (fewer in the
+  public version, which has fewer tracks).
   Rivals may drive locked cars.
 - `Championship` holds and saves the championship: one race on every track. `results_screen.gd` records each
   race and leads to the next one.
@@ -170,9 +172,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   downloaded models (one name and folder at a time). Change the script, not the models. After
   changing a route, run it and `tools/place_people.gd` again. For the two made-up laps, the
   script also writes the route.
-- Motor City's model comes from a commercial game: Git ignores `assets/tracks/motor_city/`. It
-  must stay the last track in `TrackList`, which leaves it out when the file is missing. Use
-  `TrackList.get_count()`, never `PATHS.size()`.
+- Motor City's model comes from a commercial game: Git ignores `assets/tracks/motor_city/`.
 - Materials whose names start with `PAVE_` drive like a road but keep their own look
   (`ModelTrack.PAVEMENTS`). `Scenery.BETTER` swaps in the game's own materials by name, like the
   snow (`snow_ground.gdshader`: rock where the land is steep).
@@ -262,6 +262,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `GameSettings.opponents` is 0 to 7 (single races). `main.tscn` has all seven rivals, and
   `race_scene.gd` takes away the ones that aren't wanted, before the scene is on screen.
   Don't add cars later: `Race` counts them when it is ready. The championship always has 3.
+- The version for everyone (`export_presets.cfg`, feature `public`) leaves out what may not be
+  shared: Ferrari 296, Mustang GT3, Kia, Monaco, Nürburgring, Suzuka, Silverstone, Spa and Motor
+  City. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
+  files got in. Add new files that may not be shared to both, in every preset.
+- `credits_screen.gd` shows the authors in the game. Keep it the same as `CREDITS.md`.
+- Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
+  `TouchControls` (in the Hud) presses the ordinary actions; the gas is automatic unless the
+  setting Gas is Pedal. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
+  one mesh (so the home road is in pieces), and no `blend_mul`.
 - Day and night: `GameSettings.night` (race page; the championship is always by day).
   `DayAndNight` (in `daylight.tscn`) changes sky, sun (it becomes the moon) and fog, sets the
   global shader value `night`, and calls `set_night()` on everything in the group `night`.
@@ -282,4 +291,5 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Play the old test area: `godot --path . scenes/test_area.tscn`
 - Open the editor: `godot -e --path .`
 - Import and check for errors: `godot --headless --path . --import`
+- Build the version for everyone: `tools/build_release.sh` (or with `Android`)
 - Short run without a window: `godot --headless --path . --quit-after 300`

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://poqv76c0vtpg"
 path.s3tc="res://.godot/imported/barriers1_001.jpg-7f28a94bf2f77210ae88c28ee714b693.s3tc.ctex"
+path.etc2="res://.godot/imported/barriers1_001.jpg-7f28a94bf2f77210ae88c28ee714b693.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/barriers1_001.jpg"
-dest_files=["res://.godot/imported/barriers1_001.jpg-7f28a94bf2f77210ae88c28ee714b693.s3tc.ctex"]
+dest_files=["res://.godot/imported/barriers1_001.jpg-7f28a94bf2f77210ae88c28ee714b693.s3tc.ctex", "res://.godot/imported/barriers1_001.jpg-7f28a94bf2f77210ae88c28ee714b693.etc2.ctex"]
 
 [params]
 

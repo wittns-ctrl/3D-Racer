@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://r2dikv8pac1b"
 path.s3tc="res://.godot/imported/TV_Stuff_001.jpg-3cbf039e6bf1429559c525682e499a96.s3tc.ctex"
+path.etc2="res://.godot/imported/TV_Stuff_001.jpg-3cbf039e6bf1429559c525682e499a96.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/TV_Stuff_001.jpg"
-dest_files=["res://.godot/imported/TV_Stuff_001.jpg-3cbf039e6bf1429559c525682e499a96.s3tc.ctex"]
+dest_files=["res://.godot/imported/TV_Stuff_001.jpg-3cbf039e6bf1429559c525682e499a96.s3tc.ctex", "res://.godot/imported/TV_Stuff_001.jpg-3cbf039e6bf1429559c525682e499a96.etc2.ctex"]
 
 [params]
 

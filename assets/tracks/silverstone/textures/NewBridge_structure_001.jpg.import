@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwx1gqc2irx6s"
 path.s3tc="res://.godot/imported/NewBridge_structure_001.jpg-5b1e9d8c0b73e5531c3f31bb1219baaf.s3tc.ctex"
+path.etc2="res://.godot/imported/NewBridge_structure_001.jpg-5b1e9d8c0b73e5531c3f31bb1219baaf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/NewBridge_structure_001.jpg"
-dest_files=["res://.godot/imported/NewBridge_structure_001.jpg-5b1e9d8c0b73e5531c3f31bb1219baaf.s3tc.ctex"]
+dest_files=["res://.godot/imported/NewBridge_structure_001.jpg-5b1e9d8c0b73e5531c3f31bb1219baaf.s3tc.ctex", "res://.godot/imported/NewBridge_structure_001.jpg-5b1e9d8c0b73e5531c3f31bb1219baaf.etc2.ctex"]
 
 [params]
 

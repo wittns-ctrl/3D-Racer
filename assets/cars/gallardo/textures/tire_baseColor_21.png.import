@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxo1rtg4om5dj"
 path.s3tc="res://.godot/imported/tire_baseColor_21.png-1a581e18c1399ba18d280bafcffcb2cd.s3tc.ctex"
+path.etc2="res://.godot/imported/tire_baseColor_21.png-1a581e18c1399ba18d280bafcffcb2cd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/gallardo/textures/tire_baseColor_21.png"
-dest_files=["res://.godot/imported/tire_baseColor_21.png-1a581e18c1399ba18d280bafcffcb2cd.s3tc.ctex"]
+dest_files=["res://.godot/imported/tire_baseColor_21.png-1a581e18c1399ba18d280bafcffcb2cd.s3tc.ctex", "res://.godot/imported/tire_baseColor_21.png-1a581e18c1399ba18d280bafcffcb2cd.etc2.ctex"]
 
 [params]
 

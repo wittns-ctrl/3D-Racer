@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkimudxvswecq"
 path.s3tc="res://.godot/imported/box2_001.jpg-aa6b8256ff09ce0aeb0944db91c22245.s3tc.ctex"
+path.etc2="res://.godot/imported/box2_001.jpg-aa6b8256ff09ce0aeb0944db91c22245.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/box2_001.jpg"
-dest_files=["res://.godot/imported/box2_001.jpg-aa6b8256ff09ce0aeb0944db91c22245.s3tc.ctex"]
+dest_files=["res://.godot/imported/box2_001.jpg-aa6b8256ff09ce0aeb0944db91c22245.s3tc.ctex", "res://.godot/imported/box2_001.jpg-aa6b8256ff09ce0aeb0944db91c22245.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ru5q6dwkkimu"
 path.s3tc="res://.godot/imported/POLE_LINE_a.png-45fd316c653a4f7bee7521c75241fea5.s3tc.ctex"
+path.etc2="res://.godot/imported/POLE_LINE_a.png-45fd316c653a4f7bee7521c75241fea5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/POLE_LINE_a.png"
-dest_files=["res://.godot/imported/POLE_LINE_a.png-45fd316c653a4f7bee7521c75241fea5.s3tc.ctex"]
+dest_files=["res://.godot/imported/POLE_LINE_a.png-45fd316c653a4f7bee7521c75241fea5.s3tc.ctex", "res://.godot/imported/POLE_LINE_a.png-45fd316c653a4f7bee7521c75241fea5.etc2.ctex"]
 
 [params]
 

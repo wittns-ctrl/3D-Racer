@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://2ompp3ql2lt8"
 path.s3tc="res://.godot/imported/mon_sidehills_tga_004_12.jpg-57623dc948a3a22fd56feb80d4fb903f.s3tc.ctex"
+path.etc2="res://.godot/imported/mon_sidehills_tga_004_12.jpg-57623dc948a3a22fd56feb80d4fb903f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/monaco/textures/mon_sidehills_tga_004_12.jpg"
-dest_files=["res://.godot/imported/mon_sidehills_tga_004_12.jpg-57623dc948a3a22fd56feb80d4fb903f.s3tc.ctex"]
+dest_files=["res://.godot/imported/mon_sidehills_tga_004_12.jpg-57623dc948a3a22fd56feb80d4fb903f.s3tc.ctex", "res://.godot/imported/mon_sidehills_tga_004_12.jpg-57623dc948a3a22fd56feb80d4fb903f.etc2.ctex"]
 
 [params]
 

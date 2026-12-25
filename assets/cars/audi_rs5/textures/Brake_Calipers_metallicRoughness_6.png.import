@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3njyx0bdxe7q"
 path.s3tc="res://.godot/imported/Brake_Calipers_metallicRoughness_6.png-4482a0becaabf52d46f9a8d4888b23c7.s3tc.ctex"
+path.etc2="res://.godot/imported/Brake_Calipers_metallicRoughness_6.png-4482a0becaabf52d46f9a8d4888b23c7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/audi_rs5/textures/Brake_Calipers_metallicRoughness_6.png"
-dest_files=["res://.godot/imported/Brake_Calipers_metallicRoughness_6.png-4482a0becaabf52d46f9a8d4888b23c7.s3tc.ctex"]
+dest_files=["res://.godot/imported/Brake_Calipers_metallicRoughness_6.png-4482a0becaabf52d46f9a8d4888b23c7.s3tc.ctex", "res://.godot/imported/Brake_Calipers_metallicRoughness_6.png-4482a0becaabf52d46f9a8d4888b23c7.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c64h7f3rvfpgv"
 path.s3tc="res://.godot/imported/TireMaterial_normal_17.png-8872e1c8b8d4024711dacfd0267d4e6f.s3tc.ctex"
+path.etc2="res://.godot/imported/TireMaterial_normal_17.png-8872e1c8b8d4024711dacfd0267d4e6f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/corvette_c7/textures/TireMaterial_normal_17.png"
-dest_files=["res://.godot/imported/TireMaterial_normal_17.png-8872e1c8b8d4024711dacfd0267d4e6f.s3tc.ctex"]
+dest_files=["res://.godot/imported/TireMaterial_normal_17.png-8872e1c8b8d4024711dacfd0267d4e6f.s3tc.ctex", "res://.godot/imported/TireMaterial_normal_17.png-8872e1c8b8d4024711dacfd0267d4e6f.etc2.ctex"]
 
 [params]
 

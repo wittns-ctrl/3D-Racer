@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chhudb3v43grc"
 path.s3tc="res://.godot/imported/Image_8_41.png-59e11c4bdeb0ab3b79f4cd73e9b80c26.s3tc.ctex"
+path.etc2="res://.godot/imported/Image_8_41.png-59e11c4bdeb0ab3b79f4cd73e9b80c26.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/mustang_gt3/textures/Image_8_41.png"
-dest_files=["res://.godot/imported/Image_8_41.png-59e11c4bdeb0ab3b79f4cd73e9b80c26.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_8_41.png-59e11c4bdeb0ab3b79f4cd73e9b80c26.s3tc.ctex", "res://.godot/imported/Image_8_41.png-59e11c4bdeb0ab3b79f4cd73e9b80c26.etc2.ctex"]
 
 [params]
 

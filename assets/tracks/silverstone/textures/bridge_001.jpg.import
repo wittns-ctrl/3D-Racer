@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckiw0eupcb6i3"
 path.s3tc="res://.godot/imported/bridge_001.jpg-31ac9fd5ef5d71f4c5c210b6464263b2.s3tc.ctex"
+path.etc2="res://.godot/imported/bridge_001.jpg-31ac9fd5ef5d71f4c5c210b6464263b2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/silverstone/textures/bridge_001.jpg"
-dest_files=["res://.godot/imported/bridge_001.jpg-31ac9fd5ef5d71f4c5c210b6464263b2.s3tc.ctex"]
+dest_files=["res://.godot/imported/bridge_001.jpg-31ac9fd5ef5d71f4c5c210b6464263b2.s3tc.ctex", "res://.godot/imported/bridge_001.jpg-31ac9fd5ef5d71f4c5c210b6464263b2.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://sydw71vd126d"
 path.s3tc="res://.godot/imported/lMAT_Lights1_emissive_2.png-c72797d91f236456f199241eeff0653e.s3tc.ctex"
+path.etc2="res://.godot/imported/lMAT_Lights1_emissive_2.png-c72797d91f236456f199241eeff0653e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/lotus_emeya/textures/lMAT_Lights1_emissive_2.png"
-dest_files=["res://.godot/imported/lMAT_Lights1_emissive_2.png-c72797d91f236456f199241eeff0653e.s3tc.ctex"]
+dest_files=["res://.godot/imported/lMAT_Lights1_emissive_2.png-c72797d91f236456f199241eeff0653e.s3tc.ctex", "res://.godot/imported/lMAT_Lights1_emissive_2.png-c72797d91f236456f199241eeff0653e.etc2.ctex"]
 
 [params]
 

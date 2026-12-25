@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://da2h3jv61cbf1"
 path.s3tc="res://.godot/imported/YLLT.jpg-179ffdeb98c864337c844a6e74d0e256.s3tc.ctex"
+path.etc2="res://.godot/imported/YLLT.jpg-179ffdeb98c864337c844a6e74d0e256.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/YLLT.jpg"
-dest_files=["res://.godot/imported/YLLT.jpg-179ffdeb98c864337c844a6e74d0e256.s3tc.ctex"]
+dest_files=["res://.godot/imported/YLLT.jpg-179ffdeb98c864337c844a6e74d0e256.s3tc.ctex", "res://.godot/imported/YLLT.jpg-179ffdeb98c864337c844a6e74d0e256.etc2.ctex"]
 
 [params]
 

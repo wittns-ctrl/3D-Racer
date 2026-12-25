@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://78657qfujvsp"
 path.s3tc="res://.godot/imported/flag_fia.jpg-fc226fb9d3eed5260c851e6cf3e8f8dd.s3tc.ctex"
+path.etc2="res://.godot/imported/flag_fia.jpg-fc226fb9d3eed5260c851e6cf3e8f8dd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/suzuka/textures/flag_fia.jpg"
-dest_files=["res://.godot/imported/flag_fia.jpg-fc226fb9d3eed5260c851e6cf3e8f8dd.s3tc.ctex"]
+dest_files=["res://.godot/imported/flag_fia.jpg-fc226fb9d3eed5260c851e6cf3e8f8dd.s3tc.ctex", "res://.godot/imported/flag_fia.jpg-fc226fb9d3eed5260c851e6cf3e8f8dd.etc2.ctex"]
 
 [params]
 

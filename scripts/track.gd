@@ -50,6 +50,8 @@ extends Path3D
 
 const POST_SPACING: int = 2
 const GRASS_CHUNK: int = 12
+## Slices of road in one piece.
+const ROAD_CHUNK: int = 16
 const GRASS_CELL: float = 0.5
 ## Cross-section of a metal guard rail: (towards the road, height).
 const RAIL_PROFILE: Array[Vector2] = [
@@ -263,13 +265,15 @@ func _beside(slice: int, offset: float, height: float) -> Vector3:
 
 func _build_road() -> void:
 	var half := road_width / 2.0
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in _points.size():
-		_add_quad(tool, i, Vector2(-half, 0.0), Vector2(half, 0.0),
-				Vector2(-half, 0.0), Vector2(half, 0.0))
-	tool.generate_normals()
-	_add_mesh("Road", tool.commit(), road_material)
+	# In pieces, because a phone lights each piece with only 8 lamps.
+	for first in range(0, _points.size(), ROAD_CHUNK):
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(first, mini(first + ROAD_CHUNK, _points.size())):
+			_add_quad(tool, i, Vector2(-half, 0.0), Vector2(half, 0.0),
+					Vector2(-half, 0.0), Vector2(half, 0.0))
+		tool.generate_normals()
+		_add_mesh("Road", tool.commit(), road_material)
 	if road_material != null:
 		road_material.set_shader_parameter("half_width", half)
 		road_material.set_shader_parameter("start_line", start_line)

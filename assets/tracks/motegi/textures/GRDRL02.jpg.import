@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqjapdv6xn8dn"
 path.s3tc="res://.godot/imported/GRDRL02.jpg-d3d2e01cb75a4f67da0c6a65c113ebc4.s3tc.ctex"
+path.etc2="res://.godot/imported/GRDRL02.jpg-d3d2e01cb75a4f67da0c6a65c113ebc4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/GRDRL02.jpg"
-dest_files=["res://.godot/imported/GRDRL02.jpg-d3d2e01cb75a4f67da0c6a65c113ebc4.s3tc.ctex"]
+dest_files=["res://.godot/imported/GRDRL02.jpg-d3d2e01cb75a4f67da0c6a65c113ebc4.s3tc.ctex", "res://.godot/imported/GRDRL02.jpg-d3d2e01cb75a4f67da0c6a65c113ebc4.etc2.ctex"]
 
 [params]
 

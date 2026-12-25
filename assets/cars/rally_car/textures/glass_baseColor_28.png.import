@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci6fbq5d63v1"
 path.s3tc="res://.godot/imported/glass_baseColor_28.png-d324245a86c731aa4d85c2dad7fdd044.s3tc.ctex"
+path.etc2="res://.godot/imported/glass_baseColor_28.png-d324245a86c731aa4d85c2dad7fdd044.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cars/rally_car/textures/glass_baseColor_28.png"
-dest_files=["res://.godot/imported/glass_baseColor_28.png-d324245a86c731aa4d85c2dad7fdd044.s3tc.ctex"]
+dest_files=["res://.godot/imported/glass_baseColor_28.png-d324245a86c731aa4d85c2dad7fdd044.s3tc.ctex", "res://.godot/imported/glass_baseColor_28.png-d324245a86c731aa4d85c2dad7fdd044.etc2.ctex"]
 
 [params]
 

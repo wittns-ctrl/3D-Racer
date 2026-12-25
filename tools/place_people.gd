@@ -64,7 +64,7 @@ func _initialize() -> void:
 	_find_standing()
 	_plan.sitting = _thin(_plan.sitting, MOST_SITTING)
 	_plan.standing = _thin(_plan.standing, MOST_STANDING)
-	var path := "res://resources/tracks/people/%s.res" % TrackList.ROUTES[number].get_file().get_basename()
+	var path := "res://resources/tracks/people/%s.res" % TrackList.routes[number].get_file().get_basename()
 	ResourceSaver.save(_plan, path, ResourceSaver.FLAG_COMPRESS)
 	print("P %s: %d standing, %d sitting, %d walks" % [path, _plan.standing.size(), _plan.sitting.size(), _plan.walks.size()])
 	quit()

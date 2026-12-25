@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://qt4taw7v24ax"
 path.s3tc="res://.godot/imported/FENCE.png-a1ca7e16d55d0720f144ced7f028576c.s3tc.ctex"
+path.etc2="res://.godot/imported/FENCE.png-a1ca7e16d55d0720f144ced7f028576c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tracks/motegi/textures/FENCE.png"
-dest_files=["res://.godot/imported/FENCE.png-a1ca7e16d55d0720f144ced7f028576c.s3tc.ctex"]
+dest_files=["res://.godot/imported/FENCE.png-a1ca7e16d55d0720f144ced7f028576c.s3tc.ctex", "res://.godot/imported/FENCE.png-a1ca7e16d55d0720f144ced7f028576c.etc2.ctex"]
 
 [params]
 
