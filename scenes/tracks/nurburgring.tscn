@@ -10,8 +10,8 @@ script = ExtResource("script")
 road_width = 7.6
 start_line = 40.0
 speed_boost = 1.7
-rival_corner_grip = 13.0
-rival_braking = 6.0
+rival_corner_grip = 15.0
+rival_braking = 7.5
 fall_limit = -2.0
 
 [node name="Model" parent="." instance=ExtResource("model")]

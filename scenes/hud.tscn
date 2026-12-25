@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/speedometer.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/mini_map.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/nitro_bar.gd" id="nitro"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 18.0
@@ -114,6 +115,20 @@ offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("2")
+
+[node name="NitroBar" type="Control" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -76.0
+offset_right = 160.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("nitro")
 
 [node name="PlacePanel" type="PanelContainer" parent="."]
 offset_left = 16.0

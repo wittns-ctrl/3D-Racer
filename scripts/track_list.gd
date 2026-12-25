@@ -27,14 +27,14 @@ const NAMES: Array[String] = [
 ]
 
 ## Lap times in seconds for bronze, silver and gold. Gold is about as fast as the
-## quickest rival on Normal, who laps in 27.7, 83, 111, 135, 132 and 147 seconds.
+## quickest rival on Normal, who laps in 26.9, 78, 101, 125, 123 and 135 seconds.
 const MEDAL_TIMES: Array[Array] = [
-	[33.0, 29.5, 27.5],
-	[98.0, 88.0, 83.0],
-	[130.0, 117.0, 110.0],
-	[160.0, 143.0, 135.0],
-	[156.0, 140.0, 132.0],
-	[174.0, 156.0, 147.0],
+	[32.0, 29.0, 27.0],
+	[94.0, 85.0, 79.0],
+	[120.0, 108.0, 101.0],
+	[148.0, 134.0, 125.0],
+	[146.0, 131.0, 123.0],
+	[161.0, 145.0, 136.0],
 ]
 
 

@@ -8,6 +8,8 @@ extends VehicleBody3D
 @export var spec: CarSpec
 ## Use the car chosen in the main menu.
 @export var chosen_in_menu: bool = false
+## Drive like an arcade racer, with drifts and nitro. See arcade_handling.gd.
+@export var arcade: bool = true
 
 @export_group("Speed")
 ## Push from each of the two rear wheels, in newtons. Higher = faster acceleration.
@@ -81,6 +83,8 @@ var accelerate_input: float = 0.0
 var brake_input: float = 0.0
 var steer_input: float = 0.0
 var handbrake_input: bool = false
+## True only in the step when nitro was pressed.
+var nitro_input: bool = false
 
 ## Height of a wheel's mounting point above the middle of the wheel.
 const MOUNT_ABOVE_WHEEL: float = 0.2011
@@ -91,6 +95,9 @@ const USUAL_LENGTH: float = 4.67
 
 var _start_transform: Transform3D
 var _steering_top_speed: float
+
+## Empty for cars without arcade driving.
+var handling: ArcadeHandling
 
 @onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
 @onready var _rear_wheels: Array[VehicleWheel3D] = [$WheelRearLeft, $WheelRearRight]
@@ -113,6 +120,10 @@ func _ready() -> void:
 		fall_limit = track.fall_limit
 	add_to_group("restartable")
 	add_to_group("cars")
+	if arcade:
+		handling = $ArcadeHandling
+	else:
+		$ArcadeHandling.queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -125,6 +136,8 @@ func _physics_process(delta: float) -> void:
 	_read_controls(delta)
 	if has_finished:
 		_stop_after_finish()
+	if handling != null:
+		handling.update(delta)
 	_update_steering(delta)
 	_update_engine_and_brakes()
 	_update_grass()
@@ -187,6 +200,7 @@ func _read_controls(_delta: float) -> void:
 	# In Godot, a positive steering angle turns left.
 	steer_input = Input.get_axis("steer_right", "steer_left")
 	handbrake_input = Input.is_action_pressed("handbrake")
+	nitro_input = Input.is_action_just_pressed("nitro")
 
 
 ## Takes over the pedals after the finish. The driver can still steer.
@@ -261,16 +275,23 @@ func _place_car(new_transform: Transform3D) -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	steering = 0.0
+	if handling != null:
+		handling.stop_moves()
 	reset_physics_interpolation()
 
 
 func _update_steering(delta: float) -> void:
+	if handling != null:
+		steering = handling.get_steering()
+		return
 	var target := steer_input * get_max_steering_angle()
 	steering = move_toward(steering, target, deg_to_rad(steering_speed) * delta)
 
 
 ## How far the front wheels can turn at the current speed, in radians.
 func get_max_steering_angle() -> float:
+	if handling != null:
+		return handling.get_max_steering_angle()
 	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / _steering_top_speed, 0.0, 1.0)
 	# sqrt() makes the steering calm down early, at medium speed.
 	return deg_to_rad(lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio)))
@@ -289,6 +310,8 @@ func _update_engine_and_brakes() -> void:
 			braking = brake_strength * accelerate_input
 		else:
 			push = engine_power * accelerate_input * _power_left(speed, top_speed)
+			if handling != null:
+				push *= handling.get_engine_boost(speed)
 	elif brake_input > 0.0:
 		if speed > STOPPED_SPEED:
 			braking = brake_strength * brake_input
@@ -305,6 +328,9 @@ func _update_engine_and_brakes() -> void:
 	if held:
 		push = 0.0
 		handbrake = true
+	if handling != null and not held:
+		_update_arcade_wheels(push, braking)
+		return
 
 	for wheel in _front_wheels:
 		wheel.brake = braking
@@ -315,6 +341,24 @@ func _update_engine_and_brakes() -> void:
 		wheel.engine_force = 0.0 if handbrake else push
 		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
 		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
+
+
+## Even brakes and grip on all wheels, so braking never turns the car round. In a
+## drift the wheels only roll along, because ArcadeHandling moves the car.
+func _update_arcade_wheels(push: float, braking: float) -> void:
+	if handling.is_drifting or handling.is_leaving_drift():
+		braking = 0.0
+	elif handbrake_input:
+		braking = maxf(braking, handbrake_strength)
+		push = 0.0
+	var grip := handling.get_grip()
+	for wheel in _front_wheels:
+		wheel.brake = braking
+		wheel.wheel_friction_slip = front_grip * grip
+	for wheel in _rear_wheels:
+		wheel.engine_force = 0.0 if handling.is_drifting else push
+		wheel.brake = braking
+		wheel.wheel_friction_slip = rear_grip * grip
 
 
 ## Takes grip away from each wheel that is on the grass, and slows the car.

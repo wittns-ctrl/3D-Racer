@@ -27,6 +27,8 @@ enum View { CHASE, FAR, COCKPIT, BONNET, BUMPER }
 ## How much wider the view gets at top speed, which makes it feel faster. The
 ## driver's seat gets half of this. 0 = off.
 @export_range(0.0, 30.0, 1.0, "suffix:°") var speed_widening: float = 12.0
+## How much wider the view gets with nitro.
+@export_range(0.0, 30.0, 1.0, "suffix:°") var nitro_widening: float = 9.0
 
 @export_group("On the car")
 ## How wide the view is from the driver's seat.
@@ -87,7 +89,10 @@ func _process(delta: float) -> void:
 	var ratio := clampf(target.get_forward_speed() * 3.6 / target.top_speed, 0.0, 1.0)
 	var most := speed_widening * (0.5 if view == View.COCKPIT else 1.0)
 	var smoothing := 1.0 - exp(-WIDENING_SMOOTHING * delta)
-	_widening = lerpf(_widening, most * ratio * ratio, smoothing)
+	var wanted := most * ratio * ratio
+	if target.handling != null and target.handling.is_boosting():
+		wanted += nitro_widening * (0.5 if view == View.COCKPIT else 1.0)
+	_widening = lerpf(_widening, wanted, smoothing)
 	fov = _outside_fov if _is_looking_behind else _normal_fov + _widening
 
 

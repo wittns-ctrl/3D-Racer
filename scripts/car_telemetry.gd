@@ -36,7 +36,8 @@ var throttle_load: float = 0.0
 var speed: float = 0.0
 ## Turbo pressure. It is worked out for the sound only: it doesn't push the car.
 var turbo_boost: float = 0.0
-## The game has no nitro yet. Whatever adds it can switch this on and off.
+## True only in the step when the blow-off valve opens.
+var bov_trigger: bool = false
 var nitro_active: bool = false
 ## How hard the tyres drift or skid.
 var tire_slip: float = 0.0
@@ -56,6 +57,11 @@ func _physics_process(delta: float) -> void:
 	throttle_load = car.throttle
 	speed = clampf(absf(car.get_forward_speed()) * 3.6 / car.top_speed, 0.0, 1.0)
 	tire_slip = _tires.slide
+	nitro_active = false
+	if car.handling != null:
+		nitro_active = car.handling.is_boosting()
+		if car.handling.is_drifting:
+			tire_slip = maxf(tire_slip, car.handling.drift_amount)
 	surface = _find_surface()
 	_update_turbo(delta)
 	_update_enclosure(delta)
@@ -64,7 +70,9 @@ func _physics_process(delta: float) -> void:
 func _update_turbo(delta: float) -> void:
 	# Pressure needs both an open throttle and some revs.
 	var wanted := throttle_load * smoothstep(0.2, 0.7, rpm)
+	bov_trigger = false
 	if throttle_load < 0.2 and turbo_boost > blow_off_boost:
+		bov_trigger = true
 		blow_off.emit(turbo_boost)
 		turbo_boost = 0.0
 	turbo_boost = move_toward(turbo_boost, wanted, delta / spool_time)

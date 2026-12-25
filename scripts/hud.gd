@@ -35,6 +35,7 @@ const GO_TIME: float = 1.0
 @onready var _wrong_way: Control = $WrongWay
 @onready var _wrong_way_help: Label = $WrongWay/Rows/Help
 @onready var _map: MiniMap = $MiniMap
+@onready var _nitro_bar: NitroBar = $NitroBar
 
 var _gap_wait: float = 0.0
 var _medal: Progress.Medal = Progress.Medal.NONE
@@ -42,6 +43,7 @@ var _medal: Progress.Medal = Progress.Medal.NONE
 
 func _ready() -> void:
 	_speedometer.show_car(car)
+	_nitro_bar.handling = car.handling
 	_message.hide()
 	_wrong_way.hide()
 	# In a race the big clock counts from GO, so the lap needs its own line.

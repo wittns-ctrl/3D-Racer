@@ -26,6 +26,8 @@ extends Node3D
 ## How much wheelspin and the handbrake count, compared with a full slide.
 const WHEELSPIN_SLIDE: float = 0.4
 const LOCKED_SLIDE: float = 0.7
+## A sudden swing from left to right, or from right to left.
+const FLICK_SLIDE: float = 0.45
 ## Marks are made of pieces this long, in metres.
 const PIECE_LENGTH: float = 0.45
 ## A bigger gap than this means the car was moved, not driven.
@@ -111,6 +113,8 @@ func _get_slide(i: int) -> float:
 		amount = maxf(amount, LOCKED_SLIDE)
 	elif is_rear and not car.held and car.accelerate_input > 0.9 and speed > 0.3 and speed < 6.0:
 		amount = maxf(amount, WHEELSPIN_SLIDE)
+	if is_rear and car.handling != null:
+		amount = maxf(amount, car.handling.flick * FLICK_SLIDE)
 	return amount
 
 

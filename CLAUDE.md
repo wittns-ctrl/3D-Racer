@@ -48,6 +48,13 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
+- The driving is arcade-like, inspired by Asphalt 8 (the owner asked for this).
+  `arcade_handling.gd` (node ArcadeHandling in every car) does steering, grip, downforce,
+  drifts, nitro and levelling in the air; tune it in the Inspector. `car.gd` does the engine
+  and wheels. Drift: brake or handbrake while steering above 50 km/h. A tap keeps the speed,
+  holding the brake slows down. Drifts fill the nitro (Shift, RB).
+- Never set a moving car's `linear_velocity` or `angular_velocity` every step. That undoes the
+  suspension's push and the car sinks into the road. Use impulses, as `_change_speed()` does.
 - The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
 - Units: metres, kilograms, seconds. Speeds in the Inspector are km/h.
 - Physics engine: Jolt, with physics interpolation on. Move things in
@@ -87,9 +94,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   to a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
   are only for the sound.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
-  opponents have the same physics as the player. They follow `RacingLine`, which
+  opponents have the same physics as the player (but `can_drift` is off). They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  owner's best lap was 26.98 s; the opponents lap in 27.7, 28.5 and 29.7 s.
+  owner's best lap was 26.79 s; the opponents lap in 26.9, 27.6 and 28.4 s.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
 - In a race the HUD's big clock is the race time since GO. The lap time is below it.
@@ -100,8 +107,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
   marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
-  The rear tyres slide under 2 m/s in normal corners and 4 m/s or more in drifts. The front
-  tyres scrub at 3 m/s whenever the player holds the steering key, so they have a higher limit.
+  The rear tyres slide under 2 m/s in normal corners and 4 m/s or more in drifts. With the
+  arcade grip a sudden turn doesn't slide, so `ArcadeHandling.flick` adds the squeal.
   The owner wants squeal only in drifts, sudden turns and spins, not in normal corners.
 - `CarTelemetry` (in `main.tscn`) turns the player's car into numbers from 0 to 1: revs, load,
   speed, turbo, slip, surface, tunnel. `RaceAudio` uses them to turn the music down in loud

@@ -25,9 +25,12 @@ var _shown_speed: float = 0.0
 ## Faster cars get a dial with bigger numbers.
 func show_car(new_car: Car) -> void:
 	car = new_car
-	if car.top_speed > dial_max:
+	var fastest := car.top_speed
+	if car.handling != null:
+		fastest *= car.handling.nitro_speed[ArcadeHandling.Nitro.SHOCKWAVE]
+	if fastest > dial_max:
 		number_spacing = 40.0
-		dial_max = ceilf(car.top_speed * 1.1 / number_spacing) * number_spacing
+		dial_max = ceilf(fastest / number_spacing) * number_spacing
 
 
 func _process(delta: float) -> void:

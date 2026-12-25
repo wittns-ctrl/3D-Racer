@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_top.wav" id="s3"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_coast.wav" id="s4"]
 [ext_resource type="Script" path="res://scripts/crash_sound.gd" id="c"]
+[ext_resource type="Script" path="res://scripts/arcade_handling.gd" id="arcade"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_1.wav" id="c0"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_2.wav" id="c1"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_real.wav" id="c2"]
@@ -211,3 +212,7 @@ effects = NodePath("../TireEffects")
 [node name="Squeal" type="AudioStreamPlayer" parent="TireSound"]
 stream = ExtResource("squeal")
 bus = &"Effects"
+
+[node name="ArcadeHandling" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("arcade")
+car = NodePath("..")

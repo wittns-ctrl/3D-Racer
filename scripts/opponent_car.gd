@@ -1,7 +1,7 @@
 class_name OpponentCar
 extends Car
-## A car driven by the computer. It has the same engine, brakes and grip as the
-## player's car. It follows the racing line, brakes for corners, and steers
+## A car driven by the computer. It has the same engine, brakes, grip and nitro as
+## the player's car, but doesn't drift. It follows the racing line, brakes for corners, and steers
 ## round other cars.
 
 @export_group("Opponent")
@@ -16,6 +16,8 @@ extends Car
 @export_range(2.0, 30.0, 0.5, "suffix:m/s²") var corner_grip: float = 19.0
 ## How hard this driver expects to brake. Lower = brakes earlier.
 @export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 9.0
+## Seconds between boosts. The player gets nitro from drifts instead.
+@export_range(2.0, 60.0, 0.5, "suffix:s") var nitro_pause: float = 9.0
 
 const WHEELBASE: float = 2.75
 const CAR_LENGTH: float = 4.7
@@ -44,6 +46,8 @@ var _dodge: float = 0.0
 var _stuck_time: float = 0.0
 var _reverse_left: float = 0.0
 var _times_stuck: int = 0
+## Counts down to the next boost.
+var _nitro_wait: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -81,6 +85,7 @@ func _get_ready() -> void:
 	_stuck_time = 0.0
 	_reverse_left = 0.0
 	_times_stuck = 0
+	_nitro_wait = nitro_pause * randf_range(0.3, 0.8)
 	var along := track.get_along(global_position)
 	_dodge = track.get_side_offset(global_position, along) - _line.get_offset(along)
 
@@ -90,11 +95,12 @@ func _plan_speeds() -> void:
 	var count := _line.bends.size()
 	var real_pace := pace + GameSettings.PACE_CHANGE[GameSettings.difficulty]
 	_speeds.resize(count)
+	var fastest := top_speed / 3.6 * handling.nitro_speed[ArcadeHandling.Nitro.NORMAL]
 	for i in count:
 		var corner_speed := sqrt(corner_grip / maxf(_line.bends[i], 0.0001))
 		# Any faster over a hilltop, and the car would take off.
 		var crest_speed := sqrt(CREST_GRIP / maxf(_line.crests[i], 0.0001))
-		_speeds[i] = minf(minf(corner_speed, crest_speed), top_speed / 3.6) * real_pace
+		_speeds[i] = minf(minf(corner_speed, crest_speed), fastest) * real_pace
 	# Go backwards from each corner. Twice, because the track is a loop.
 	for n in range(count * 2 - 1, -1, -1):
 		var next := _speeds[(n + 1) % count]
@@ -107,6 +113,7 @@ func _read_controls(delta: float) -> void:
 	brake_input = 0.0
 	steer_input = 0.0
 	handbrake_input = not _racing
+	nitro_input = false
 	if not _racing:
 		_wait_for_start(delta)
 		return
@@ -126,10 +133,20 @@ func _read_controls(delta: float) -> void:
 		accelerate_input = clampf((wanted_speed - speed) / 1.5, 0.0, 1.0)
 	elif speed > wanted_speed + 0.5:
 		brake_input = clampf((speed - wanted_speed) / 3.0, 0.0, 1.0)
+	_use_nitro(wanted_speed - speed, delta)
 	# Holding the brake when stopped would make the car reverse.
 	if brake_input > 0.0 and speed < STOPPED_SPEED * 2.0:
 		brake_input = 0.0
 		handbrake_input = true
+
+
+## Boosts on straights, where there is speed to gain.
+func _use_nitro(speed_to_gain: float, delta: float) -> void:
+	_nitro_wait -= delta
+	if _nitro_wait <= 0.0 and speed_to_gain > 6.0 and absf(steer_input) < 0.4:
+		_nitro_wait = nitro_pause
+		handling.nitro = 1.0
+		nitro_input = true
 
 
 func _wait_for_start(delta: float) -> void:
