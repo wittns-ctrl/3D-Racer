@@ -32,7 +32,7 @@ script = ExtResource("menu")
 [node name="Track" parent="." instance=ExtResource("circuit")]
 
 [node name="Car" parent="." instance=ExtResource("car")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.05, -96)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -96)
 
 [node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(0.819, 0, 0.574, 0, 1, 0, -0.574, 0, 0.819, -1.5, 0.75, -96)

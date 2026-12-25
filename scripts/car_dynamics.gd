@@ -82,6 +82,8 @@ const GRAVITY: float = 9.8
 const SLOWEST: float = 3.0
 ## Bump stops are this many times stiffer than the springs.
 const BUMP_STOP: float = 4.0
+## The furthest a wheel you see moves up into the car, in metres.
+const MOST_SEEN_LIFT: float = 0.25
 ## The most one wheel can carry, compared with the weight of the car.
 const MOST_LOAD: float = 1.6
 
@@ -273,7 +275,12 @@ func update(delta: float) -> void:
 	acceleration = to_body * total / mass / delta
 	car.apply_central_impulse(total)
 	car.apply_torque_impulse(total_torque)
-	_move_wheels(delta)
+	# Where the car will be at the end of this step.
+	var next := Transform3D(basis, com + velocity * delta - basis * _middle)
+	if turning.length() > 0.001:
+		next.basis = basis.rotated(turning.normalized(), turning.length() * delta)
+		next.origin = com + velocity * delta - next.basis * _middle
+	_move_wheels(delta, next)
 
 
 ## Springs, dampers, roll bars and bump stops: the push of the ground on each tyre.
@@ -329,10 +336,10 @@ func _feel_surface(wheel: CarWheel) -> void:
 
 
 ## Shows the wheels where the suspension holds them.
-func _move_wheels(delta: float) -> void:
+func _move_wheels(delta: float, next: Transform3D) -> void:
 	for wheel in car.wheels:
 		var droop := _droop[0 if wheel.is_front else 1]
-		var height := clampf(wheel.lift, -droop, bump_travel * 1.3)
+		var height := clampf(wheel.find_seen_lift(car, next), -droop, MOST_SEEN_LIFT)
 		# A wheel in the air drops down in a moment, not at once.
 		var now := wheel.position.y - wheel.home.y
 		wheel.position.y = wheel.home.y + (height if height > now else move_toward(now, height, delta * 2.0))

@@ -209,6 +209,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Never move a frozen body far in one step: the physics sweeps it there and it throws cars
   away at 500 m/s. Unfreeze it, move it, call `force_update_transform()`, freeze it again.
 - Cars are also on physics layer 2, for the traffic's look ahead, and on render layer 2.
+- The wheels you see follow the real road (`CarWheel.find_seen_lift`), because the soft tyres of
+  the physics feel bumps later. A car's wheel radius in its `CarSpec` must match its model, or
+  the wheels hover or sink. `car_shadow.gdshader` skips upright surfaces: a black tyre bottom
+  looks sunk into the road.
 - The dark patch under a car is `car_shadow.gdshader`, not a Decal: a Decal can't hide what
   the road reflects. Sun shadows are soft-edged (a sun with a size) only on High, because
   with fewer samples they show a grid of dots.

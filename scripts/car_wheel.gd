@@ -115,6 +115,20 @@ func find_ground(car: RigidBody3D, droop: float, smoothing: float, biggest_step:
 	surface = Surface.AIR
 
 
+## How far the wheel you see has to move up to stand on the road, when the car is at this
+## place. The soft tyre above feels bumps later, so with lift alone the wheel would sink in.
+func find_seen_lift(car: RigidBody3D, place: Transform3D) -> float:
+	if not _touches:
+		return lift
+	var start := place * (home + Vector3.UP * ROOM_ABOVE)
+	var ray := PhysicsRayQueryParameters3D.create(
+			start, start - place.basis.y * (ROOM_ABOVE * 2.0 + wheel_radius), 0xffffffff, [car.get_rid()])
+	var hit := car.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or hit.collider is RigidBody3D or absf(hit.normal.dot(place.basis.y)) < 0.5:
+		return lift
+	return maxf(lift, wheel_radius + ROOM_ABOVE - start.distance_to(hit.position))
+
+
 func stop() -> void:
 	steering = 0.0
 	spin_speed = 0.0
