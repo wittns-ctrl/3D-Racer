@@ -33,7 +33,12 @@ class WheelVisual:
 	var mount_height: float
 	var spinning: Node3D
 	var caliper: Node3D
+	## False until the physics has worked out where the wheel is.
+	var is_measured: bool = false
 
+
+## A parked car sinks this far into its suspension, in metres.
+const SITS_LOWER: float = 0.036
 
 var _wheels: Array[WheelVisual] = []
 
@@ -137,5 +142,10 @@ func _follow_wheels() -> void:
 func _get_true_suspension_length(wheel: WheelVisual) -> float:
 	var reported := wheel.mount_height - wheel.physics.position.y
 	var radius := wheel.physics.wheel_radius
+	if not wheel.is_measured:
+		if is_zero_approx(reported):
+			# The car has only just appeared, so show the wheels standing on the road.
+			return wheel.mount_height - radius - SITS_LOWER
+		wheel.is_measured = true
 	var reach := wheel.physics.wheel_rest_length + radius
 	return (reported + radius) * (reach + radius) / reach - 2.0 * radius

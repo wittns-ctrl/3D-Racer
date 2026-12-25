@@ -20,6 +20,9 @@ const NAMES: Array[String] = [
 	"Challenger SRT", "Lotus Emeya", "AMG GT3", "Mustang GT3",
 ]
 
+## Stars needed to drive each car, in the same order. See progress.gd.
+const STARS_NEEDED: Array[int] = [0, 16, 0, 0, 2, 4, 7, 10, 13]
+
 ## The lowest and highest value among all cars, for the bars in the menu.
 const SPEED_RANGE := Vector2(126.0, 130.0)
 const POWER_RANGE := Vector2(4000.0, 4500.0)

@@ -81,6 +81,14 @@ static func pick_rivals() -> void:
 	_rivals.shuffle()
 
 
+static func get_rivals() -> Array[int]:
+	return _rivals.slice(0, 3)
+
+
+static func set_rivals(rivals: Array[int]) -> void:
+	_rivals = rivals.duplicate()
+
+
 static func get_rival_car(number: int) -> int:
 	if _rivals.is_empty() or car in _rivals.slice(0, 3):
 		pick_rivals()

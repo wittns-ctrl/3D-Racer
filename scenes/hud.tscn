@@ -83,6 +83,10 @@ label_settings = SubResource("small")
 text = "Best  -:--.---"
 label_settings = SubResource("best")
 
+[node name="Goal" type="Label" parent="LapPanel/Rows"]
+text = "Gold  0:00.000"
+label_settings = SubResource("small")
+
 [node name="Message" type="Label" parent="."]
 anchors_preset = 10
 anchor_right = 1.0

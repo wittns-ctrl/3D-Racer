@@ -10,6 +10,8 @@ extends Node3D
 const WEAKEST_BAR: float = 0.3
 const CAR_SCENE: PackedScene = preload("res://scenes/car.tscn")
 
+enum Page { HOME, CAR, TRACK, RACE, CHAMPIONSHIP }
+
 var _time: float = 0.0
 var _start_angle: float
 
@@ -18,12 +20,17 @@ var _start_angle: float
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _home: Control = $Ui/Home
 @onready var _race_button: Button = $Ui/Home/Rows/Race
+@onready var _stars: Label = $Ui/Home/Rows/Stars
+@onready var _championship_button: Button = $Ui/Home/Rows/Championship
 @onready var _settings_button: Button = $Ui/Home/Rows/Settings
 @onready var _controls_button: Button = $Ui/Home/Rows/Controls
 @onready var _quit_button: Button = $Ui/Home/Rows/Quit
 
 @onready var _car_page: Control = $Ui/CarPage
 @onready var _car_choice: ChoiceButton = $Ui/CarPage/Rows/Car
+@onready var _car_step: Label = $Ui/CarPage/Rows/Step
+@onready var _lock: Label = $Ui/CarPage/Rows/Lock
+@onready var _car_next: Button = $Ui/CarPage/Rows/Next
 @onready var _speed_bar: ProgressBar = $Ui/CarPage/Rows/Bars/Speed
 @onready var _power_bar: ProgressBar = $Ui/CarPage/Rows/Bars/Power
 @onready var _grip_bar: ProgressBar = $Ui/CarPage/Rows/Bars/Grip
@@ -34,60 +41,181 @@ var _start_angle: float
 @onready var _map: TrackPreview = $Ui/TrackPage/Rows/Map
 @onready var _facts: Label = $Ui/TrackPage/Rows/Facts
 
+@onready var _medal: Label = $Ui/TrackPage/Rows/Medal
+@onready var _goals: Label = $Ui/TrackPage/Rows/Goals
+
 @onready var _race_page: Control = $Ui/RacePage
 @onready var _summary: Label = $Ui/RacePage/Rows/Summary
 @onready var _laps: ChoiceButton = $Ui/RacePage/Rows/Laps
 @onready var _difficulty: ChoiceButton = $Ui/RacePage/Rows/Difficulty
 @onready var _start_button: Button = $Ui/RacePage/Rows/Start
 
-## The screens on the way to a race, in order, and the button chosen first on each.
-@onready var _pages: Array[Control] = [_home, _car_page, _track_page, _race_page]
+@onready var _cup_page: Control = $Ui/ChampionshipPage
+@onready var _cup_step: Label = $Ui/ChampionshipPage/Rows/Step
+@onready var _cup_summary: Label = $Ui/ChampionshipPage/Rows/Summary
+@onready var _cup_table: GridContainer = $Ui/ChampionshipPage/Rows/Table
+@onready var _cup_laps: ChoiceButton = $Ui/ChampionshipPage/Rows/Laps
+@onready var _cup_difficulty: ChoiceButton = $Ui/ChampionshipPage/Rows/Difficulty
+@onready var _cup_start: Button = $Ui/ChampionshipPage/Rows/Start
+@onready var _cup_new: Button = $Ui/ChampionshipPage/Rows/New
+
+## The menu's screens, and the button chosen first on each.
+@onready var _pages: Array[Control] = [_home, _car_page, _track_page, _race_page, _cup_page]
 @onready var _first_buttons: Array[Button] = [
-	_race_button, _car_choice, _track_choice, _start_button]
-var _page: int = 0
+	_race_button, _car_choice, _track_choice, _start_button, _cup_start]
+var _page: Page = Page.HOME
+## True on the way to a championship, and false on the way to a single race.
+var _wants_championship: bool = false
+## The car on screen. It may be locked, so it isn't always the chosen one.
+var _shown_car: int = 0
+var _is_loading: bool = false
 
 
 func _ready() -> void:
 	_start_angle = _camera_pivot.rotation.y
 
 	_car_choice.choices = PackedStringArray(CarList.NAMES)
-	_car_choice.show_choice(GameSettings.car)
+	Championship.is_racing = false
+	if Championship.is_complete():
+		# The game was closed before the final table.
+		Championship.end()
+	if not Progress.is_unlocked(GameSettings.car):
+		GameSettings.car = 0
+	_shown_car = GameSettings.car
+	_car_choice.show_choice(_shown_car)
 	_car_choice.chosen.connect(_on_car_chosen)
-	_show_car()
+	_show_car(_shown_car)
 	_track_choice.choices = PackedStringArray(TrackList.NAMES)
 	_track_choice.show_choice(GameSettings.track)
 	_track_choice.chosen.connect(_on_track_chosen)
 	_show_track()
-	_laps.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
-	_difficulty.show_choice(GameSettings.difficulty)
-	_laps.chosen.connect(_on_laps_chosen)
-	_difficulty.chosen.connect(_on_difficulty_chosen)
+	for choice: ChoiceButton in [_laps, _cup_laps]:
+		choice.chosen.connect(_on_laps_chosen)
+	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
+		choice.chosen.connect(_on_difficulty_chosen)
+	_stars.text = "%d of %d stars" % [Progress.get_stars(), Progress.get_most_stars()]
 
-	_race_button.pressed.connect(_show_page.bind(1))
+	_race_button.pressed.connect(_choose_single_race)
+	_championship_button.pressed.connect(_choose_championship)
 	_settings_button.pressed.connect(_open.bind($SettingsScreen, _settings_button))
 	_controls_button.pressed.connect(_open.bind($ControlsScreen, _controls_button))
 	_quit_button.pressed.connect(_quit)
 	for number in range(1, _pages.size()):
-		(_pages[number].get_node("Rows/Back") as Button).pressed.connect(_show_page.bind(number - 1))
-	(_car_page.get_node("Rows/Next") as Button).pressed.connect(_show_page.bind(2))
-	(_track_page.get_node("Rows/Next") as Button).pressed.connect(_show_page.bind(3))
+		(_pages[number].get_node("Rows/Back") as Button).pressed.connect(_go_back)
+	_car_next.pressed.connect(_leave_car_page)
+	(_track_page.get_node("Rows/Next") as Button).pressed.connect(_show_page.bind(Page.RACE))
 	_start_button.pressed.connect(_start_race)
+	_cup_start.pressed.connect(_start_championship)
+	_cup_new.pressed.connect(_restart_championship)
 	_race_button.grab_focus()
 
 
 ## Esc, or B on a gamepad, goes back one screen.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and _page > 0 and not _start_button.disabled:
-		_show_page(_page - 1)
+	if event.is_action_pressed("ui_cancel") and _page != Page.HOME and not _is_loading:
+		_go_back()
 		get_viewport().set_input_as_handled()
 
 
-func _show_page(number: int) -> void:
-	_page = number
+func _choose_single_race() -> void:
+	_wants_championship = false
+	_show_page(Page.CAR)
+
+
+func _choose_championship() -> void:
+	_wants_championship = true
+	if Championship.is_in_progress():
+		# The car stays the same for the whole championship.
+		_show_car(Championship.get_car())
+		_show_page(Page.CHAMPIONSHIP)
+	else:
+		_show_page(Page.CAR)
+
+
+func _leave_car_page() -> void:
+	_show_page(Page.CHAMPIONSHIP if _wants_championship else Page.TRACK)
+
+
+func _go_back() -> void:
+	match _page:
+		Page.CAR:
+			_show_page(Page.HOME)
+		Page.TRACK:
+			_show_page(Page.CAR)
+		Page.RACE:
+			_show_page(Page.TRACK)
+		Page.CHAMPIONSHIP:
+			_show_page(Page.HOME if Championship.is_in_progress() else Page.CAR)
+
+
+func _show_page(page: Page) -> void:
+	var came_from := _page
+	_page = page
 	for i in _pages.size():
-		_pages[i].visible = i == number
+		_pages[i].visible = i == page
+	if page == Page.HOME and _shown_car != GameSettings.car:
+		# A locked car, or the championship's car, was on screen.
+		_show_car(GameSettings.car)
+	_car_step.text = "Step 1 of 2" if _wants_championship else "Step 1 of 3"
 	_summary.text = "%s\n%s" % [CarList.NAMES[GameSettings.car], TrackList.NAMES[GameSettings.track]]
-	_first_buttons[number].grab_focus()
+	for choice: ChoiceButton in [_laps, _cup_laps]:
+		choice.show_choice(GameSettings.LAP_CHOICES.find(GameSettings.laps))
+	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
+		choice.show_choice(GameSettings.difficulty)
+	if page == Page.CHAMPIONSHIP:
+		_show_championship()
+	if page == Page.HOME and came_from != Page.HOME and _wants_championship:
+		_championship_button.grab_focus()
+	else:
+		_first_buttons[page].grab_focus()
+
+
+## Either the choices for a new championship, or how the current one is going.
+func _show_championship() -> void:
+	var goes_on := Championship.is_in_progress()
+	var number := Championship.results.size()
+	_cup_step.visible = not goes_on
+	_cup_laps.visible = not goes_on
+	_cup_difficulty.visible = not goes_on
+	_cup_table.visible = goes_on
+	_cup_new.visible = goes_on
+	_cup_new.text = "Start again"
+	_cup_start.text = "Continue" if goes_on else "Start"
+	if not goes_on:
+		_cup_summary.text = "One race on all %d tracks.\nPoints: %s" % [
+				TrackList.PATHS.size(), ", ".join(PackedStringArray(Championship.POINTS.map(str)))]
+		return
+	_cup_summary.text = "Race %d of %d: %s" % [
+			number + 1, TrackList.PATHS.size(), TrackList.NAMES[number]]
+	for old in _cup_table.get_children():
+		old.free()
+	var table := Championship.get_table()
+	for i in table.size():
+		for text: String in [TextFormat.place(i + 1), Championship.get_driver_name(table[i]),
+				"%d points" % Championship.get_points(table[i])]:
+			var label := Label.new()
+			label.text = text
+			label.add_theme_font_size_override("font_size", 20)
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if table[i] == Championship.PLAYER:
+				label.modulate = Progress.MEDAL_COLORS[Progress.Medal.GOLD]
+			_cup_table.add_child(label)
+
+
+func _start_championship() -> void:
+	if not Championship.is_in_progress():
+		Championship.begin()
+	Championship.prepare_next_race()
+	_open_race(_cup_start)
+
+
+## Asks once more, because the points so far will be lost.
+func _restart_championship() -> void:
+	if _cup_new.text == "Start again":
+		_cup_new.text = "Lose all points?"
+		return
+	Championship.end()
+	_show_page(Page.CAR)
 
 
 func _physics_process(delta: float) -> void:
@@ -105,17 +233,24 @@ func _open(screen: CanvasLayer, button: Button) -> void:
 	button.grab_focus()
 
 
-## Parks the chosen car at the start line.
-func _show_car() -> void:
+## Parks a car at the start line.
+func _show_car(index: int) -> void:
+	_shown_car = index
+	_car_choice.show_choice(index)
 	_car.free()
 	_car = CAR_SCENE.instantiate()
-	_car.spec = CarList.get_car(GameSettings.car)
+	_car.spec = CarList.get_car(index)
 	_car.transform = _car_place
 	add_child(_car)
 	# The car is only here to be looked at: no driving and no engine sound.
 	_car.set_physics_process(false)
 	_car.get_node("EngineSound").queue_free()
 	_show_bars(_car.spec)
+	var is_unlocked := Progress.is_unlocked(index)
+	_car_next.disabled = not is_unlocked
+	# The line stays when it is empty, so the buttons don't move under the mouse.
+	_lock.text = "" if is_unlocked else "Locked: you have %d of %d stars" % [
+			Progress.get_stars(), CarList.STARS_NEEDED[index]]
 
 
 ## The bars compare the cars with each other, so the weakest isn't empty.
@@ -139,12 +274,21 @@ func _show_track() -> void:
 	var best := LapTimer.read_best(GameSettings.track, length)
 	_facts.text = "%.1f km      Best lap  %s" % [
 			length / 1000.0, TextFormat.time(best) if best > 0.0 else "none yet"]
+	var medal := Progress.get_medal_for(GameSettings.track, best)
+	_medal.text = "Your medal: %s" % Progress.MEDAL_NAMES[medal] if medal > 0 else "No medal yet"
+	_medal.add_theme_color_override("font_color", Progress.MEDAL_COLORS[medal])
+	var goals := PackedStringArray()
+	for each: Progress.Medal in [Progress.Medal.BRONZE, Progress.Medal.SILVER, Progress.Medal.GOLD]:
+		goals.append("%s %s" % [Progress.MEDAL_NAMES[each],
+				TextFormat.short_time(Progress.get_medal_time(GameSettings.track, each))])
+	_goals.text = "   ".join(goals)
 
 
 func _on_car_chosen(index: int) -> void:
-	GameSettings.car = index
-	GameSettings.save()
-	_show_car()
+	_show_car(index)
+	if Progress.is_unlocked(index):
+		GameSettings.car = index
+		GameSettings.save()
 
 
 func _on_track_chosen(index: int) -> void:
@@ -164,9 +308,15 @@ func _on_difficulty_chosen(index: int) -> void:
 
 
 func _start_race() -> void:
-	_start_button.text = "Loading..."
-	_start_button.disabled = true
+	Championship.is_racing = false
 	GameSettings.pick_rivals()
+	_open_race(_start_button)
+
+
+func _open_race(button: Button) -> void:
+	_is_loading = true
+	button.text = "Loading..."
+	button.disabled = true
 	# Let the new text appear before the game is busy loading.
 	await get_tree().process_frame
 	await get_tree().process_frame

@@ -9,6 +9,12 @@ static func time(seconds: float) -> String:
 		thousandths / 60000, thousandths / 1000 % 60, thousandths % 1000]
 
 
+## Turns 87.5 into "1:27.5".
+static func short_time(seconds: float) -> String:
+	var tenths := roundi(seconds * 10.0)
+	return "%d:%02d.%d" % [tenths / 600, tenths / 10 % 60, tenths % 10]
+
+
 ## Turns 1 into "1st", 2 into "2nd" and so on.
 static func place(number: int) -> String:
 	var ending := "th"

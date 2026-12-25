@@ -22,6 +22,7 @@ const GO_TIME: float = 1.0
 @onready var _current_label: Label = $LapPanel/Rows/Current
 @onready var _this_lap_label: Label = $LapPanel/Rows/ThisLap
 @onready var _last_label: Label = $LapPanel/Rows/Last
+@onready var _goal_label: Label = $LapPanel/Rows/Goal
 @onready var _best_label: Label = $LapPanel/Rows/Best
 @onready var _message: Label = $Message
 @onready var _message_timer: Timer = $MessageTimer
@@ -36,6 +37,7 @@ const GO_TIME: float = 1.0
 @onready var _map: MiniMap = $MiniMap
 
 var _gap_wait: float = 0.0
+var _medal: Progress.Medal = Progress.Medal.NONE
 
 
 func _ready() -> void:
@@ -51,8 +53,11 @@ func _ready() -> void:
 	_countdown.visible = race != null
 	_place_panel.visible = race != null
 	_map.visible = race != null
+	_goal_label.visible = race != null
 	if race != null:
 		_map.show_track(race.track, race.player)
+		_medal = Progress.get_medal(GameSettings.track)
+		_show_goal()
 
 
 func _process(delta: float) -> void:
@@ -114,8 +119,24 @@ func _format_gap(seconds: float) -> String:
 
 func _on_lap_finished(lap_time: float, is_best: bool) -> void:
 	_message.text = ("Best lap!  %s" if is_best else "Lap time  %s") % TextFormat.time(lap_time)
+	if race != null:
+		var medal := Progress.get_medal_for(GameSettings.track, lap_time)
+		if medal > _medal:
+			_medal = medal
+			_message.text = "%s medal!  %s" % [Progress.MEDAL_NAMES[medal], TextFormat.time(lap_time)]
+			_show_goal()
 	_message.show()
 	_message_timer.start(MESSAGE_TIME)
+
+
+## The next medal to aim for, and its lap time.
+func _show_goal() -> void:
+	if _medal == Progress.Medal.GOLD:
+		_goal_label.text = "Gold medal won"
+		return
+	var next := _medal + 1 as Progress.Medal
+	_goal_label.text = "%s  %s" % [
+			Progress.MEDAL_NAMES[next], TextFormat.time(Progress.get_medal_time(GameSettings.track, next))]
 
 
 func _format_optional(seconds: float) -> String:

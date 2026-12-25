@@ -47,6 +47,14 @@ theme_override_constants/h_separation = 36
 theme_override_constants/v_separation = 8
 columns = 3
 
+[node name="News" type="Label" parent="Centre/Panel/Rows"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1 star"
+horizontal_alignment = 1
+
 [node name="Again" type="Button" parent="Centre/Panel/Rows"]
 theme_type_variation = &"MainButton"
 custom_minimum_size = Vector2(280, 54)

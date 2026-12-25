@@ -9,6 +9,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   with countdown, places, laps, results and a map, a main menu, and the first
   test area.
 - Done: nine cars, six tracks and five camera views.
+- Done: settings, controls, a championship, medals and cars to unlock.
 - Later, only when asked: more tracks and cars.
 
 ## Rules
@@ -93,12 +94,19 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Godot's own `ui_accept` and `ui_cancel` have no gamepad buttons, so the Input Map adds
   A and B to them for the menus.
 - Low and Medium limit the 3D view to 720 lines, so fullscreen stays fast.
-- The menu has four pages: home, car, track and race. `main_menu.gd` shows one at a time.
+- The menu has five pages: home, car, track, race and championship. `main_menu.gd` shows one at a time.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
   marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
   Normal cornering slides under 1 m/s; real slides are 3 m/s or more.
 - `MenuSounds` is an autoload that gives every button a sound.
+- `Progress` counts stars: medals (from the saved best laps and `TrackList.MEDAL_TIMES`),
+  first wins and the championship. `CarList.STARS_NEEDED` says how many unlock each car.
+  Rivals may drive locked cars.
+- `Championship` holds and saves the six-race championship. `results_screen.gd` records each
+  race and leads to the next one.
+- A new track also needs medal times. Tests can run faster than real time with
+  `--headless --fixed-fps 60`.
 - Side offsets on the track are positive to the right.
 - Every car is in the `cars` group.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets

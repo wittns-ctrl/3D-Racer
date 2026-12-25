@@ -26,6 +26,17 @@ const NAMES: Array[String] = [
 	"Home Circuit", "Monaco Coast", "Nürburgring GP", "Suzuka", "Silverstone", "Spa 1992",
 ]
 
+## Lap times in seconds for bronze, silver and gold. Gold is about as fast as the
+## quickest rival on Normal, who laps in 27.7, 83, 111, 135, 132 and 147 seconds.
+const MEDAL_TIMES: Array[Array] = [
+	[33.0, 29.5, 27.5],
+	[98.0, 88.0, 83.0],
+	[130.0, 117.0, 110.0],
+	[160.0, 143.0, 135.0],
+	[156.0, 140.0, 132.0],
+	[174.0, 156.0, 147.0],
+]
+
 
 static func get_route(index: int) -> Curve3D:
 	return load(ROUTES[index]) as Curve3D

@@ -68,12 +68,25 @@ text = "Racing Game"
 label_settings = SubResource("title")
 horizontal_alignment = 1
 
+[node name="Stars" type="Label" parent="Ui/Home/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "0 stars"
+horizontal_alignment = 1
+
 [node name="Race" type="Button" parent="Ui/Home/Rows"]
 custom_minimum_size = Vector2(350, 56)
 layout_mode = 2
 theme_type_variation = &"MainButton"
 theme_override_font_sizes/font_size = 24
-text = "Race"
+text = "Single race"
+
+[node name="Championship" type="Button" parent="Ui/Home/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Championship"
 
 [node name="Settings" type="Button" parent="Ui/Home/Rows"]
 custom_minimum_size = Vector2(350, 56)
@@ -127,6 +140,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 script = ExtResource("choice")
 text = "Car"
+
+[node name="Lock" type="Label" parent="Ui/CarPage/Rows"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
 
 [node name="Bars" type="GridContainer" parent="Ui/CarPage/Rows"]
 layout_mode = 2
@@ -258,6 +279,20 @@ theme_override_font_sizes/font_size = 20
 text = "Length"
 horizontal_alignment = 1
 
+[node name="Medal" type="Label" parent="Ui/TrackPage/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "Medal"
+horizontal_alignment = 1
+
+[node name="Goals" type="Label" parent="Ui/TrackPage/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "Goals"
+horizontal_alignment = 1
+
 [node name="Next" type="Button" parent="Ui/TrackPage/Rows"]
 custom_minimum_size = Vector2(350, 56)
 layout_mode = 2
@@ -332,6 +367,84 @@ theme_override_font_sizes/font_size = 24
 text = "Start race"
 
 [node name="Back" type="Button" parent="Ui/RacePage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="ChampionshipPage" type="PanelContainer" parent="Ui"]
+visible = false
+custom_minimum_size = Vector2(430, 0)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 60.0
+offset_right = 490.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Ui/ChampionshipPage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Step" type="Label" parent="Ui/ChampionshipPage/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "Step 2 of 2"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Ui/ChampionshipPage/Rows"]
+layout_mode = 2
+text = "Championship"
+label_settings = SubResource("page_title")
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Ui/ChampionshipPage/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "Car"
+horizontal_alignment = 1
+
+[node name="Table" type="GridContainer" parent="Ui/ChampionshipPage/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="Laps" type="Button" parent="Ui/ChampionshipPage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Laps"
+choices = PackedStringArray("1", "3", "5", "10")
+text = "Laps"
+
+[node name="Difficulty" type="Button" parent="Ui/ChampionshipPage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Difficulty"
+choices = PackedStringArray("Easy", "Normal", "Hard")
+text = "Difficulty"
+
+[node name="Start" type="Button" parent="Ui/ChampionshipPage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_type_variation = &"MainButton"
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="New" type="Button" parent="Ui/ChampionshipPage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Start again"
+
+[node name="Back" type="Button" parent="Ui/ChampionshipPage/Rows"]
 custom_minimum_size = Vector2(350, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
