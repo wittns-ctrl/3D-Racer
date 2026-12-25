@@ -224,12 +224,19 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `materials/track/road.tres` for the home circuit.
 - `road_reflections.gd` places the reflection probes. A probe shows random colours until it has
   taken its picture, so it is only switched on after enough drawn frames.
+  Too early, and everything round it can turn black. Only one probe works at a time.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
 - Medium stays around 10 ms of GPU time on the owner's laptop (up to 12.5 ms at the home start line). High doesn't reach 60 FPS there.
 
 - `crash_forces.gd` (`CrashForces`, one per car) keeps ordinary crashes on the ground: below 85 km/h
   of sudden speed change cars push and spin, and only above 150 km/h they may fly. The car's
   collision body has upright sides for the same reason: a wedge climbs under other cars.
+- `car_damage.gd` (`CarDamage`, one per car, also in the traffic) dents, scratches and breaks the
+  part of the car that was hit. It is only for looks. The dents are in a small picture that
+  `car_damage.gdshaderinc` reads. A damaged car wears bending copies of its materials
+  (`car_part.gdshaderinc`, and `CAN_BEND` in the paint and lamp shaders), which cost more to
+  draw: never give them to whole cars. A new material feature has to be added to
+  `_copy_material` too. A restart repairs the car; R doesn't.
 - Surroundings of the big tracks: `scenery.gd` gives trees, grass, fences and land better
   materials when a track loads, by material name. `track_grass.gd` plants grass blades there.
 - Surroundings of the home circuit: `home_scenery.gd` (in `circuit.tscn`) builds stands, pits,

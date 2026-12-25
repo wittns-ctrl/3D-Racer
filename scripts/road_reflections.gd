@@ -14,14 +14,16 @@ extends Node3D
 
 const HEIGHT: float = 2.5
 const ROOF_HEIGHT: float = 14.0
-## A probe takes its picture in several drawn frames, and only one probe at a time does so.
-## It is switched on after this many frames of its own, or it would show random colours.
-const PICTURE_FRAMES: float = 24.0
+## A probe takes its picture in about 9 drawn frames, and only one probe at a time does so.
+## It is switched on after this many frames of its own. Too early, and it would show random
+## colours or turn everything round it black, and that can last.
+const PICTURE_FRAMES: float = 18.0
 ## Every kind of object uses the probe's reflections.
 const EVERYTHING: int = 0xFFFFF
 
 ## Probes that aren't ready, and how many frames they have had.
 var _waiting: Dictionary[ReflectionProbe, float] = {}
+var _last_drawn: int = 0
 
 
 func _ready() -> void:
@@ -33,17 +35,24 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
-	if camera == null:
+	var drawn := Engine.get_frames_drawn()
+	if camera == null or drawn == _last_drawn or _waiting.is_empty():
 		return
-	# A probe that isn't in view doesn't work on its picture.
-	var working := _waiting.keys().filter(func(probe: ReflectionProbe) -> bool:
-		return camera.is_position_in_frustum(probe.global_position))
-	for probe: ReflectionProbe in working:
-		# They share the time.
-		_waiting[probe] += 1.0 / working.size()
-		if _waiting[probe] > PICTURE_FRAMES:
-			probe.reflection_mask = EVERYTHING
-			_waiting.erase(probe)
+	_last_drawn = drawn
+	# A probe that isn't in view doesn't work on its picture. Every probe that may be in view
+	# can take a turn, even if only a corner of its box is visible.
+	var planes := camera.get_frustum()
+	var sharing := 0
+	for probe: ReflectionProbe in _waiting:
+		var reach := probe.size.length() / 2.0
+		if planes.all(func(plane: Plane) -> bool: return plane.distance_to(probe.global_position) < reach):
+			sharing += 1
+	for probe: ReflectionProbe in _waiting.keys():
+		if camera.is_position_in_frustum(probe.global_position):
+			_waiting[probe] += 1.0 / sharing
+			if _waiting[probe] > PICTURE_FRAMES:
+				probe.reflection_mask = EVERYTHING
+				_waiting.erase(probe)
 
 
 func _place_probes() -> void:

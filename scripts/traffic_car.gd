@@ -43,6 +43,7 @@ var _brake_glow: float = 0.0
 var _smooth_push: Vector2 = Vector2.ZERO
 var _spin: float = 0.0
 var _crash := CrashForces.new(self)
+var _damage := CarDamage.new()
 var _body := Node3D.new()
 var _lamps: Array[MeshInstance3D] = []
 var _paints: Array[ShaderMaterial] = []
@@ -60,7 +61,7 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 	freeze = true
 	collision_layer = 1 | CARS_LAYER
 	contact_monitor = true
-	max_contacts_reported = 2
+	max_contacts_reported = 8
 	angular_damp = 1.0
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0.0, 0.35, 0.0)
@@ -75,6 +76,8 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 	_lamps = CarLook.improve(model, self)
 	CarLook.add_shadow(self, spec.body_low, spec.body_high, spec.front_wheel, spec.rear_wheel)
 	_own_paint(model)
+	_damage.car = self
+	add_child(_damage)
 	_half_length = (spec.body_high.z - spec.body_low.z) / 2.0
 	for corner: String in CarModel.CORNERS:
 		var side := 1.0 if corner.ends_with("L") else -1.0
@@ -87,6 +90,11 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 		var ball := SphereShape3D.new()
 		ball.radius = radius
 		_add_shape(ball, Vector3(middle.x * side * 0.85, radius, middle.z))
+	var parts: Array[MeshInstance3D] = []
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if not _wheels.any(func(wheel: Node3D) -> bool: return wheel == part or wheel.is_ancestor_of(part)):
+			parts.append(part)
+	_damage.add_parts(parts)
 	var box := BoxShape3D.new()
 	box.size = Vector3(spec.body_high.x - spec.body_low.x, 0.75, _half_length * 2.0)
 	_add_shape(box, Vector3(0.0, 0.7, (spec.body_high.z + spec.body_low.z) / 2.0))
@@ -105,6 +113,7 @@ func start(new_along: float, side: float, target_speed: float, color: Color) -> 
 	_smooth_push = Vector2.ZERO
 	for paint in _paints:
 		paint.set_shader_parameter("paint_color", color)
+	_damage.restart()
 	show()
 	# A frozen car is swept to its new place, and would hit everything on the way with
 	# enormous speed. A car that isn't frozen is simply put there.

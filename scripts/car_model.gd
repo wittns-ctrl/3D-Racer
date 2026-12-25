@@ -106,6 +106,26 @@ func add_wheel_layer(layer: int) -> void:
 					(part as MeshInstance3D).layers |= layer
 
 
+## Everything that bends in a crash: all but the wheels, the calipers and the steering wheel.
+func get_body_parts() -> Array[MeshInstance3D]:
+	var others: Array[Node] = []
+	for wheel in _wheels:
+		for node: Node3D in [wheel.spinning, wheel.caliper]:
+			if node != null:
+				others.append_array(CarStyler.get_parts(node))
+	for steering_wheel in _steering_wheels:
+		others.append_array(CarStyler.get_parts(steering_wheel))
+	var parts: Array[MeshInstance3D] = []
+	for part: MeshInstance3D in $Model.find_children("*", "MeshInstance3D", true, false):
+		if part not in others:
+			parts.append(part)
+	return parts
+
+
+func get_windows() -> Array[TintedWindow]:
+	return _windows
+
+
 ## How the steering wheel is placed when the car drives straight.
 func get_straight(steering_wheel: Node3D) -> Basis:
 	return _steering_wheels[steering_wheel]

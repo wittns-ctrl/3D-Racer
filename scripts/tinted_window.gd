@@ -16,5 +16,13 @@ func _init(part: MeshInstance3D, surface: int, tinted: Material) -> void:
 	show_tint(true)
 
 
+## For a damaged car, which has its own version of every material.
+func change_materials(change: Callable) -> void:
+	var is_tinted := _part.get_surface_override_material(_surface) == _tinted
+	_clear = change.call(_clear)
+	_tinted = change.call(_tinted)
+	show_tint(is_tinted)
+
+
 func show_tint(is_tinted: bool) -> void:
 	_part.set_surface_override_material(_surface, _tinted if is_tinted else _clear)

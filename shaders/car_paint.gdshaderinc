@@ -1,6 +1,11 @@
 // Car paint in layers, like the real thing: coloured metallic paint with tiny flakes,
 // under a smooth layer of clear varnish that gives the sharp reflections.
 
+// Only in the version for damaged cars. car_damage.gd makes it from this one.
+#ifdef CAN_BEND
+#include "res://shaders/car_damage.gdshaderinc"
+#endif
+
 uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
 uniform vec4 paint_color : source_color = vec4(0.8, 0.05, 0.04, 1.0);
 uniform float metallic : hint_range(0.0, 1.0) = 0.5;
@@ -38,6 +43,10 @@ void vertex() {
 	place = VERTEX;
 	car_place = (to_car * vec4(VERTEX, 1.0)).xyz;
 	car_normal = mat3(to_car) * NORMAL;
+#ifdef CAN_BEND
+	dent_place = find_dent_place(VERTEX);
+	VERTEX = bend_vertex(VERTEX, dent_place);
+#endif
 }
 
 // How much of this spot is inside a band. The edges are as sharp as the screen allows.
@@ -71,6 +80,12 @@ void fragment() {
 		// The panels of some models face inwards. The varnish would turn into a mirror.
 		NORMAL = -NORMAL;
 	}
+	vec3 damage = vec3(0.0);
+	float bare = 0.0;
+#ifdef CAN_BEND
+	damage = bend_normal(NORMAL, VIEW_MATRIX, MODEL_MATRIX);
+	bare = find_bare_metal(damage, NORMAL, VIEW_MATRIX, MODEL_MATRIX);
+#endif
 	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float side = 1.0 - facing;
 	vec3 color = texture(picture, UV).rgb;
@@ -86,13 +101,14 @@ void fragment() {
 	if (stripes > 0) {
 		color = mix(color, stripe_color.rgb, get_stripe());
 	}
-	ALBEDO = color * (1.0 - edge_darkness * side * side);
-	METALLIC = metallic;
-	ROUGHNESS = roughness;
+	color *= (1.0 - edge_darkness * side * side) * (1.0 - 0.5 * damage.z);
+	ALBEDO = mix(color, vec3(0.32, 0.32, 0.33), bare);
+	METALLIC = mix(metallic, 0.7, bare);
+	ROUGHNESS = mix(roughness, 0.5, bare);
 	float near = 1.0 - smoothstep(2.5, 7.0, -VERTEX.z);
 	if (near > 0.0) {
 		NORMAL = normalize(NORMAL + random_direction(floor(place * flake_density)) * flake_strength * near);
 	}
-	CLEARCOAT = varnish;
+	CLEARCOAT = varnish * (1.0 - bare) * (1.0 - 0.5 * damage.x);
 	CLEARCOAT_ROUGHNESS = varnish_roughness;
 }

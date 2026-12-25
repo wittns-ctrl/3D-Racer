@@ -24,6 +24,7 @@ var _invisible := StandardMaterial3D.new()
 ## The parts of the model that are hidden in this view, and their material.
 var _hidden_parts: Array[MeshInstance3D] = []
 var _hidden_surfaces: Array[int] = []
+var _shown_materials: Array[Material] = []
 ## The steering wheel of the model, when the interior brings a better one.
 var _plain_wheel: Node3D
 ## The steering wheel you see.
@@ -54,7 +55,14 @@ func turn_on(is_on: bool) -> void:
 	if _plain_wheel != null:
 		_plain_wheel.visible = not is_on
 	for i in _hidden_parts.size():
-		_hidden_parts[i].set_surface_override_material(_hidden_surfaces[i], _invisible if is_on else null)
+		var part := _hidden_parts[i]
+		var surface := _hidden_surfaces[i]
+		var now := part.get_surface_override_material(surface)
+		if is_on and now != _invisible:
+			_shown_materials[i] = now
+			part.set_surface_override_material(surface, _invisible)
+		elif not is_on and now == _invisible:
+			part.set_surface_override_material(surface, _shown_materials[i])
 
 
 func _add_light() -> void:
@@ -135,3 +143,4 @@ func _find_hidden_parts() -> void:
 			if material != null and material.resource_name in spec.hidden_from_seat:
 				_hidden_parts.append(part)
 				_hidden_surfaces.append(surface)
+				_shown_materials.append(null)
