@@ -28,4 +28,4 @@ gauges_color = Color(1, 0.8, 0.15, 1)
 gauges_place = Vector3(0.322, 0.848, 0.234)
 gauges_size = Vector2(0.195, 0.108)
 gauges_tilt = 0.0
-hidden_from_seat = Array[String](["mat_751", "mat_583"])
+hidden_from_seat = Array[String](["mat_751", "mat_583", "mat_608"])

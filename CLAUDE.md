@@ -87,6 +87,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   interior. Each car's settings are in the Cockpit group of its `CarSpec`.
 - Those two interiors are made by `tools/build_cockpits.py`. Change the script, not the .glb
   files, and run it with `blender -b --python tools/build_cockpits.py`.
+- `driver.gd` is the driver you see in that view: gloved hands on the wheel, arms, body and
+  legs. It bends the arms itself, and finds the rim by looking at the wheel's model. In tight
+  turns the hands let the wheel slide through. The model is made by `tools/build_driver.py`.
 - `steering_wheel_cutter.gd` cuts the steering wheel out of the other models at import. A new
   car needs its wheel's place there. After changing it, delete the cars' `.md5` files in
   `.godot/imported` and touch the `.gltf` files. `CarModel.steering_ratio` sets how far it turns.

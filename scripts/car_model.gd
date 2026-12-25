@@ -52,6 +52,8 @@ const LA_FERRARI_HIGH := Vector3(0.98, 1.15, 2.52)
 var _wheels: Array[WheelVisual] = []
 ## The steering wheels, and how they are placed when the car drives straight.
 var _steering_wheels: Dictionary[Node3D, Basis] = {}
+var _wheel_angle: float = 0.0
+var _last_wheel_angle: float = 0.0
 ## The parts with lamps.
 var _lamps: Array[MeshInstance3D] = []
 var _braking: float = 0.0
@@ -82,6 +84,17 @@ func _ready() -> void:
 func add_steering_wheel(steering_wheel: Node3D) -> void:
 	if steering_wheel != null:
 		_steering_wheels[steering_wheel] = steering_wheel.basis
+
+
+## How the steering wheel is placed when the car drives straight.
+func get_straight(steering_wheel: Node3D) -> Basis:
+	return _steering_wheels[steering_wheel]
+
+
+## How far the steering wheel is turned, in radians. Positive = left. Smooth between two
+## steps of the physics, so use it in _process.
+func get_wheel_angle() -> float:
+	return lerpf(_last_wheel_angle, _wheel_angle, Engine.get_physics_interpolation_fraction())
 
 
 func _swap_model(model: PackedScene) -> void:
@@ -172,6 +185,7 @@ func _follow_wheels() -> void:
 		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, wheel.physics.position)
 		if wheel.caliper != null:
 			wheel.caliper.global_transform = car.global_transform * Transform3D(steer, wheel.physics.position)
-	var angle := (_wheels[0].physics.steering + _wheels[1].physics.steering) / 2.0 * steering_ratio
+	_last_wheel_angle = _wheel_angle
+	_wheel_angle = (_wheels[0].physics.steering + _wheels[1].physics.steering) / 2.0 * steering_ratio
 	for steering_wheel in _steering_wheels:
-		steering_wheel.basis = _steering_wheels[steering_wheel] * Basis(Vector3.BACK, angle)
+		steering_wheel.basis = _steering_wheels[steering_wheel] * Basis(Vector3.BACK, _wheel_angle)

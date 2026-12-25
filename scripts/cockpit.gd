@@ -1,7 +1,7 @@
 class_name Cockpit
 extends Node3D
 ## Brings the view from the driver's seat to life: working instruments, a soft light so the
-## dashboard isn't black against the bright road, and a complete interior for the cars whose
+## dashboard isn't black against the bright road, the driver with hands on the wheel, and a complete interior for the cars whose
 ## model has none. FollowCamera adds it to the player's car and shows it only in that view,
 ## so it costs nothing in the others.
 
@@ -25,6 +25,8 @@ var _hidden_parts: Array[MeshInstance3D] = []
 var _hidden_surfaces: Array[int] = []
 ## The steering wheel of the model, when the interior brings a better one.
 var _plain_wheel: Node3D
+## The steering wheel you see.
+var _wheel: Node3D
 
 
 func set_up(new_car: Car) -> void:
@@ -33,10 +35,12 @@ func set_up(new_car: Car) -> void:
 	spec = car.spec if car.spec != null else CarList.get_car(0)
 	_invisible.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_invisible.albedo_color = Color.TRANSPARENT
+	_wheel = car.get_node("Visuals").find_child("SteeringWheel", true, false) as Node3D
 	_add_light()
 	if spec.interior != null:
 		_add_interior()
 	_add_instruments()
+	_add_driver()
 	_find_hidden_parts()
 	hide()
 
@@ -69,8 +73,15 @@ func _add_interior() -> void:
 	for part: MeshInstance3D in interior.find_children("*", "MeshInstance3D", true, false):
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var model := car.get_node("Visuals") as CarModel
-	_plain_wheel = model.find_child("SteeringWheel", true, false) as Node3D
-	model.add_steering_wheel(interior.find_child("SteeringWheel", true, false) as Node3D)
+	_plain_wheel = _wheel
+	_wheel = interior.find_child("SteeringWheel", true, false) as Node3D
+	model.add_steering_wheel(_wheel)
+
+
+func _add_driver() -> void:
+	var driver := Driver.new()
+	driver.set_up(car, spec, _wheel)
+	add_child(driver)
 
 
 func _add_instruments() -> void:

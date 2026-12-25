@@ -60,6 +60,8 @@ The roof lining of the Challenger's interior is made from the body of the Challe
 above, so its CC-BY-4.0 credit applies there too. In the other models the steering wheel is
 cut out when Godot imports them, so it can turn. The downloaded files are unchanged by this.
 
+**Driver made for this project:** `assets/driver/` (by `tools/build_driver.py`).
+
 The car makers' and sponsors' names and logos on these cars are trademarks of their
 owners. This project is not connected to or approved by any of them.
 
