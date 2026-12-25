@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/cars/la_ferrari/scene.gltf" id="3"]
 [ext_resource type="Script" path="res://scripts/engine_sound.gd" id="4"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_low.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_idle.wav" id="idle"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_mid.wav" id="s1"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_high.wav" id="s2"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_top.wav" id="s3"]
@@ -29,12 +30,14 @@ points = PackedVector3Array(-0.72, 0.75, -1.6, 0.72, 0.75, -1.6, -0.72, 0.75, 1.
 
 [sub_resource type="AudioStreamRandomizer" id="light"]
 random_pitch = 1.12
+random_volume_offset_db = 2.0
 streams_count = 2
 stream_0/stream = ExtResource("c0")
 stream_1/stream = ExtResource("c1")
 
 [sub_resource type="AudioStreamRandomizer" id="hard"]
-random_pitch = 1.12
+random_pitch = 1.15
+random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("c2")
 
@@ -130,20 +133,29 @@ damping_relaxation = 5.0
 script = ExtResource("4")
 car = NodePath("..")
 
+[node name="Idle" type="AudioStreamPlayer" parent="EngineSound"]
+stream = ExtResource("idle")
+bus = &"Engine"
+
 [node name="PowerLow" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s0")
+bus = &"Engine"
 
 [node name="PowerMid" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s1")
+bus = &"Engine"
 
 [node name="PowerHigh" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s2")
+bus = &"Engine"
 
 [node name="PowerTop" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s3")
+bus = &"Engine"
 
 [node name="Coast" type="AudioStreamPlayer" parent="EngineSound"]
 stream = ExtResource("s4")
+bus = &"Engine"
 
 [node name="CrashSound" type="Node3D" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("c")
@@ -151,14 +163,17 @@ car = NodePath("..")
 
 [node name="Light" type="AudioStreamPlayer" parent="CrashSound"]
 stream = SubResource("light")
+bus = &"Effects"
 max_polyphony = 3
 
 [node name="Hard" type="AudioStreamPlayer" parent="CrashSound"]
 stream = SubResource("hard")
+bus = &"Effects"
 max_polyphony = 3
 
 [node name="Scrape" type="AudioStreamPlayer" parent="CrashSound"]
 stream = ExtResource("c4")
+bus = &"Effects"
 
 [node name="TireEffects" type="Node3D" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("tire")
@@ -195,3 +210,4 @@ effects = NodePath("../TireEffects")
 
 [node name="Squeal" type="AudioStreamPlayer" parent="TireSound"]
 stream = ExtResource("squeal")
+bus = &"Effects"

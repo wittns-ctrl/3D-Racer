@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/results_screen.tscn" id="results"]
 [ext_resource type="Script" path="res://scripts/race_scene.gd" id="race_scene"]
 [ext_resource type="Script" path="res://scripts/vibration.gd" id="vibration"]
+[ext_resource type="Script" path="res://scripts/car_telemetry.gd" id="telemetry"]
+[ext_resource type="Script" path="res://scripts/race_audio.gd" id="race_audio"]
 
 [node name="Main" type="Node3D" node_paths=PackedStringArray("grid")]
 script = ExtResource("race_scene")
@@ -58,6 +60,14 @@ target = NodePath("../Car")
 [node name="Vibration" type="Node" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("vibration")
 car = NodePath("../Car")
+
+[node name="CarTelemetry" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("telemetry")
+car = NodePath("../Car")
+
+[node name="RaceAudio" type="Node" parent="." node_paths=PackedStringArray("telemetry")]
+script = ExtResource("race_audio")
+telemetry = NodePath("../CarTelemetry")
 
 [node name="LapTimer" type="Node" parent="." node_paths=PackedStringArray("car", "track")]
 script = ExtResource("10")

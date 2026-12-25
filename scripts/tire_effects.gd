@@ -7,10 +7,15 @@ extends Node3D
 @export var car: Car
 
 @export_group("Sliding")
-## Sideways sliding slower than this is normal cornering, and shows nothing.
-@export_range(0.5, 5.0, 0.1, "suffix:m/s") var slide_start: float = 1.1
+## The rear tyres slide sideways in drifts and spins. Slower than this is normal
+## cornering, and shows nothing.
+@export_range(0.5, 10.0, 0.1, "suffix:m/s") var rear_start: float = 2.0
 ## Sliding this fast gives the most sound, smoke and marks.
-@export_range(2.0, 20.0, 0.5, "suffix:m/s") var slide_full: float = 6.0
+@export_range(2.0, 20.0, 0.5, "suffix:m/s") var rear_full: float = 7.0
+## The front tyres always scrub when you steer hard, even in a normal corner. Only
+## sudden turns at high speed go above this.
+@export_range(0.5, 10.0, 0.1, "suffix:m/s") var front_start: float = 3.4
+@export_range(2.0, 20.0, 0.5, "suffix:m/s") var front_full: float = 7.0
 
 @export_group("Marks")
 ## The oldest marks disappear when there are more pieces than this.
@@ -18,8 +23,7 @@ extends Node3D
 @export_range(0.05, 0.5, 0.01, "suffix:m") var mark_width: float = 0.22
 @export_range(0.0, 1.0, 0.05) var mark_darkness: float = 0.5
 
-## How much hard braking and wheelspin count, compared with a full slide.
-const BRAKING_SLIDE: float = 0.25
+## How much wheelspin and the handbrake count, compared with a full slide.
 const WHEELSPIN_SLIDE: float = 0.4
 const LOCKED_SLIDE: float = 0.7
 ## Marks are made of pieces this long, in metres.
@@ -54,6 +58,10 @@ func _ready() -> void:
 	_marks_node.multimesh = _marks
 	_marks_node.global_transform = Transform3D.IDENTITY
 	restart()
+
+
+func get_wheels() -> Array[VehicleWheel3D]:
+	return _wheels
 
 
 ## Cleans the road.
@@ -94,13 +102,13 @@ func _get_slide(i: int) -> float:
 	var arm := wheel.get_contact_point() - car.to_global(car.center_of_mass)
 	var moving := car.linear_velocity + car.angular_velocity.cross(arm)
 	var axle := car.global_basis.x.rotated(car.global_basis.y, wheel.steering)
-	var amount := clampf(inverse_lerp(slide_start, slide_full, absf(moving.dot(axle))), 0.0, 1.0)
+	var start := rear_start if is_rear else front_start
+	var full := rear_full if is_rear else front_full
+	var amount := clampf(inverse_lerp(start, full, absf(moving.dot(axle))), 0.0, 1.0)
 
 	var speed := car.get_forward_speed()
 	if is_rear and car.handbrake_input and speed > 4.0:
 		amount = maxf(amount, LOCKED_SLIDE)
-	elif car.brake_input > 0.9 and speed > 8.0:
-		amount = maxf(amount, BRAKING_SLIDE)
 	elif is_rear and not car.held and car.accelerate_input > 0.9 and speed > 0.3 and speed < 6.0:
 		amount = maxf(amount, WHEELSPIN_SLIDE)
 	return amount

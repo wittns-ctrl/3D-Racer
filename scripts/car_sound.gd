@@ -20,6 +20,7 @@ func _set_up_players() -> void:
 		placed.max_polyphony = plain.max_polyphony
 		placed.unit_size = carries
 		placed.max_distance = 200.0
+		placed.bus = &"Rivals"
 		plain.free()
 		placed.name = player_name
 		add_child(placed)

@@ -101,6 +101,8 @@ Made from a recording chosen by the project owner:
 
 - "Car Acceleration Inside Car" by freesound_community
   (`freesound_community-car-acceleration-inside-car-7087.mp3`)
+- "Car Engine Revving" by freesound_community, for the idle (`engine_idle.wav`)
+  (`freesound_community-car-engine-revving-94831.mp3`)
 
 - **Source and license:** the file name matches the style used by Pixabay
   (https://pixabay.com/service/license-summary/). To be confirmed.

@@ -1,6 +1,7 @@
+class_name EngineSound
 extends CarSound
-## Plays the engine from parts of one real recording of a car accelerating. Each
-## part was recorded at certain revs. They are blended together, and sped up or
+## Plays the engine from parts of a real recording of a car accelerating, and the
+## idle of another. Each part was recorded at certain revs. They are blended together, and sped up or
 ## slowed down to match the engine. One part is for letting go of the
 ## accelerator. The gears are only for the sound, not for how the car drives.
 
@@ -23,6 +24,7 @@ extends CarSound
 
 ## The top speed the gears above were chosen for.
 const USUAL_TOP_SPEED: float = 130.0
+const IDLE_RECORDED_RPM: float = 1440.0
 
 var rpm: float = 0.0
 var gear: int = 0
@@ -38,10 +40,10 @@ var _coast: Dictionary[Node, float]
 func _ready() -> void:
 	_set_up_players()
 	_power = {
-		$PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
+		$Idle: IDLE_RECORDED_RPM, $PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
 	}
 	_coast = {
-		$PowerLow: 2100.0, $Coast: 3600.0,
+		$Idle: IDLE_RECORDED_RPM, $PowerLow: 2100.0, $Coast: 3600.0,
 	}
 	rpm = idle_rpm
 	for player in get_children():
@@ -75,7 +77,8 @@ func _get_gear_speed(number: int) -> float:
 func _choose_gear(speed: float) -> void:
 	if gear < gear_speeds.size() - 1 and speed > _get_gear_speed(gear) * 0.96:
 		gear += 1
-		_shift_left = shift_time
+		# Not every gear change takes equally long, so they don't sound copied.
+		_shift_left = shift_time * randf_range(0.8, 1.25)
 	elif gear > 0 and speed < _get_gear_speed(gear - 1) * 0.78:
 		gear -= 1
 

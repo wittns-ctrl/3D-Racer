@@ -100,7 +100,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
   marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
-  Normal cornering slides under 1 m/s; real slides are 3 m/s or more.
+  The rear tyres slide under 2 m/s in normal corners and 4 m/s or more in drifts. The front
+  tyres scrub at 3 m/s whenever the player holds the steering key, so they have a higher limit.
+  The owner wants squeal only in drifts, sudden turns and spins, not in normal corners.
+- `CarTelemetry` (in `main.tscn`) turns the player's car into numbers from 0 to 1: revs, load,
+  speed, turbo, slip, surface, tunnel. `RaceAudio` uses them to turn the music down in loud
+  moments, to add tunnel echo, and to play the extra layers (turbo, blow-off, nitro, grass,
+  kerb). Those have empty slots in the Inspector: the owner has no sounds for them yet.
+- Audio buses (`default_bus_layout.tres`): Engine, Effects and Rivals -> World -> Master, and
+  Music -> Master. A limiter on Master stops clipping. The settings change Master and Music.
 - `MenuSounds` is an autoload that gives every button a sound.
 - `Progress` counts stars: medals (from the saved best laps and `TrackList.MEDAL_TIMES`),
   first wins and the championship. `CarList.STARS_NEEDED` says how many unlock each car.
