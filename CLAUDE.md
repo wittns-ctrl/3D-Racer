@@ -12,7 +12,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: day and night, with street lamps and headlights.
-- Done: a version for everyone, for Linux and Windows. Android is prepared.
+- Done: a version for everyone, for Linux, Windows and Android.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
@@ -266,6 +266,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   shared: Ferrari 296, Mustang GT3, Kia, Monaco, Nürburgring, Suzuka, Silverstone, Spa and Motor
   City. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
   files got in. Add new files that may not be shared to both, in every preset.
+- The Android version is signed with the key in `~/.local/share/godot/keystores/` (not in Git, and
+  never to be shared or lost: updates need the same key). For each new Android version, raise
+  `version/code` in `export_presets.cfg`. Google's emulator can't show Vulkan pictures on the
+  owner's laptop: a test copy has to use `RenderingServer.force_draw(false)` and save pictures.
 - `credits_screen.gd` shows the authors in the game. Keep it the same as `CREDITS.md`.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
   `TouchControls` (in the Hud) presses the ordinary actions; the gas is automatic unless the

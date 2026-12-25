@@ -12,6 +12,11 @@ for name in "${@:-Linux Windows}"; do for system in $name; do
 	folder=build/${system,,}
 	rm -rf "$folder"
 	mkdir -p "$folder"
+	if [ "$system" = Android ]; then
+		# The key that signs the game. It is not in Git: whoever has it can make updates. Keep a
+		# copy somewhere safe, because without it nobody can update the game on a phone.
+		source ~/.local/share/godot/keystores/asphalt_redline_release.env
+	fi
 	# Godot doesn't have to look for pictures and models in here.
 	touch build/.gdignore
 	echo "Building $system..."
@@ -29,7 +34,10 @@ for name in "${@:-Linux Windows}"; do for system in $name; do
 		echo "STOP: these files may not be shared"
 		exit 1
 	fi
-	if [ "$system" != Android ]; then
+	if [ "$system" = Android ]; then
+		mv "$packed" "build/asphalt_redline_${version}_android.apk"
+		echo "Ready: $PWD/build/asphalt_redline_${version}_android.apk"
+	else
 		cp tools/README_PLAYERS.txt "$folder/README.txt"
 		zip=$PWD/build/asphalt_redline_${version}_${system,,}.zip
 		rm -f "$zip"
