@@ -42,6 +42,7 @@ var _loose_time: float = 0.0
 var _brake_glow: float = 0.0
 var _smooth_push: Vector2 = Vector2.ZERO
 var _spin: float = 0.0
+var _crash := CrashForces.new(self)
 var _body := Node3D.new()
 var _lamps: Array[MeshInstance3D] = []
 var _paints: Array[ShaderMaterial] = []
@@ -121,6 +122,8 @@ func _physics_process(delta: float) -> void:
 	if not visible:
 		return
 	var old_speed := speed
+	if not freeze:
+		_crash.update(delta, Vector3.UP)
 	if is_wrecked:
 		speed = linear_velocity.dot(global_basis.z)
 	elif not freeze:
@@ -209,6 +212,8 @@ func _let_go() -> void:
 	linear_velocity = velocity
 	angular_velocity = Vector3.ZERO
 	_loose_time = 0.0
+	_crash.reset()
+	_crash.start_at(velocity)
 
 
 ## Real for a moment. If nothing hits it, it goes back to its lane.

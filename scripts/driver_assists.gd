@@ -143,7 +143,8 @@ func get_torque(_delta: float) -> Vector3:
 	else:
 		push += _get_roll_help()
 	if _air_time == 0.0:
-		push += up * _get_yaw_push(car.angular_velocity.dot(up))
+		# Right after a crash, nobody can catch the car.
+		push += up * _get_yaw_push(car.angular_velocity.dot(up)) * (1.0 - car.crash.shock)
 	return basis * (basis.inverse() * push * car.inertia)
 
 

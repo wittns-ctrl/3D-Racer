@@ -89,6 +89,10 @@ var _wants_reverse: bool = false
 var _brake_was_pressed: bool = false
 var _stopped_time: float = 0.0
 var _checks_even: bool = false
+## The direction the road under the car faces.
+var _ground: Vector3 = Vector3.UP
+
+var crash := CrashForces.new(self)
 
 @onready var handling: DriverAssists = $DriverAssists
 @onready var dynamics: CarDynamics = $CarDynamics
@@ -126,6 +130,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_place_car(_start_transform)
 
+	crash.update(delta, _get_ground())
 	_read_controls(delta)
 	if has_finished:
 		_stop_after_finish()
@@ -275,6 +280,7 @@ func _place_car(new_transform: Transform3D) -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	_wants_reverse = false
+	crash.reset()
 	for wheel in wheels:
 		wheel.stop()
 	handling.stop_moves()
@@ -289,6 +295,17 @@ func get_max_steering_angle() -> float:
 ## Distance between the front and rear axles.
 func get_wheelbase() -> float:
 	return wheels[0].home.z - wheels[2].home.z
+
+
+## The direction the road under the car faces. In the air it stays what it was.
+func _get_ground() -> Vector3:
+	var sum := Vector3.ZERO
+	for wheel in wheels:
+		if wheel.is_in_contact():
+			sum += wheel.get_contact_normal()
+	if sum != Vector3.ZERO:
+		_ground = sum.normalized()
+	return _ground
 
 
 ## How hard the brakes are pressed, from 0 to 1.
