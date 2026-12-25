@@ -61,8 +61,12 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The brake key brakes in any direction (also after a spin). The car only reverses when it
   stands still: on a new press at once, or after holding on for `Car.REVERSE_DELAY`.
   `CarDynamics.abs_slip` sets how well the car steers while braking.
-- A drift isn't a mode: the rear tyres really slide. Handbrake in a corner starts it and the
-  accelerator holds it. `handling.is_drifting` only notices it, for sounds and smoke.
+- There are two drifts. The handbrake one is real: the rear tyres slide, and the accelerator
+  holds it. The brake one (`BrakeDrift`, the owner asked for braking like in Asphalt 8) is a
+  mode: brake while steering above 50 km/h starts it, it keeps its speed, and straightening or
+  a second tap ends it. Holding the brake slows it down. In a straight line the brake only
+  brakes. It is off for the rivals (`enabled` in `opponent.tscn`).
+- `handling.is_drifting` notices both kinds, for sounds and smoke.
 - `CarDynamics` only pushes with impulses. Never set a moving car's `linear_velocity` in the
   game. Tests that do must also set every wheel's `spin_speed`, or the car skids.
 - The nitrous (`Powertrain.has_nitrous`) is off: the owner had nitro removed. It has no

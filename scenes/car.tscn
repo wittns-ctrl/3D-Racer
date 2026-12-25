@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/brake_drift.gd" id="brake_drift"]
 [ext_resource type="Script" path="res://scripts/car.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/car_model.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/cars/la_ferrari/scene.gltf" id="3"]
@@ -211,4 +212,8 @@ car = NodePath("..")
 
 [node name="Powertrain" type="Node" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("powertrain")
+car = NodePath("..")
+
+[node name="BrakeDrift" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("brake_drift")
 car = NodePath("..")

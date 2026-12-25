@@ -10,7 +10,7 @@ enum Slot { KEY, SECOND_KEY, GAMEPAD }
 ## The actions players can change, in the order the controls screen shows them.
 const NAMES: Dictionary[StringName, String] = {
 	&"accelerate": "Accelerate",
-	&"brake": "Brake / reverse",
+	&"brake": "Brake / drift / reverse",
 	&"steer_left": "Steer left",
 	&"steer_right": "Steer right",
 	&"handbrake": "Handbrake",

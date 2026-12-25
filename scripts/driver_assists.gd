@@ -5,7 +5,8 @@ extends Node
 ## spin. The car itself is only moved by its tyres, in CarDynamics.
 ##
 ## A drift isn't a special mode. It happens when the rear tyres really lose their grip:
-## pull the handbrake in a corner, then hold the slide with the accelerator.
+## pull the handbrake in a corner, then hold the slide with the accelerator. The easy
+## drift of the brake key is in BrakeDrift.
 
 signal drift_started
 signal drift_ended
@@ -121,6 +122,16 @@ func get_max_steering_angle() -> float:
 	return minf(angle, deg_to_rad(car.low_speed_angle))
 
 
+## How far the driver steers now, after smoothing: 1 = left, -1 = right.
+func get_steering() -> float:
+	return _steer
+
+
+## False on grass and gravel, and in the air.
+func is_on_road() -> bool:
+	return _air_time < 0.25 and not _is_on_dirt()
+
+
 ## The slip ratio where traction control starts. Drifts need some wheelspin.
 func get_wheelspin_limit() -> float:
 	if wheelspin <= 0.0:
@@ -168,6 +179,8 @@ func _get_yaw_push(turning: float) -> float:
 	var speed := car.get_forward_speed()
 	if speed < 6.0:
 		return 0.0
+	if car.brake_drift.is_active:
+		return car.brake_drift.get_yaw_push(turning, _get_path_turning())
 	var slide := get_slide_angle()
 	if absf(slide) > deg_to_rad(drift_start_angle):
 		# In a slide, only slow down a spin: the nose turning away much faster than the

@@ -141,6 +141,7 @@ func update(delta: float) -> void:
 	var velocity := car.linear_velocity
 	var turning := car.angular_velocity
 	var assist_torque := assists.get_torque(delta)
+	var drift_push := car.brake_drift.get_force()
 	var total := Vector3.ZERO
 	var total_torque := Vector3.ZERO
 	var step := delta / STEPS
@@ -171,7 +172,7 @@ func update(delta: float) -> void:
 	for n in STEPS:
 		var speed := velocity.dot(basis.z)
 		var pressure := speed * speed
-		var force := -velocity * velocity.length() * drag \
+		var force := drift_push - velocity * velocity.length() * drag \
 				- up * (front_downforce + rear_downforce) * pressure
 		# Downforce pushes on each axle, so it also tilts the car a little.
 		var torque := assist_torque + air_turn * pressure
