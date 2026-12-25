@@ -28,7 +28,8 @@ const WHOLE_LAMPS: Array[String] = [
 ## Materials with a picture of all the lamps, both red and white.
 const LAMP_PICTURES: Array[String] = [
 	"lights", "LightA", "bBMW_M4CompetitionG82TNR0_2021LightA_Material1", "lMAT_Lights1",
-	"MI_Mercedes_AMG_GT3_Evo_Lights",
+	"MI_Mercedes_AMG_GT3_Evo_Lights", "audi_details", "rally_tail", "rally_headlight", "rally_fog",
+	"cutlass_lamps", "kia_tail", "kia_tail_middle",
 ]
 
 ## Cars are drawn on this layer.

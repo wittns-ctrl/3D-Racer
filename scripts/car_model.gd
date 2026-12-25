@@ -64,6 +64,8 @@ func _ready() -> void:
 	var car := get_parent() as Car
 	if car.spec != null and car.spec.model.resource_path != LA_FERRARI:
 		_swap_model(car.spec.model)
+		if car.spec.is_interior_always_shown:
+			$Model.add_child(car.spec.interior.instantiate())
 		for corner in CORNERS:
 			_add_wheel(car.get_node(CORNERS[corner]) as CarWheel,
 					find_child("Wheel" + corner, true, false) as Node3D,

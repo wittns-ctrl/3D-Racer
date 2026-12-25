@@ -8,7 +8,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   engine and crash sounds, slippery grass, a pause menu, three opponents, a race
   with countdown, places, laps, results and a map, a main menu, and the first
   test area.
-- Done: nine cars, six tracks and five camera views.
+- Done: seventeen cars, six tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
@@ -87,10 +87,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Rivals drive other cars but get the performance of the player's car.
 - `follow_camera.gd` has five views, changed with the `change_camera` action (C).
 - `cockpit.gd` (added by the camera, on only in the driver's view) brings the live gauges
-  (`gauges.gd`, five styles), a soft light and, for the Challenger and Corvette, a whole
+  (`gauges.gd`, five styles), a soft light and, for some cars, a whole
   interior. Each car's settings are in the Cockpit group of its `CarSpec`.
-- Those two interiors are made by `tools/build_cockpits.py`. Change the script, not the .glb
-  files, and run it with `blender -b --python tools/build_cockpits.py`.
+- Interiors are made by `tools/build_cockpits.py`. Change the script, not the .glb files, and
+  run it with `blender -b --python tools/build_cockpits.py -- gallardo` (or other names). The
+  Audi, Skyline, Cutlass, Gallardo and Cybertruck always show theirs
+  (`is_interior_always_shown`). The Skyline's wheel is on the right (`cockpit_view.x` below 0).
+- The Kia's model may not be shared: Git ignores `assets/cars/kia_k4/`. It must stay the last
+  car in `CarList`, which leaves it out when the file is missing. Use `CarList.get_count()`,
+  never `PATHS.size()`.
 - `driver.gd` is the driver you see in that view: gloved hands on the wheel, arms, body and
   legs. It bends the arms itself, and finds the rim by looking at the wheel's model. In tight
   turns the hands let the wheel slide through. The model is made by `tools/build_driver.py`.
@@ -191,7 +196,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   the road reflects. Sun shadows are soft-edged (a sun with a size) only on High, because
   with fewer samples they show a grid of dots.
 - `car_look.gd` improves the materials of every car model when it loads: paint, tyres, discs
-  and lamps. It finds them by material name, so add the names of a new car's lamps there.
+  and lamps. It finds them by material name, so add the names of a new car's lamps there. Paint
+  has to be called `paint` and window glass `glass`.
 - `passing_sound.gd` plays the whoosh when two cars pass each other.
 - Tar and rubber are only for looks. Puddles have less grip. `wetness` is on each big track's node, and in
   `materials/track/road.tres` for the home circuit.

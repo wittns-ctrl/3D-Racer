@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/cutlass/cutlass.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/cutlass.glb" id="3"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Oldsmobile Cutlass Supreme"
+model = ExtResource("2")
+map_color = Color(0.16, 0.35, 0.6, 1)
+engine_power = 4100.0
+top_speed = 126.0
+brake_strength = 55.0
+front_grip = 2.05
+rear_grip = 2.1
+engine_pitch = 0.82
+drive = 0
+front_wheel = Vector3(0.8112, 0.3309, 1.473)
+rear_wheel = Vector3(0.8106, 0.3311, -1.473)
+front_radius = 0.3309
+rear_radius = 0.3311
+body_low = Vector3(-0.989, 0.1, -2.705)
+body_high = Vector3(0.989, 1.4, 2.514)
+bumper_view = Vector3(0, 0.55, 2.564)
+cockpit_view = Vector3(0.37, 1.16, -0.24)
+bonnet_view = Vector3(0, 1.2, 0.75)
+gauges_style = 1
+gauges_color = Color(0.95, 0.9, 0.75, 1)
+gauges_place = Vector3(0.37, 0.915, 0.377)
+gauges_size = Vector2(0.336, 0.078)
+gauges_tilt = 14.0
+interior = ExtResource("3")
+is_interior_always_shown = true
+paint_key = Color(0.135, 0.247, 0.385, 1)
+rims = Array[String](["cutlass_wheel"])
+rim_edge = 0.64
+rim_depth = -0.05

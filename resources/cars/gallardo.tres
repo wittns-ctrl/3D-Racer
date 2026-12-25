@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/gallardo/gallardo.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/gallardo.glb" id="3"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Lamborghini Gallardo"
+model = ExtResource("2")
+map_color = Color(0.7, 0.05, 0.05, 1)
+engine_power = 4350.0
+top_speed = 129.0
+brake_strength = 64.0
+front_grip = 2.25
+rear_grip = 2.3
+engine_pitch = 1.1
+drive = 2
+front_wheel = Vector3(0.8088, 0.3237, 1.28)
+rear_wheel = Vector3(0.8145, 0.3237, -1.28)
+front_radius = 0.3237
+rear_radius = 0.3237
+body_low = Vector3(-1.03, 0.1, -2.022)
+body_high = Vector3(1.03, 1.145, 2.354)
+bumper_view = Vector3(0, 0.55, 2.404)
+cockpit_view = Vector3(0.36, 0.96, 0.03)
+bonnet_view = Vector3(0, 1, 0.85)
+gauges_style = 0
+gauges_color = Color(1, 0.75, 0.1, 1)
+gauges_place = Vector3(0.36, 0.754, 0.637)
+gauges_size = Vector2(0.276, 0.08)
+gauges_tilt = 14.0
+interior = ExtResource("3")
+is_interior_always_shown = true
+rims = Array[String](["gallardo_rim"])
+calipers = Array[String](["gallardo_caliper"])

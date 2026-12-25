@@ -14,6 +14,10 @@ const PLACES: Dictionary[String, Array] = {
 	"lotus_emeya": [Vector3(0.387, 0.964, 0.494), 18.2, 0.205, 0.12, 0.10],
 	"amg_gt3": [Vector3(0.391, 0.710, -0.244), 0.0, 0.185, 0.10, 0.15],
 	"mustang_gt3": [Vector3(0.320, 0.790, -0.130), 7.7, 0.215, 0.10, 0.07],
+	"gtr_r34": [Vector3(-0.321, 0.790, 0.263), 10.6, 0.205, 0.10, 0.07],
+	"rally_car": [Vector3(0.374, 0.845, 0.223), 10.7, 0.180, 0.10, 0.08],
+	"zonda": [Vector3(0.321, 0.656, 0.643), 15.1, 0.200, 0.12, 0.09],
+	"kia_k4": [Vector3(0.360, 0.900, 0.402), 19.0, 0.205, 0.12, 0.13],
 }
 ## Corners closer together than this belong together, in metres.
 const WELD: float = 0.0002

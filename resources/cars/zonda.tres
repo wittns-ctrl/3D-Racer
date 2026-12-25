@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/zonda/zonda.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Pagani Zonda Cinque"
+model = ExtResource("2")
+map_color = Color(0.95, 0.95, 0.95, 1)
+engine_power = 4450.0
+top_speed = 130.0
+brake_strength = 66.0
+front_grip = 2.35
+rear_grip = 2.4
+engine_pitch = 1.1
+drive = 0
+front_wheel = Vector3(0.8308, 0.3243, 1.365)
+rear_wheel = Vector3(0.8417, 0.3477, -1.365)
+front_radius = 0.3243
+rear_radius = 0.3477
+body_low = Vector3(-1.03, 0.1, -2.16)
+body_high = Vector3(1.03, 1.149, 2.334)
+bumper_view = Vector3(0, 0.55, 2.384)
+cockpit_view = Vector3(0.321, 0.93, 0.18)
+bonnet_view = Vector3(0, 1, 0.9)
+gauges_style = 0
+gauges_color = Color(1, 0.3, 0.2, 1)
+gauges_place = Vector3(0.322, 0.72, 0.808)
+gauges_size = Vector2(0.3, 0.115)
+gauges_tilt = 10.0
+rims = Array[String](["zonda_wheel"])
+calipers = Array[String](["zonda_caliper"])
+rim_edge = 0.86
+rim_depth = 0.0

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/rally_car/rally_car.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Rally Car"
+model = ExtResource("2")
+map_color = Color(0.85, 0.65, 0.25, 1)
+engine_power = 4250.0
+top_speed = 127.0
+brake_strength = 63.0
+front_grip = 2.3
+rear_grip = 2.35
+engine_pitch = 0.95
+drive = 2
+front_wheel = Vector3(0.7623, 0.3584, 1.26)
+rear_wheel = Vector3(0.7716, 0.3587, -1.26)
+front_radius = 0.3584
+rear_radius = 0.3587
+body_low = Vector3(-0.938, 0.1, -2.133)
+body_high = Vector3(0.938, 1.39, 2.144)
+bumper_view = Vector3(0, 0.55, 2.194)
+cockpit_view = Vector3(0.374, 1.13, -0.23)
+bonnet_view = Vector3(0, 1.15, 0.75)
+gauges_style = 4
+gauges_color = Color(0.3, 0.9, 0.5, 1)
+gauges_place = Vector3(0.374, 0.95, 0.45)
+gauges_size = Vector2(0.15, 0.09)
+gauges_tilt = 5.0
+hidden_from_seat = Array[String](["rally_driver"])
+rims = Array[String](["rally_wheel"])
+calipers = Array[String](["rally_wheel"])
+rim_edge = 0.76
+rim_depth = 0.0

@@ -114,7 +114,7 @@ func _ready() -> void:
 	Music.play(Music.MENU)
 	_start_angle = _camera_pivot.rotation.y
 
-	_car_choice.choices = PackedStringArray(CarList.NAMES)
+	_car_choice.choices = PackedStringArray(CarList.NAMES.slice(0, CarList.get_count()))
 	Championship.is_racing = false
 	if Championship.is_complete():
 		# The game was closed before the final table.

@@ -8,7 +8,8 @@ extends Node3D
 const LIGHT_ENERGY: float = 0.35
 const LIGHT_RANGE: float = 1.9
 const LIGHT_COLOR := Color(0.86, 0.92, 1.0)
-## Where the light is, from the driver's eyes.
+## Where the light is, from the driver's eyes. It is on the other side in a car with the wheel
+## on the right.
 const LIGHT_PLACE := Vector3(-0.3, 0.12, -0.05)
 ## The picture of the instruments is this wide, in pixels.
 const SCREEN_PIXELS: int = 640
@@ -37,7 +38,7 @@ func set_up(new_car: Car) -> void:
 	_invisible.albedo_color = Color.TRANSPARENT
 	_wheel = car.get_node("Visuals").find_child("SteeringWheel", true, false) as Node3D
 	_add_light()
-	if spec.interior != null:
+	if spec.interior != null and not spec.is_interior_always_shown:
 		_add_interior()
 	_add_instruments()
 	_add_driver()
@@ -63,7 +64,7 @@ func _add_light() -> void:
 	light.omni_range = LIGHT_RANGE
 	light.light_specular = 0.2
 	light.light_cull_mask = CarLook.CAR_LAYER
-	light.position = spec.cockpit_view + LIGHT_PLACE
+	light.position = spec.cockpit_view + LIGHT_PLACE * Vector3(signf(spec.cockpit_view.x), 1.0, 1.0)
 	add_child(light)
 
 

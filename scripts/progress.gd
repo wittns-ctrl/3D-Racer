@@ -74,7 +74,7 @@ static func is_unlocked(car: int) -> bool:
 ## The names of the cars that this many stars unlock and fewer did not.
 static func get_new_cars(stars_before: int, stars_now: int) -> PackedStringArray:
 	var cars := PackedStringArray()
-	for i in CarList.NAMES.size():
+	for i in CarList.get_count():
 		if CarList.STARS_NEEDED[i] > stars_before and CarList.STARS_NEEDED[i] <= stars_now:
 			cars.append(CarList.NAMES[i])
 	return cars

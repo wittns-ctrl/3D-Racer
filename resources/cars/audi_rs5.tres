@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/audi_rs5/audi_rs5.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/audi_rs5.glb" id="3"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Audi RS5"
+model = ExtResource("2")
+map_color = Color(0.55, 0.6, 0.66, 1)
+engine_power = 4250.0
+top_speed = 128.0
+brake_strength = 62.0
+front_grip = 2.2
+rear_grip = 2.25
+engine_pitch = 0.98
+drive = 2
+front_wheel = Vector3(0.791, 0.3363, 1.383)
+rear_wheel = Vector3(0.791, 0.3363, -1.383)
+front_radius = 0.3363
+rear_radius = 0.3363
+body_low = Vector3(-1.022, 0.1, -2.408)
+body_high = Vector3(1.022, 1.384, 2.304)
+bumper_view = Vector3(0, 0.55, 2.354)
+cockpit_view = Vector3(0.37, 1.12, -0.13)
+bonnet_view = Vector3(0, 1.15, 0.75)
+gauges_style = 2
+gauges_color = Color(0.75, 0.85, 1, 1)
+gauges_place = Vector3(0.37, 0.872, 0.476)
+gauges_size = Vector2(0.306, 0.084)
+gauges_tilt = 14.0
+interior = ExtResource("3")
+is_interior_always_shown = true
+rims = Array[String](["audi_rim", "audi_rim_face"])
+calipers = Array[String](["audi_caliper"])

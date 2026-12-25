@@ -54,6 +54,8 @@ extends Resource
 @export_range(0.0, 0.1, 0.005, "suffix:m") var gauges_bend: float = 0.0
 ## A complete interior, for a model that has none or a very plain one.
 @export var interior: PackedScene
+## The interior belongs to the car, so you also see it through the windows from outside.
+@export var is_interior_always_shown: bool = false
 ## Materials of the model that block the driver's view, such as the helmet of a driver.
 @export var hidden_from_seat: Array[String] = []
 

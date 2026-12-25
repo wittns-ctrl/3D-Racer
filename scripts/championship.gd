@@ -147,7 +147,7 @@ static func _is_sensible() -> bool:
 	drivers.append(PLAYER)
 	drivers.sort()
 	for i in GameSettings.CHAMPIONSHIP_OPPONENTS:
-		if _rivals.size() != GameSettings.CHAMPIONSHIP_OPPONENTS or _rivals[i] < 0 or _rivals[i] >= CarList.PATHS.size() \
+		if _rivals.size() != GameSettings.CHAMPIONSHIP_OPPONENTS or _rivals[i] < 0 or _rivals[i] >= CarList.get_count() \
 				or _rivals.count(_rivals[i]) != 1:
 			return false
 	for order in results:
@@ -155,4 +155,4 @@ static func _is_sensible() -> bool:
 		sorted.sort()
 		if sorted != Array(drivers):
 			return false
-	return _car >= 0 and _car < CarList.PATHS.size() and _laps in GameSettings.LAP_CHOICES
+	return _car >= 0 and _car < CarList.get_count() and _laps in GameSettings.LAP_CHOICES

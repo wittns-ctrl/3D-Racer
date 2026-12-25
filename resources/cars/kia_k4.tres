@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/kia_k4/kia_k4.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Kia K4 Hatchback"
+model = ExtResource("2")
+map_color = Color(0.95, 0.75, 0.1, 1)
+engine_power = 4000.0
+top_speed = 126.0
+brake_strength = 58.0
+front_grip = 2.1
+rear_grip = 2.1
+engine_pitch = 0.95
+drive = 1
+front_wheel = Vector3(0.8029, 0.3271, 1.36)
+rear_wheel = Vector3(0.8029, 0.3271, -1.36)
+front_radius = 0.3271
+rear_radius = 0.3271
+body_low = Vector3(-1.03, 0.1, -2.175)
+body_high = Vector3(1.03, 1.4, 2.268)
+bumper_view = Vector3(0, 0.55, 2.318)
+cockpit_view = Vector3(0.36, 1.17, -0.07)
+bonnet_view = Vector3(0, 1.2, 0.85)
+gauges_style = 2
+gauges_color = Color(0.6, 0.8, 1, 1)
+gauges_place = Vector3(0.36, 0.955, 0.59)
+gauges_size = Vector2(0.29, 0.112)
+gauges_tilt = 20.0
+rims = Array[String](["kia_rim"])
+calipers = Array[String](["kia_roof"])

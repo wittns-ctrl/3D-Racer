@@ -14,3 +14,6 @@ export_credentials.cfg
 *~
 *.swp
 .vscode/
+
+# May not be shared: the license of this model only allows using it, not giving the file away
+/assets/cars/kia_k4/

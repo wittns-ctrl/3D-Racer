@@ -77,7 +77,7 @@ static func _load() -> void:
 	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
-	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.PATHS.size() - 1)
+	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.get_count() - 1)
 
 
 static func apply_volume() -> void:
@@ -101,7 +101,7 @@ static func get_opponent_count() -> int:
 ## Picks a different car for every rival. The menu does this for each race.
 static func pick_rivals() -> void:
 	_rivals.clear()
-	for index in CarList.PATHS.size():
+	for index in CarList.get_count():
 		if index != car:
 			_rivals.append(index)
 	_rivals.shuffle()

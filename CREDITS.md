@@ -49,15 +49,42 @@ covers the 3D model, not these trademarks.
 - **Ford Mustang GT3** (`assets/cars/mustang_gt3/`): from the file
   `ford-mustang-gt3.zip`. The file says "copyright VTX".
   **License unknown, to be confirmed.**
+- **Audi RS5** (`assets/cars/audi_rs5/`): "Audi RS5"
+  (https://sketchfab.com/3d-models/audi-rs5-75d636ab26b1423ca61ffd0fd758fd0a)
+  by WillisChiejina (https://sketchfab.com/WillisChiejina), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Nissan Skyline GT-R R34** (`assets/cars/gtr_r34/`): "GTR-r34"
+  (https://sketchfab.com/3d-models/gtr-r34-f040d64eefbb41fc9766aef2fd1f0f0a)
+  by ARjun.JS (https://sketchfab.com/ARjun.JS), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Rally Car** (`assets/cars/rally_car/`): "Rally Car"
+  (https://sketchfab.com/3d-models/rally-car-e0dfd3b6d19947df85002fd8de0a3a02)
+  by SpatialNeglect (https://sketchfab.com/jeandiz), licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+- **Oldsmobile Cutlass Supreme** (`assets/cars/cutlass/`): "Oldsmobile Cutlass Supreme Sedan '71"
+  (https://sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab)
+  by Barbo (https://sketchfab.com/barbo-autos), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Lamborghini Gallardo** (`assets/cars/gallardo/`): "Lamborghini Gallardo 2010"
+  (https://sketchfab.com/3d-models/lamborghini-gallardo-2010-ff0eb2242d0e42eb8b7034b4db639e56)
+  by Artem P (https://sketchfab.com/temp0.crazy), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Tesla Cybertruck** (`assets/cars/cybertruck/`): "Tesla // Cyber truck"
+  (https://sketchfab.com/3d-models/tesla-cyber-truck-75ab7668aad54e5886712f556ab78abc)
+  by Alpaq (https://sketchfab.com/Alpaq), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Pagani Zonda Cinque** (`assets/cars/zonda/`): "2010 Pagani Zonda Cinque Roadster"
+  (https://sketchfab.com/3d-models/2010-pagani-zonda-cinque-roadster-b9c91454535f4709981e9c0fc58df7ba)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+- **Kia K4 Hatchback** (`assets/cars/kia_k4/`): "Kia K4 Hatchback (2025)"
+  (https://sketchfab.com/3d-models/kia-k4-hatchback-2025-816cdf6932b5480988448fc2253b3d47)
+  by geyges (https://sketchfab.com/geyges), licensed under SKETCHFAB Standard (https://sketchfab.com/licenses)
+  This license allows using the model, but not giving the file away. It is not Creative
+  Commons, so Git ignores the file and it isn't on GitHub. Without it the game leaves out the Kia.
 
 **Changes made to all of these:** scaled to real size, wheels and brakes separated
 so they can turn, heavy meshes simplified, textures made smaller, and paint and
-glass materials adjusted. The Lotus Emeya is CC BY-NC-SA, so the changed model has
-the same license.
+glass materials adjusted. The Lotus Emeya and the Pagani Zonda are CC BY-NC-SA, so the changed
+models have the same license. The windows of the Audi were cut free, and the plain insides of the
+Gallardo and the Cutlass were taken out.
 
 **Interiors made for this project:** `assets/cars/cockpits/` (by `tools/build_cockpits.py`).
-The roof lining of the Challenger's interior is made from the body of the Challenger model
-above, so its CC-BY-4.0 credit applies there too. In the other models the steering wheel is
+The roof linings and door linings of the Challenger, Audi, Skyline, Cutlass, Gallardo and
+Cybertruck are made from the bodies of the models above, so their CC-BY-4.0 credits apply there too. In the other models the steering wheel is
 cut out when Godot imports them, so it can turn. The downloaded files are unchanged by this.
 
 **Driver made for this project:** `assets/driver/` (by `tools/build_driver.py`).

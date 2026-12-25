@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/gtr_r34/gtr_r34.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/cars/cockpits/gtr_r34.glb" id="3"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Nissan Skyline GT-R R34"
+model = ExtResource("2")
+map_color = Color(0.1, 0.2, 0.85, 1)
+engine_power = 4300.0
+top_speed = 128.0
+brake_strength = 62.0
+front_grip = 2.2
+rear_grip = 2.25
+engine_pitch = 1.02
+drive = 2
+front_wheel = Vector3(0.7135, 0.3456, 1.3325)
+rear_wheel = Vector3(0.7127, 0.3456, -1.3325)
+front_radius = 0.3456
+rear_radius = 0.3456
+body_low = Vector3(-0.972, 0.1, -2.334)
+body_high = Vector3(0.972, 1.335, 2.247)
+bumper_view = Vector3(0, 0.55, 2.297)
+cockpit_view = Vector3(-0.321, 1.08, -0.2)
+bonnet_view = Vector3(0, 1.15, 0.75)
+gauges_style = 1
+gauges_color = Color(1, 0.45, 0.15, 1)
+gauges_place = Vector3(-0.321, 0.86, 0.44)
+gauges_size = Vector2(0.3, 0.1)
+gauges_tilt = 10.0
+interior = ExtResource("3")
+is_interior_always_shown = true
+rims = Array[String](["gtr_rim"])
+calipers = Array[String](["gtr_caliper"])

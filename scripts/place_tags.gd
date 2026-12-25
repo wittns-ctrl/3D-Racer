@@ -34,7 +34,7 @@ func _draw() -> void:
 	# Backwards, so the car in front is drawn last, on top.
 	for i in range(race.standings.size() - 1, -1, -1):
 		var car := race.standings[i].car
-		if car == race.player:
+		if not is_instance_valid(car) or car == race.player:
 			continue
 		var spot := car.get_global_transform_interpolated().origin + Vector3.UP * height
 		var distance := camera.global_position.distance_to(spot)
