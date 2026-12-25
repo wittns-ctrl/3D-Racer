@@ -110,5 +110,10 @@ func get_surface(wheel: CarWheel) -> CarWheel.Surface:
 	return CarWheel.Surface.ASPHALT
 
 
+## The route is a bit smoother than the road, so leave more room.
+func _get_grid_height() -> float:
+	return 0.35
+
+
 func _get_step() -> float:
 	return 3.0

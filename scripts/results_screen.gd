@@ -10,6 +10,8 @@ const DELAY: float = 1.5
 ## Space is both the handbrake and "press this button". The buttons wait this
 ## long, so braking at the finish doesn't restart the race by accident.
 const BUTTON_DELAY: float = 1.0
+## With more cars than this, the rows are smaller, so the buttons stay on the screen.
+const BIG_ROWS: int = 5
 const PLAYER_COLOR := Color(1.0, 0.82, 0.3)
 
 ## Counts up after the finish. Negative = the player is still racing.
@@ -67,9 +69,14 @@ func _process(delta: float) -> void:
 func _on_player_finished() -> void:
 	_time_since_finish = 0.0
 	var place := race.get_player_place()
-	Music.play(Music.WIN if place == 1 else Music.RESULTS)
-	_title.text = "You win!" if place == 1 else "You finished %s" % TextFormat.place(place)
-	if place == 1:
+	# Without rivals there is nobody to beat.
+	var is_alone := race.standings.size() == 1
+	var has_won := place == 1 and not is_alone
+	Music.play(Music.WIN if has_won else Music.RESULTS)
+	_title.text = "You win!" if has_won else "You finished %s" % TextFormat.place(place)
+	if is_alone:
+		_title.text = "Finished"
+	if has_won:
 		Progress.add_win(GameSettings.track)
 	if Championship.is_racing:
 		Championship.record(race.standings, race.player)
@@ -96,13 +103,12 @@ func _show_rows(rows: Array[Array], player_row: int) -> void:
 	var cell_count := rows.size() * rows[0].size()
 	_table.columns = rows[0].size()
 	while _table.get_child_count() < cell_count:
-		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 24)
-		_table.add_child(label)
+		_table.add_child(Label.new())
 	for i in _table.get_child_count():
 		var cell := _table.get_child(i) as Label
 		cell.visible = i < cell_count
 		if cell.visible:
+			cell.add_theme_font_size_override("font_size", 24 if rows.size() <= BIG_ROWS else 19)
 			var row := floori(float(i) / _table.columns)
 			cell.text = rows[row][i % _table.columns]
 			cell.modulate = PLAYER_COLOR if row == player_row else Color.WHITE

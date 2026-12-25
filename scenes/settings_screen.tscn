@@ -123,6 +123,15 @@ label = "Graphics"
 choices = PackedStringArray("Low", "Medium", "High")
 text = "Graphics"
 
+[node name="DrivingLine" type="Button" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(380, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+script = ExtResource("choice")
+label = "Braking line"
+choices = PackedStringArray("Off", "Corners", "Full")
+text = "Braking line"
+
 [node name="Vibration" type="Button" parent="Shade/Centre/Panel/Rows"]
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2

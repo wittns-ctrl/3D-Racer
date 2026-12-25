@@ -5,8 +5,8 @@ extends Car
 ## round other cars.
 
 @export_group("Opponent")
-## 0, 1 or 2. Each rival drives a different car.
-@export_range(0, 2, 1) var rival_number: int = 0
+## Counts from 0. Each rival drives a different car.
+@export_range(0, 6, 1) var rival_number: int = 0
 ## How fast this driver is. 1 = very fast, 0.8 = easy to beat. The difficulty
 ## chosen in the main menu makes everyone a little faster or slower.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.95
@@ -29,8 +29,6 @@ const SIDE_ROOM: float = 2.6
 const BLIND_SPOT: float = 5.0
 ## Speed for squeezing round a stopped car, in m/s.
 const CREEP_SPEED: float = 3.0
-## How hard the road may drop away under the car, in m/s². Gravity is 9.8.
-const CREST_GRIP: float = 4.5
 ## How quickly the car moves across the road to pass, in m/s.
 const PASSING_SPEED: float = 4.5
 
@@ -66,7 +64,8 @@ func _ready() -> void:
 	if track.rival_braking > 0.0:
 		expected_braking = track.rival_braking
 	_line = track.get_racing_line()
-	_plan_speeds()
+	_speeds = _line.get_speeds(corner_grip, expected_braking, top_speed / 3.6,
+			pace + GameSettings.PACE_CHANGE[GameSettings.difficulty])
 	_get_ready()
 
 
@@ -83,24 +82,6 @@ func _get_ready() -> void:
 	_times_stuck = 0
 	var along := track.get_along(global_position)
 	_dodge = track.get_side_offset(global_position, along) - _line.get_offset(along)
-
-
-## Works out how fast to go everywhere, slowing down in time for each corner.
-func _plan_speeds() -> void:
-	var count := _line.bends.size()
-	var real_pace := pace + GameSettings.PACE_CHANGE[GameSettings.difficulty]
-	_speeds.resize(count)
-	var fastest := top_speed / 3.6
-	for i in count:
-		var corner_speed := sqrt(corner_grip / maxf(_line.bends[i], 0.0001))
-		# Any faster over a hilltop, and the car would take off.
-		var crest_speed := sqrt(CREST_GRIP / maxf(_line.crests[i], 0.0001))
-		_speeds[i] = minf(minf(corner_speed, crest_speed), fastest) * real_pace
-	# Go backwards from each corner. Twice, because the track is a loop.
-	for n in range(count * 2 - 1, -1, -1):
-		var next := _speeds[(n + 1) % count]
-		var can_brake_from := sqrt(next * next + 2.0 * expected_braking * _line.slice_length)
-		_speeds[n % count] = minf(_speeds[n % count], can_brake_from)
 
 
 func _read_controls(delta: float) -> void:

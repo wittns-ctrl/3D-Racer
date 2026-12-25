@@ -112,11 +112,12 @@ func get_spot(along: float, side_offset: float) -> Vector3:
 func get_grid_place(place: int) -> Transform3D:
 	if _points.is_empty():
 		_measure()
-	var along := start_line - 4.0 - 6.0 * place
-	var slice := posmod(int(along / _slice_length), _points.size())
+	var along := fposmod((start_line - 4.0 - 6.0 * place) / _slice_length, _points.size())
+	var slice := int(along)
 	var side := -2.5 if place % 2 == 0 else 2.5
 	var forward := _rights[slice].cross(Vector3.DOWN)
-	var spot := _beside(slice, side, 0.35)
+	var spot := _beside(slice, side, _get_grid_height()).lerp(
+			_beside(slice + 1, side, _get_grid_height()), along - slice)
 	return Transform3D(Basis(Vector3.UP, atan2(forward.x, forward.z)), spot)
 
 
@@ -207,6 +208,11 @@ func _queue_rebuild() -> void:
 	await get_tree().create_timer(0.4).timeout
 	_rebuild_queued = false
 	build()
+
+
+## Cars on the grid start this high above the route, and settle on the road.
+func _get_grid_height() -> float:
+	return 0.05
 
 
 ## Distance between road slices.

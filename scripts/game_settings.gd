@@ -9,6 +9,9 @@ const MENU_SCENE: String = "res://scenes/main_menu.tscn"
 const RACE_SCENE: String = "res://scenes/main.tscn"
 ## The laps the menu offers.
 const LAP_CHOICES: Array[int] = [1, 3, 5, 10]
+## Rivals in a championship race. A single race can have from 0 to MOST_OPPONENTS.
+const CHAMPIONSHIP_OPPONENTS: int = 3
+const MOST_OPPONENTS: int = 7
 ## Added to every opponent's pace. 0.01 is about 0.3 seconds a lap.
 const PACE_CHANGE: Dictionary[Difficulty, float] = {
 	Difficulty.EASY: -0.1,
@@ -18,6 +21,8 @@ const PACE_CHANGE: Dictionary[Difficulty, float] = {
 
 static var laps: int = 3
 static var difficulty: Difficulty = Difficulty.NORMAL
+## Rivals in single races.
+static var opponents: int = 3
 ## Ordinary cars on the road in single races.
 static var traffic: bool = true
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
@@ -29,6 +34,8 @@ static var music: int = 70
 static var fullscreen: bool = false
 ## The player changes gear, instead of the car.
 static var manual_gears: bool = false
+## The dashes on the road that show where to brake.
+static var driving_line: DrivingLine.Mode = DrivingLine.Mode.FULL
 ## Lets the gamepad shake.
 static var vibration: bool = true
 ## A place in TrackList.
@@ -60,6 +67,8 @@ static func _load() -> void:
 		laps = saved_laps
 	difficulty = clampi(int(file.get_value("race", "difficulty", difficulty)), 0, 2) as Difficulty
 	traffic = bool(file.get_value("race", "traffic", traffic))
+	opponents = clampi(int(file.get_value("race", "opponents", opponents)), 0, MOST_OPPONENTS)
+	driving_line = clampi(int(file.get_value("display", "driving_line", driving_line)), 0, 2) as DrivingLine.Mode
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
@@ -84,7 +93,12 @@ static func apply_fullscreen() -> void:
 			else DisplayServer.WINDOW_MODE_WINDOWED)
 
 
-## Picks three different cars for the rivals. The menu does this for each race.
+## How many rivals the next race has.
+static func get_opponent_count() -> int:
+	return CHAMPIONSHIP_OPPONENTS if Championship.is_racing else opponents
+
+
+## Picks a different car for every rival. The menu does this for each race.
 static func pick_rivals() -> void:
 	_rivals.clear()
 	for index in CarList.PATHS.size():
@@ -93,8 +107,9 @@ static func pick_rivals() -> void:
 	_rivals.shuffle()
 
 
+## The cars for a championship.
 static func get_rivals() -> Array[int]:
-	return _rivals.slice(0, 3)
+	return _rivals.slice(0, CHAMPIONSHIP_OPPONENTS)
 
 
 static func set_rivals(rivals: Array[int]) -> void:
@@ -102,7 +117,7 @@ static func set_rivals(rivals: Array[int]) -> void:
 
 
 static func get_rival_car(number: int) -> int:
-	if _rivals.is_empty() or car in _rivals.slice(0, 3):
+	if number >= _rivals.size() or car in _rivals:
 		pick_rivals()
 	return _rivals[number]
 
@@ -112,6 +127,8 @@ static func save() -> void:
 	file.set_value("race", "laps", laps)
 	file.set_value("race", "difficulty", difficulty)
 	file.set_value("race", "traffic", traffic)
+	file.set_value("race", "opponents", opponents)
+	file.set_value("display", "driving_line", driving_line)
 	file.set_value("display", "graphics", graphics)
 	file.set_value("display", "camera_view", camera_view)
 	file.set_value("display", "fullscreen", fullscreen)

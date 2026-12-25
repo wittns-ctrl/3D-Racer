@@ -19,6 +19,7 @@ var _daylight: Node
 @onready var _music_label: Label = $Shade/Centre/Panel/Rows/Music/Percent
 @onready var _fullscreen: ChoiceButton = $Shade/Centre/Panel/Rows/Fullscreen
 @onready var _graphics: ChoiceButton = $Shade/Centre/Panel/Rows/Graphics
+@onready var _driving_line: ChoiceButton = $Shade/Centre/Panel/Rows/DrivingLine
 @onready var _vibration: ChoiceButton = $Shade/Centre/Panel/Rows/Vibration
 @onready var _gears: ChoiceButton = $Shade/Centre/Panel/Rows/Gears
 @onready var _back_button: Button = $Shade/Centre/Panel/Rows/Back
@@ -40,6 +41,8 @@ func _ready() -> void:
 	_graphics.chosen.connect(_daylight.choose_quality)
 	# F1, F2 and F3 work here too.
 	_daylight.quality_chosen.connect(_graphics.show_choice)
+	_driving_line.chosen.connect(func(index: int) -> void:
+		GameSettings.driving_line = index as DrivingLine.Mode)
 	_vibration.chosen.connect(func(index: int) -> void: GameSettings.vibration = index == 1)
 	_gears.chosen.connect(func(index: int) -> void: GameSettings.manual_gears = index == 1)
 	_back_button.pressed.connect(close)
@@ -52,6 +55,7 @@ func open() -> void:
 	_show_volume()
 	_fullscreen.show_choice(int(GameSettings.fullscreen))
 	_graphics.show_choice(GameSettings.graphics)
+	_driving_line.show_choice(GameSettings.driving_line)
 	_vibration.show_choice(int(GameSettings.vibration))
 	_gears.show_choice(int(GameSettings.manual_gears))
 	show()

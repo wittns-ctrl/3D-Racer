@@ -35,6 +35,7 @@ const GO_TIME: float = 1.0
 @onready var _wrong_way: Control = $WrongWay
 @onready var _wrong_way_help: Label = $WrongWay/Rows/Help
 @onready var _map: MiniMap = $MiniMap
+@onready var _place_tags: PlaceTags = $PlaceTags
 
 var _gap_wait: float = 0.0
 var _medal: Progress.Medal = Progress.Medal.NONE
@@ -56,6 +57,7 @@ func _ready() -> void:
 	_goal_label.visible = race != null
 	if race != null:
 		_map.show_track(race.track, race.player)
+		_place_tags.race = race
 		_medal = Progress.get_medal(GameSettings.track)
 		_show_goal()
 

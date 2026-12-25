@@ -21,10 +21,11 @@
 [ext_resource type="Script" path="res://scripts/road_reflections.gd" id="reflections"]
 [ext_resource type="Script" path="res://scripts/passing_sound.gd" id="passing"]
 [ext_resource type="AudioStream" path="res://assets/audio/car_passing.wav" id="passing_sound"]
+[ext_resource type="Script" path="res://scripts/driving_line.gd" id="driving_line"]
 
 [node name="Main" type="Node3D" node_paths=PackedStringArray("grid")]
 script = ExtResource("race_scene")
-grid = [NodePath("Rival1"), NodePath("Rival2"), NodePath("Rival3"), NodePath("Car")]
+grid = [NodePath("Rival1"), NodePath("Rival2"), NodePath("Rival3"), NodePath("Rival4"), NodePath("Rival5"), NodePath("Rival6"), NodePath("Rival7"), NodePath("Car")]
 
 [node name="Daylight" parent="." instance=ExtResource("1")]
 
@@ -59,6 +60,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -108)
 pace = 0.91
 reaction_time = 0.3
 track = NodePath("../Track")
+
+[node name="Rival4" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
+rival_number = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -114)
+pace = 0.9
+reaction_time = 0.4
+track = NodePath("../Track")
+
+[node name="Rival5" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
+rival_number = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -120)
+pace = 0.885
+reaction_time = 0.3
+track = NodePath("../Track")
+
+[node name="Rival6" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
+rival_number = 5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -126)
+pace = 0.87
+reaction_time = 0.45
+track = NodePath("../Track")
+
+[node name="Rival7" parent="." node_paths=PackedStringArray("track") instance=ExtResource("opponent")]
+rival_number = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -132)
+pace = 0.86
+reaction_time = 0.35
+track = NodePath("../Track")
+
+[node name="DrivingLine" type="Node3D" parent="." node_paths=PackedStringArray("track", "car")]
+script = ExtResource("driving_line")
+track = NodePath("../Track")
+car = NodePath("../Car")
 
 [node name="FollowCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 2.65, -120)

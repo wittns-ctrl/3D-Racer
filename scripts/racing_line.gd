@@ -6,6 +6,8 @@ extends RefCounted
 ## How many slices apart the points being smoothed are, from coarse to fine.
 const PASSES: Array[int] = [16, 8, 4, 2]
 const ROUNDS: int = 50
+## How hard the road may drop away under a car, in m/s². Gravity is 9.8.
+const CREST_GRIP: float = 4.5
 
 ## How far to the right of the middle of the road the line is, at each slice.
 var offsets: PackedFloat32Array
@@ -50,3 +52,21 @@ func get_offset(along: float) -> float:
 	var place := fposmod(along / slice_length, offsets.size())
 	var slice := int(place) % offsets.size()
 	return lerpf(offsets[slice], offsets[(slice + 1) % offsets.size()], place - floorf(place))
+
+
+## The fastest sensible speed at each slice in m/s, slowing down in time for each corner.
+## grip is sideways and braking backwards, both in m/s². A pace of 1 is the limit.
+func get_speeds(grip: float, braking: float, fastest: float, pace: float) -> PackedFloat32Array:
+	var count := bends.size()
+	var speeds := PackedFloat32Array()
+	speeds.resize(count)
+	for i in count:
+		var corner_speed := sqrt(grip / maxf(bends[i], 0.0001))
+		# Any faster over a hilltop, and the car would take off.
+		var crest_speed := sqrt(CREST_GRIP / maxf(crests[i], 0.0001))
+		speeds[i] = minf(minf(corner_speed, crest_speed), fastest) * pace
+	# Go backwards from each corner. Twice, because the track is a loop.
+	for n in range(count * 2 - 1, -1, -1):
+		var next := speeds[(n + 1) % count]
+		speeds[n % count] = minf(speeds[n % count], sqrt(next * next + 2.0 * braking * slice_length))
+	return speeds

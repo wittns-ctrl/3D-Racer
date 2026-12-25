@@ -146,8 +146,8 @@ static func _is_sensible() -> bool:
 	var drivers := _rivals.duplicate()
 	drivers.append(PLAYER)
 	drivers.sort()
-	for i in 3:
-		if _rivals.size() != 3 or _rivals[i] < 0 or _rivals[i] >= CarList.PATHS.size() \
+	for i in GameSettings.CHAMPIONSHIP_OPPONENTS:
+		if _rivals.size() != GameSettings.CHAMPIONSHIP_OPPONENTS or _rivals[i] < 0 or _rivals[i] >= CarList.PATHS.size() \
 				or _rivals.count(_rivals[i]) != 1:
 			return false
 	for order in results:

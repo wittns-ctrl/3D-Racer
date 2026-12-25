@@ -221,6 +221,12 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `paint_key`, the main colour of that picture. Only the player's car has a style.
 - Tyres change grip a little (`CarStyle.TYRE_GRIP`). Rivals always drive on road tyres.
 - `StartLights` (home circuit) go out at GO.
+- `DrivingLine` draws the dashes on the road: green, yellow = lift off, red = brake. It uses the
+  speeds of `RacingLine.get_speeds()`, like the rivals. Off, Corners or Full in the settings.
+- `PlaceTags` (in the Hud) draws the signs 1st, 2nd and so on above the other cars.
+- `GameSettings.opponents` is 0 to 7 (single races). `main.tscn` has all seven rivals, and
+  `race_scene.gd` takes away the ones that aren't wanted, before the scene is on screen.
+  Don't add cars later: `Race` counts them when it is ready. The championship always has 3.
 - The sky is lifted (`horizon_lift` in `daylight.tscn`) on every map, to hide the photo's town.
 
 ## Commands
