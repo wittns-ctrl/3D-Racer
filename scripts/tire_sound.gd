@@ -3,7 +3,7 @@ extends CarSound
 
 @export var effects: TireEffects
 ## Overall loudness.
-@export_range(-40.0, 6.0, 0.5, "suffix:dB") var volume: float = -9.0
+@export_range(-40.0, 6.0, 0.5, "suffix:dB") var volume: float = -6.5
 
 var _loudness: float = 0.0
 var _squeal: Node

@@ -129,6 +129,19 @@ Chosen by the project owner. The names come from the file names:
 - **Changes made:** loudness evened out, the music cut into loops (except the winning
   piece), and the silence before the crash removed.
 
+## Tire sound
+
+Chosen by the project owner:
+
+- "Nissan Maxima Burnout 04-25-2009" by freesound_community
+  (`freesound_community-nissan-maxima-burnout-04-25-2009-6344.mp3`)
+
+- **Source and license:** the file name matches the style used by Pixabay
+  (https://pixabay.com/service/license-summary/). To be confirmed.
+- **Files:** `assets/audio/tire_squeal.wav`
+- **Changes made:** the steady squeal was cut out and made into a loop, and the low
+  engine noise was removed.
+
 ## Logo
 
 The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.
@@ -136,7 +149,7 @@ The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.
 
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, light crash, scraping, tire and menu sounds,
+The road, curbs, barriers, grass, cones, ramps, light crash, scraping and menu sounds,
 shaders and scripts were made for
 this project and use no other downloaded assets.
 
