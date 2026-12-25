@@ -54,7 +54,7 @@ static func is_in_progress() -> bool:
 
 
 static func is_complete() -> bool:
-	return results.size() >= TrackList.PATHS.size()
+	return results.size() >= TrackList.get_count()
 
 
 static func get_car() -> int:

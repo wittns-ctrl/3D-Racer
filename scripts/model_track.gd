@@ -10,7 +10,9 @@ const ROAD_GROUP: StringName = &"road_surface"
 ## Those that are kerbs are in this one too.
 const KERB_GROUP: StringName = &"kerb_surface"
 ## The start of the names of gravel materials. Gravel is no road, so it has no puddles.
-const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl"]
+const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl", "GRVL_MOTEGI"]
+## The start of the names of pavements. They feel like a road, but keep their own look.
+const PAVEMENTS: Array[String] = ["PAVE_"]
 ## Ground where grass blades grow.
 const GRASS_GROUP: StringName = &"grass_surface"
 const ROAD_SHADER: Shader = preload("res://shaders/track_road.gdshader")
@@ -55,7 +57,7 @@ func _improve_road() -> void:
 			var old := part.mesh.surface_get_material(surface) as BaseMaterial3D
 			if old == null or old.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED \
 					or part.get_surface_override_material(surface) != null \
-					or Scenery.starts_with_any(old.resource_name, GRAVEL):
+					or Scenery.starts_with_any(old.resource_name, GRAVEL + PAVEMENTS):
 				continue
 			if not made.has(old):
 				made[old] = _make_road(old)

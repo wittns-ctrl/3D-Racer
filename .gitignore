@@ -17,3 +17,4 @@ export_credentials.cfg
 
 # May not be shared: the license of this model only allows using it, not giving the file away
 /assets/cars/kia_k4/
+/assets/tracks/motor_city/

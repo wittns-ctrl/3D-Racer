@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/tracks/highway/highway.gltf" id="model"]
+[ext_resource type="Curve3D" path="res://resources/tracks/highway.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/highway.res" id="people"]
+
+[node name="Highway" type="Path3D"]
+curve = ExtResource("route")
+script = ExtResource("script")
+people = ExtResource("people")
+wetness = 0.12
+cracks = 0.6
+road_width = 10.0
+start_line = 120.0
+speed_boost = 1.8
+rival_corner_grip = 15.0
+rival_braking = 9.0
+fall_limit = -30.0
+
+[node name="Model" parent="." instance=ExtResource("model")]

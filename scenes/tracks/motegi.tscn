@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/tracks/motegi/motegi.gltf" id="model"]
+[ext_resource type="Curve3D" path="res://resources/tracks/motegi.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/motegi.res" id="people"]
+
+[node name="Motegi" type="Path3D"]
+curve = ExtResource("route")
+script = ExtResource("script")
+people = ExtResource("people")
+wetness = 0.15
+cracks = 0.5
+road_width = 12.0
+start_line = 120.0
+speed_boost = 1.7
+rival_corner_grip = 15.0
+rival_braking = 9.0
+fall_limit = -45.0
+
+[node name="Model" parent="." instance=ExtResource("model")]

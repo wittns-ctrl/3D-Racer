@@ -18,13 +18,13 @@ const SURFACES: int = 8
 ## The start of the material names of real stands. Tents and roofs rise like a stand too.
 const SEATS: Array[String] = [
 	"Object2121", "Object11Mtl", "NODE.001", "GSTANDBASE", "328", "346", "352", "367", "gstands1",
-	"Meshesbldgtexturedmaterialbldgpf", "Meshesbldgtexturedmaterialconcrtb",
+	"Meshesbldgtexturedmaterialbldgpf", "Meshesbldgtexturedmaterialconcrtb", "gstand",
 ]
 ## Seats and railings of Silverstone. People may touch these.
 const FURNITURE: Array[String] = ["objects1", "metals1", "misc.", "structures"]
 ## The start of the material names of banks without seats, beside the grass in Scenery.GRASS.
 const BANKS: Array[String] = [
-	"Meshesrdgrass", "Meshesblyatcatimport2hillb", "Mesheshilla", "top2", "grass_NM", "sand",
+	"Meshesrdgrass", "Meshesblyatcatimport2hillb", "Mesheshilla", "top2", "grass_NM", "sand", "SNOW_",
 ]
 ## More people than this only make the game slower.
 const MOST_SITTING: int = 7000

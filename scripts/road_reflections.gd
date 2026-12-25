@@ -14,13 +14,13 @@ extends Node3D
 
 const HEIGHT: float = 2.5
 const ROOF_HEIGHT: float = 14.0
-## A probe is black while it takes its picture, which happens when it first comes into
-## view. It is only used this many seconds after that.
-const PICTURE_TIME: float = 0.6
+## A probe takes its picture in several drawn frames, and only one probe at a time does so.
+## It is switched on after this many frames of its own, or it would show random colours.
+const PICTURE_FRAMES: float = 24.0
 ## Every kind of object uses the probe's reflections.
 const EVERYTHING: int = 0xFFFFF
 
-## Probes that aren't ready, and how long they have been in view.
+## Probes that aren't ready, and how many frames they have had.
 var _waiting: Dictionary[ReflectionProbe, float] = {}
 
 
@@ -31,16 +31,19 @@ func _ready() -> void:
 	_place_probes()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
-	for probe: ReflectionProbe in _waiting.keys():
-		if _waiting[probe] > 0.0 or camera.is_position_in_frustum(probe.global_position):
-			_waiting[probe] += delta
-			if _waiting[probe] > PICTURE_TIME:
-				probe.reflection_mask = EVERYTHING
-				_waiting.erase(probe)
+	# A probe that isn't in view doesn't work on its picture.
+	var working := _waiting.keys().filter(func(probe: ReflectionProbe) -> bool:
+		return camera.is_position_in_frustum(probe.global_position))
+	for probe: ReflectionProbe in working:
+		# They share the time.
+		_waiting[probe] += 1.0 / working.size()
+		if _waiting[probe] > PICTURE_FRAMES:
+			probe.reflection_mask = EVERYTHING
+			_waiting.erase(probe)
 
 
 func _place_probes() -> void:

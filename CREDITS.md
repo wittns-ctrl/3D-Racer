@@ -94,6 +94,27 @@ owners. This project is not connected to or approved by any of them.
 
 ## Tracks
 
+- **Twin Ring Motegi** (`assets/tracks/motegi/`): "Mobility Resort Motegi (Twin Ring)"
+  (https://sketchfab.com/3d-models/mobility-resort-motegi-twin-ring-c58a54bc35bc4c52984e3cbef912e3a3)
+  by Kevin Love SketchFab (https://sketchfab.com/Tyler_Kevin), licensed under CC-BY-4.0
+  (http://creativecommons.org/licenses/by/4.0/).
+- **Snow Pass** (`assets/tracks/snow_pass/`): made from "Snowy Mountain Road Scene"
+  (https://sketchfab.com/3d-models/snowy-mountain-road-scene-504729dd1afc4ff0a7dd17687ccd71a1)
+  by 99.Miles (https://sketchfab.com/99.Miles), licensed under CC-BY-4.0.
+- **Highway Loop** (`assets/tracks/highway/`): made from "American Road 4-Lane Highway"
+  (https://sketchfab.com/3d-models/american-road-4-lane-highway-760b272dad2444f4aed3633a1c9e8646)
+  by jimbogies (https://sketchfab.com/jimbogies), licensed under CC-BY-4.0.
+- **Motor City** (`assets/tracks/motor_city/`, not in the repository): "burnout revenge - motor
+  city long circuit"
+  (https://sketchfab.com/3d-models/burnout-revenge-motor-city-long-circuit-faae901ef1c94f6d87dcf29816603dc9)
+  by amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2), licensed under CC-BY-4.0
+  according to its page. The name says it comes from the game Burnout Revenge, so the original
+  rights probably belong to Electronic Arts. That is why Git ignores its files. The game works
+  without them.
+- **Changes made to these four** (`tools/build_tracks.py`): sorted into parts, holes in the
+  ground filled, and Motor City's streets flattened, its lost pictures replaced and its side
+  streets closed. Snow Pass and Highway Loop are whole new laps, built from the road, snow, rock,
+  trees, mountain, grass and signs of a short piece of road.
 - **Monaco Coast** (`assets/tracks/monaco/`): "Asphalt 8 - Monaco/Azure Coast"
   (https://sketchfab.com/3d-models/asphalt-8-monacoazure-coast-234669ebbee74b2c8d5f5e5e5c47b796)
   by amogusstrikesback2, licensed under CC-BY-4.0 according to its page. The name

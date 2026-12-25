@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/tracks/snow_pass/snow_pass.gltf" id="model"]
+[ext_resource type="Curve3D" path="res://resources/tracks/snow_pass.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/snow_pass.res" id="people"]
+
+[node name="SnowPass" type="Path3D"]
+curve = ExtResource("route")
+script = ExtResource("script")
+people = ExtResource("people")
+wetness = 0.1
+cracks = 0.35
+road_width = 10.0
+start_line = 60.0
+speed_boost = 1.4
+rival_corner_grip = 14.0
+rival_braking = 9.0
+fall_limit = -30.0
+
+[node name="Model" parent="." instance=ExtResource("model")]

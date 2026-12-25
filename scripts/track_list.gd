@@ -9,7 +9,14 @@ const PATHS: Array[String] = [
 	"res://scenes/tracks/suzuka.tscn",
 	"res://scenes/tracks/silverstone.tscn",
 	"res://scenes/tracks/spa.tscn",
+	"res://scenes/tracks/motegi.tscn",
+	"res://scenes/tracks/snow_pass.tscn",
+	"res://scenes/tracks/highway.tscn",
+	"res://scenes/tracks/motor_city.tscn",
 ]
+
+## The model of the last track. Git ignores it.
+const LAST_MODEL: String = "res://assets/tracks/motor_city/motor_city.gltf"
 
 ## The middle of each track's road, in the same order. These files are small, so
 ## the menu can draw a map without loading the whole track.
@@ -20,14 +27,20 @@ const ROUTES: Array[String] = [
 	"res://resources/tracks/suzuka.tres",
 	"res://resources/tracks/silverstone.tres",
 	"res://resources/tracks/spa.tres",
+	"res://resources/tracks/motegi.tres",
+	"res://resources/tracks/snow_pass.tres",
+	"res://resources/tracks/highway.tres",
+	"res://resources/tracks/motor_city.tres",
 ]
 
 const NAMES: Array[String] = [
 	"Home Circuit", "Monaco Coast", "Nürburgring GP", "Suzuka", "Silverstone", "Spa 1992",
+	"Twin Ring Motegi", "Snow Pass", "Highway Loop", "Motor City",
 ]
 
 ## Lap times in seconds for bronze, silver and gold. Gold is about as fast as the
-## quickest rival on Normal, who laps in 29.3, 84.1, 102.8, 129.9, 123.5 and 141.9 seconds.
+## quickest rival on Normal, who laps in 29.3, 84.1, 102.8, 129.9, 123.5, 141.9, 115.2, 73.3, 70.6 and
+## 92.2 seconds.
 const MEDAL_TIMES: Array[Array] = [
 	[35.5, 32.0, 29.5],
 	[101.0, 91.5, 84.5],
@@ -35,7 +48,17 @@ const MEDAL_TIMES: Array[Array] = [
 	[156.0, 141.0, 130.5],
 	[149.0, 134.5, 124.5],
 	[171.0, 154.0, 142.5],
+	[139.0, 126.0, 116.0],
+	[89.0, 80.0, 74.0],
+	[86.0, 77.5, 71.5],
+	[112.0, 101.0, 93.0],
 ]
+
+
+## How many tracks this copy of the game has. The model of the last one may not be shared, so
+## it can be missing.
+static func get_count() -> int:
+	return PATHS.size() if ResourceLoader.exists(LAST_MODEL) else PATHS.size() - 1
 
 
 static func get_route(index: int) -> Curve3D:

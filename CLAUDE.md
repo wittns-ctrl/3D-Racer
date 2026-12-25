@@ -8,7 +8,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   engine and crash sounds, slippery grass, a pause menu, three opponents, a race
   with countdown, places, laps, results and a map, a main menu, and the first
   test area.
-- Done: seventeen cars, six tracks and five camera views.
+- Done: seventeen cars, ten tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
@@ -157,8 +157,18 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `Progress` counts stars: medals (from the saved best laps and `TrackList.MEDAL_TIMES`),
   first wins and the championship. `CarList.STARS_NEEDED` says how many unlock each car.
   Rivals may drive locked cars.
-- `Championship` holds and saves the six-race championship. `results_screen.gd` records each
+- `Championship` holds and saves the championship: one race on every track. `results_screen.gd` records each
   race and leads to the next one.
+- Motegi, Snow Pass, Highway Loop and Motor City are made by `tools/build_tracks.py` from the
+  downloaded models (one name and folder at a time). Change the script, not the models. After
+  changing a route, run it and `tools/place_people.gd` again. For the two made-up laps, the
+  script also writes the route.
+- Motor City's model comes from a commercial game: Git ignores `assets/tracks/motor_city/`. It
+  must stay the last track in `TrackList`, which leaves it out when the file is missing. Use
+  `TrackList.get_count()`, never `PATHS.size()`.
+- Materials whose names start with `PAVE_` drive like a road but keep their own look
+  (`ModelTrack.PAVEMENTS`). `Scenery.BETTER` swaps in the game's own materials by name, like the
+  snow (`snow_ground.gdshader`: rock where the land is steep).
 - A new track also needs medal times. Tests can run faster than real time with
   `--headless --fixed-fps 60`.
 - Side offsets on the track are positive to the right.
@@ -201,8 +211,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `passing_sound.gd` plays the whoosh when two cars pass each other.
 - Tar and rubber are only for looks. Puddles have less grip. `wetness` is on each big track's node, and in
   `materials/track/road.tres` for the home circuit.
-- `road_reflections.gd` places the reflection probes. A probe is black until it has taken its
-  picture, so it is only switched on after that.
+- `road_reflections.gd` places the reflection probes. A probe shows random colours until it has
+  taken its picture, so it is only switched on after enough drawn frames.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
 - Medium stays around 10 ms of GPU time on the owner's laptop (up to 12.5 ms at the home start line). High doesn't reach 60 FPS there.
 

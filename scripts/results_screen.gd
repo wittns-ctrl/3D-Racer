@@ -156,7 +156,7 @@ func _show_championship_table() -> void:
 	_show_rows(rows, place)
 	var next := Championship.results.size()
 	if not Championship.is_complete():
-		_title.text = "After race %d of %d" % [next, TrackList.PATHS.size()]
+		_title.text = "After race %d of %d" % [next, TrackList.get_count()]
 		_again_button.text = "Next: %s" % TrackList.NAMES[next]
 		return
 	_title.text = "You are the champion!" if place == 0 else "You came %s" % TextFormat.place(place + 1)

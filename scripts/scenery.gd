@@ -9,7 +9,7 @@ const GRASS_SHADER: Shader = preload("res://shaders/track_grass.gdshader")
 const FOLIAGE: Array[String] = [
 	"Object5121", "Object4821", "Object5521", "Meshespinewall", "TREE", "SHRUB", "trees",
 	"Meshespinepine", "Meshessegwide", "mon_sidehills_tga.004_13", "mon_sidehills_tga.004_14",
-	"mon_sidehills_tga.004_15", "mon_sidehills_tga.004_31",
+	"mon_sidehills_tga.004_15", "mon_sidehills_tga.004_31", "SNOW_TREES",
 ]
 const GRASS: Array[String] = [
 	"Object6921", "GRASS", "grass.", "Meshesgrassxgrass", "Meshesgrassfldgrass",
@@ -24,8 +24,16 @@ const CONCRETE: Array[String] = ["NODE.001"]
 ## The land around Silverstone is a pale picture from the air. This makes it look like grass.
 const LAND: Array[String] = ["top2."]
 const LAND_COLOR := Color(0.42, 0.5, 0.27)
+## Materials that the game has a better version of, by the start of their names.
+const BETTER: Dictionary[String, String] = {
+	"SNOW_LAND": "res://materials/track/snow_land.tres",
+	"SNOW_BANK": "res://materials/track/snow_bank.tres",
+	"trees_home_linden": "res://materials/scenery/linden_far.tres",
+	"trees_home_birch": "res://materials/scenery/birch_far.tres",
+	"trees_home_spruce": "res://materials/scenery/spruce_far.tres",
+}
 ## Tree pictures that are bright enough already.
-const BRIGHT: Array[String] = ["mon_"]
+const BRIGHT: Array[String] = ["mon_", "SNOW_TREES"]
 
 
 static func improve(model: Node) -> void:
@@ -50,6 +58,8 @@ static func starts_with_any(text: String, starts: Array[String]) -> bool:
 
 
 static func _improve_material(old: BaseMaterial3D) -> Material:
+	if BETTER.has(old.resource_name):
+		return load(BETTER[old.resource_name]) as Material
 	if starts_with_any(old.resource_name, FENCES):
 		# Fades out with distance, instead of breaking up into dots.
 		var fence := old.duplicate() as BaseMaterial3D

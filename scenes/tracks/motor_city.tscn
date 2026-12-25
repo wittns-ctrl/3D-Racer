@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/tracks/motor_city/motor_city.gltf" id="model"]
+[ext_resource type="Curve3D" path="res://resources/tracks/motor_city.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/motor_city.res" id="people"]
+
+[node name="MotorCity" type="Path3D"]
+curve = ExtResource("route")
+script = ExtResource("script")
+people = ExtResource("people")
+wetness = 0.2
+cracks = 0.7
+road_width = 7.0
+start_line = 150.0
+speed_boost = 1.5
+rival_corner_grip = 14.0
+rival_braking = 9.0
+fall_limit = -10.0
+
+[node name="Model" parent="." instance=ExtResource("model")]

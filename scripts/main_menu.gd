@@ -126,7 +126,7 @@ func _ready() -> void:
 	_car_choice.chosen.connect(_on_car_chosen)
 	_set_up_style_page()
 	_show_car(_shown_car)
-	_track_choice.choices = PackedStringArray(TrackList.NAMES)
+	_track_choice.choices = PackedStringArray(TrackList.NAMES.slice(0, TrackList.get_count()))
 	_track_choice.show_choice(GameSettings.track)
 	_track_choice.chosen.connect(_on_track_chosen)
 	_show_track()
@@ -237,10 +237,10 @@ func _show_championship() -> void:
 	_cup_start.text = "Continue" if goes_on else "Start"
 	if not goes_on:
 		_cup_summary.text = "One race on all %d tracks.\nPoints: %s" % [
-				TrackList.PATHS.size(), ", ".join(PackedStringArray(Championship.POINTS.map(str)))]
+				TrackList.get_count(), ", ".join(PackedStringArray(Championship.POINTS.map(str)))]
 		return
 	_cup_summary.text = "Race %d of %d: %s" % [
-			number + 1, TrackList.PATHS.size(), TrackList.NAMES[number]]
+			number + 1, TrackList.get_count(), TrackList.NAMES[number]]
 	for old in _cup_table.get_children():
 		old.free()
 	var table := Championship.get_table()

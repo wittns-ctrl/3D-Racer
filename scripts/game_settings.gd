@@ -76,7 +76,7 @@ static func _load() -> void:
 	manual_gears = bool(file.get_value("controls", "manual_gears", manual_gears))
 	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
-	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
+	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.get_count() - 1)
 	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.get_count() - 1)
 
 

@@ -21,7 +21,7 @@ static func _static_init() -> void:
 	if file.load(SAVE_PATH) != OK:
 		return
 	for track: Variant in file.get_value("progress", "wins", []):
-		if track is int and track >= 0 and track < TrackList.PATHS.size() and not track in wins:
+		if track is int and track >= 0 and track < TrackList.get_count() and not track in wins:
 			wins.append(track)
 	is_champion = bool(file.get_value("progress", "champion", false))
 
@@ -39,13 +39,13 @@ static func become_champion() -> void:
 
 static func get_stars() -> int:
 	var stars := wins.size() + (CHAMPION_STARS if is_champion else 0)
-	for track in TrackList.PATHS.size():
+	for track in TrackList.get_count():
 		stars += get_medal(track)
 	return stars
 
 
 static func get_most_stars() -> int:
-	return TrackList.PATHS.size() * (Medal.GOLD + 1) + CHAMPION_STARS
+	return TrackList.get_count() * (Medal.GOLD + 1) + CHAMPION_STARS
 
 
 static func get_medal(track: int) -> Medal:
