@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/settings_screen.tscn" id="settings"]
 [ext_resource type="PackedScene" path="res://scenes/controls_screen.tscn" id="controls"]
 [ext_resource type="Script" path="res://scripts/track_preview.gd" id="preview"]
+[ext_resource type="Texture2D" path="res://assets/logo/logo.png" id="logo"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 40.0
@@ -19,9 +20,6 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-
-[sub_resource type="LabelSettings" id="title"]
-font_size = 48
 
 [sub_resource type="LabelSettings" id="page_title"]
 font_size = 34
@@ -62,11 +60,12 @@ theme_override_styles/panel = SubResource("panel")
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Ui/Home/Rows"]
+[node name="Logo" type="TextureRect" parent="Ui/Home/Rows"]
+custom_minimum_size = Vector2(350, 137)
 layout_mode = 2
-text = "Asphalt Redline"
-label_settings = SubResource("title")
-horizontal_alignment = 1
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Stars" type="Label" parent="Ui/Home/Rows"]
 layout_mode = 2

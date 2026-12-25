@@ -129,6 +129,11 @@ Chosen by the project owner. The names come from the file names:
 - **Changes made:** loudness evened out, the music cut into loops (except the winning
   piece), and the silence before the crash removed.
 
+## Logo
+
+The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.
+**Changes made:** the dark background was made transparent, and a square icon was made from it.
+
 ## Made for this project
 
 The road, curbs, barriers, grass, cones, ramps, light crash, scraping, tire and menu sounds,

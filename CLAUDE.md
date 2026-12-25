@@ -39,6 +39,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   places. `car_list.gd` lists them for the menu, with the ranges for the menu's bars
 - `resources/tracks/`: each track's route (Curve3D), used by its scene and the menu's map
 - `resources/ui_theme.tres`: how every button looks. `MainButton` is the red one
+- `assets/logo/`: the logo (menu and start-up screen) and the window icon. It is made for
+  dark backgrounds
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
 - `materials/track/`: road, curbs, barriers and grass
