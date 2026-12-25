@@ -57,6 +57,9 @@ extends RigidBody3D
 
 ## Below this speed (m/s) the car counts as stopped, so it can change direction.
 const STOPPED_SPEED: float = 0.8
+## Keep holding the brake this long after stopping, in seconds, and the car reverses.
+## Pressing it again reverses at once.
+const REVERSE_DELAY: float = 0.6
 
 ## How hard the engine is being asked to work, from 0 to 1. Used by the sound.
 var throttle: float = 0.0
@@ -83,6 +86,8 @@ var _start_transform: Transform3D
 ## How much the driver brakes now, from 0 to 1. The brake key also reverses.
 var _braking: float = 0.0
 var _wants_reverse: bool = false
+var _brake_was_pressed: bool = false
+var _stopped_time: float = 0.0
 var _checks_even: bool = false
 
 @onready var handling: DriverAssists = $DriverAssists
@@ -124,7 +129,7 @@ func _physics_process(delta: float) -> void:
 	_read_controls(delta)
 	if has_finished:
 		_stop_after_finish()
-	_read_pedals()
+	_read_pedals(delta)
 	powertrain.update(delta, throttle, _wants_reverse)
 	handling.update(delta)
 	dynamics.update(delta)
@@ -269,6 +274,7 @@ func _place_car(new_transform: Transform3D) -> void:
 	global_transform = new_transform
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	_wants_reverse = false
 	for wheel in wheels:
 		wheel.stop()
 	handling.stop_moves()
@@ -295,8 +301,13 @@ func is_handbrake_on() -> bool:
 
 
 ## One pair of pedals does four things: speeding up, braking, and both in reverse.
-func _read_pedals() -> void:
+func _read_pedals(delta: float) -> void:
 	var speed := get_forward_speed()
+	var was_pressed := _brake_was_pressed
+	_brake_was_pressed = brake_input > 0.0
+	# In any direction: after a spin, the car may be rolling backwards or sideways.
+	var is_moving := linear_velocity.length() > STOPPED_SPEED
+	_stopped_time = 0.0 if is_moving else _stopped_time + delta
 	_braking = 0.0
 	throttle = accelerate_input
 	if accelerate_input > 0.0 and speed < -STOPPED_SPEED:
@@ -304,13 +315,15 @@ func _read_pedals() -> void:
 		throttle = 0.0
 	elif brake_input > 0.0:
 		if speed > STOPPED_SPEED or accelerate_input > 0.0:
-			_braking = brake_input
 			_wants_reverse = false
+		elif not is_moving and (not was_pressed or _stopped_time > REVERSE_DELAY):
+			_wants_reverse = true
+		if _wants_reverse:
+			throttle = brake_input
+		else:
+			_braking = brake_input
 			# Braking comes first, but a little accelerator helps to hold a slide.
 			throttle = accelerate_input * (1.0 - brake_input)
-		else:
-			_wants_reverse = true
-			throttle = brake_input
 	if accelerate_input > 0.0 and _braking == 0.0:
 		_wants_reverse = false
 	if handbrake_input and not held and not handling.is_drifting:

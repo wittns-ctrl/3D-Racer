@@ -54,6 +54,9 @@ extends Node
 @export_range(0.0, 10000.0, 100.0, "suffix:N·m") var handbrake_torque: float = 3500.0
 ## Stops the wheels from locking.
 @export var has_abs: bool = true
+## How much ABS lets the tyres slip. 1 = where they grip the most. Lower = the car steers
+## better while braking.
+@export_range(0.4, 1.2, 0.05) var abs_slip: float = 0.85
 
 @export_group("Air")
 ## Air resistance: newtons for each (m/s)².
@@ -160,6 +163,7 @@ func update(delta: float) -> void:
 	var to_body := basis.inverse()
 	var mass := car.mass
 	var slides_rear := car.handbrake_input
+	var abs_limit := peak_slip_ratio * abs_slip
 	var axles := basis.z * (wheels[0].home.z - _middle.z)
 	var rear_axles := basis.z * (wheels[2].home.z - _middle.z)
 	var air_turn := axles.cross(-up * front_downforce) + rear_axles.cross(-up * rear_downforce)
@@ -215,8 +219,8 @@ func update(delta: float) -> void:
 				stiffness = per_slip / (peak_slip_ratio * least) * radius * radius
 
 				if has_abs and brakes > 0.0 and not (i >= 2 and slides_rear) \
-						and ratio * signf(ahead) < -peak_slip_ratio and absf(ahead) > 2.0:
-					brakes *= clampf(2.0 - absf(ratio) / peak_slip_ratio, 0.0, 1.0)
+						and ratio * signf(ahead) < -abs_limit and absf(ahead) > 2.0:
+					brakes *= clampf(2.0 - absf(ratio) / abs_limit, 0.0, 1.0)
 					abs_active = true
 				if push * ahead > 0.0 and absf(ratio) > slip_limit:
 					push *= clampf(2.0 - absf(ratio) / slip_limit, 0.0, 1.0)

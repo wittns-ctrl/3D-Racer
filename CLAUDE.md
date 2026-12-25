@@ -57,6 +57,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `DriverAssists` (steering, counter-steer, traction control, spin help) and `CarDynamics`
   (springs, roll bars, tyres, brakes with ABS, air). Tune them in the Inspector of
   `car.tscn`. `CarDynamics` does 3 smaller steps in each physics step.
+- The brake key brakes in any direction (also after a spin). The car only reverses when it
+  stands still: on a new press at once, or after holding on for `Car.REVERSE_DELAY`.
+  `CarDynamics.abs_slip` sets how well the car steers while braking.
 - A drift isn't a mode: the rear tyres really slide. Handbrake in a corner starts it and the
   accelerator holds it. `handling.is_drifting` only notices it, for sounds and smoke.
 - `CarDynamics` only pushes with impulses. Never set a moving car's `linear_velocity` in the
