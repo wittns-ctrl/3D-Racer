@@ -29,3 +29,6 @@ gauges_place = Vector3(0.322, 0.848, 0.234)
 gauges_size = Vector2(0.195, 0.108)
 gauges_tilt = 0.0
 hidden_from_seat = Array[String](["mat_751", "mat_583", "mat_608"])
+paint_key = Color(0.8, 0.675, 0.047, 1)
+rims = Array[String](["mat_750"])
+calipers = Array[String](["mat_571"])

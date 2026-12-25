@@ -44,6 +44,16 @@ current = true
 fov = 45.0
 far = 1200.0
 
+[node name="WheelLight" type="OmniLight3D" parent="CameraPivot/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.7, -0.4)
+visible = false
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 0.0
+light_size = 0.4
+light_specular = 0.3
+light_cull_mask = 8
+omni_range = 5.0
+
 [node name="Ui" type="CanvasLayer" parent="."]
 
 [node name="Home" type="PanelContainer" parent="Ui"]
@@ -225,11 +235,133 @@ theme_type_variation = &"MainButton"
 theme_override_font_sizes/font_size = 24
 text = "Next"
 
+[node name="Style" type="Button" parent="Ui/CarPage/Rows"]
+custom_minimum_size = Vector2(350, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Customize"
+
 [node name="Back" type="Button" parent="Ui/CarPage/Rows"]
 custom_minimum_size = Vector2(350, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Back"
+
+[node name="StylePage" type="PanelContainer" parent="Ui"]
+visible = false
+custom_minimum_size = Vector2(430, 0)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 60.0
+offset_right = 490.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Ui/StylePage"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Ui/StylePage/Rows"]
+layout_mode = 2
+text = "Customize"
+label_settings = SubResource("page_title")
+horizontal_alignment = 1
+
+[node name="Paint" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Paint"
+text = "Paint"
+
+[node name="Finish" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Finish"
+text = "Finish"
+
+[node name="Stripes" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Stripes"
+text = "Stripes"
+
+[node name="StripeColor" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Stripe colour"
+text = "Stripe colour"
+
+[node name="Rims" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Rims"
+text = "Rims"
+
+[node name="Calipers" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Brakes"
+text = "Brakes"
+
+[node name="Windows" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Windows"
+text = "Windows"
+
+[node name="Tyres" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Tyres"
+text = "Tyres"
+
+[node name="TyreLine" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+script = ExtResource("choice")
+label = "Tyre line"
+text = "Tyre line"
+
+[node name="Fact" type="Label" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "Tyres"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Reset" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Back to original"
+
+[node name="Back" type="Button" parent="Ui/StylePage/Rows"]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+theme_type_variation = &"MainButton"
+theme_override_font_sizes/font_size = 18
+text = "Done"
 
 [node name="TrackPage" type="PanelContainer" parent="Ui"]
 visible = false

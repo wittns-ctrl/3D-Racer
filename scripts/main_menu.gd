@@ -8,9 +8,22 @@ extends Node3D
 
 ## How full a bar is for the weakest car.
 const WEAKEST_BAR: float = 0.3
+## The buttons of the page "Customize", in the order of CarStyle.Part.
+const STYLE_BUTTONS: Array[String] = [
+	"Paint", "Finish", "Stripes", "StripeColor", "Rims", "Calipers", "Windows", "Tyres", "TyreLine"]
+## The camera goes to the wheel for these.
+const WHEEL_PARTS: Array[CarStyle.Part] = [
+	CarStyle.Part.RIMS, CarStyle.Part.CALIPERS, CarStyle.Part.TYRES, CarStyle.Part.TYRE_LINE]
+## Where the camera is then, from the middle of the wheel.
+const WHEEL_VIEW := Vector3(2.6, 0.45, 1.1)
+const WHEEL_LIGHT: float = 2.2
+## The render layer of that light. On the body it would make hard white spots.
+const WHEEL_LAYER: int = 8
+## Seconds for the camera to get there.
+const ZOOM_TIME: float = 0.7
 const CAR_SCENE: PackedScene = preload("res://scenes/car.tscn")
 
-enum Page { HOME, CAR, TRACK, RACE, CHAMPIONSHIP }
+enum Page { HOME, CAR, TRACK, RACE, CHAMPIONSHIP, STYLE }
 
 var _time: float = 0.0
 var _start_angle: float
@@ -60,16 +73,30 @@ var _start_angle: float
 @onready var _cup_start: Button = $Ui/ChampionshipPage/Rows/Start
 @onready var _cup_new: Button = $Ui/ChampionshipPage/Rows/New
 
+@onready var _style_page: Control = $Ui/StylePage
+@onready var _style_button: Button = $Ui/CarPage/Rows/Style
+@onready var _tyre_fact: Label = $Ui/StylePage/Rows/Fact
+@onready var _camera: Camera3D = $CameraPivot/Camera
+@onready var _wheel_light: OmniLight3D = $CameraPivot/Camera/WheelLight
+@onready var _camera_place: Transform3D = _camera.transform
+
 ## The menu's screens, and the button chosen first on each.
-@onready var _pages: Array[Control] = [_home, _car_page, _track_page, _race_page, _cup_page]
+@onready var _pages: Array[Control] = [
+	_home, _car_page, _track_page, _race_page, _cup_page, _style_page]
 @onready var _first_buttons: Array[Button] = [
-	_race_button, _car_choice, _track_choice, _start_button, _cup_start]
+	_race_button, _car_choice, _track_choice, _start_button, _cup_start,
+	$Ui/StylePage/Rows/Paint]
 var _page: Page = Page.HOME
 ## True on the way to a championship, and false on the way to a single race.
 var _wants_championship: bool = false
 ## The car on screen. It may be locked, so it isn't always the chosen one.
 var _shown_car: int = 0
 var _is_loading: bool = false
+var _style := CarStyle.new()
+var _style_choices: Array[ChoiceButton] = []
+## 0 = the camera shows the whole car, 1 = a wheel.
+var _zoom: float = 0.0
+var _wants_zoom: bool = false
 
 
 ## Nothing moves fast here, so there is time to draw the thin gaps in the car's body with
@@ -96,6 +123,7 @@ func _ready() -> void:
 	_shown_car = GameSettings.car
 	_car_choice.show_choice(_shown_car)
 	_car_choice.chosen.connect(_on_car_chosen)
+	_set_up_style_page()
 	_show_car(_shown_car)
 	_track_choice.choices = PackedStringArray(TrackList.NAMES)
 	_track_choice.show_choice(GameSettings.track)
@@ -157,6 +185,8 @@ func _go_back() -> void:
 			_show_page(Page.CAR)
 		Page.RACE:
 			_show_page(Page.TRACK)
+		Page.STYLE:
+			_show_page(Page.CAR)
 		Page.CHAMPIONSHIP:
 			_show_page(Page.HOME if Championship.is_in_progress() else Page.CAR)
 
@@ -176,10 +206,13 @@ func _show_page(page: Page) -> void:
 	for choice: ChoiceButton in [_difficulty, _cup_difficulty]:
 		choice.show_choice(GameSettings.difficulty)
 	_traffic.show_choice(int(GameSettings.traffic))
+	_wants_zoom = false
 	if page == Page.CHAMPIONSHIP:
 		_show_championship()
 	if page == Page.HOME and came_from != Page.HOME and _wants_championship:
 		_championship_button.grab_focus()
+	elif came_from == Page.STYLE:
+		_style_button.grab_focus()
 	else:
 		_first_buttons[page].grab_focus()
 
@@ -236,6 +269,64 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	var swing := sin(_time * TAU / swing_time) * deg_to_rad(camera_swing)
 	_camera_pivot.rotation.y = _start_angle + swing
+	_zoom = move_toward(_zoom, 1.0 if _wants_zoom else 0.0, delta / ZOOM_TIME)
+	_move_camera()
+
+
+## Between the usual place, which swings, and a place close to the front wheel.
+func _move_camera() -> void:
+	var usual := _camera_pivot.global_transform * _camera_place
+	var wheel := _car.global_transform * _car.wheels[0].position
+	var close := Transform3D(Basis.IDENTITY, wheel + WHEEL_VIEW).looking_at(wheel)
+	# Beside the panel instead of behind it.
+	close.origin -= close.basis.x * 0.55
+	var share := smoothstep(0.0, 1.0, _zoom)
+	_camera.global_transform = usual.interpolate_with(close, share)
+	_camera.h_offset = lerpf(-1.5, 0.0, share)
+	# The low sun hardly reaches the wheels.
+	_wheel_light.light_energy = share * WHEEL_LIGHT
+	_wheel_light.visible = share > 0.0
+
+
+func _set_up_style_page() -> void:
+	_style_button.pressed.connect(_show_page.bind(Page.STYLE))
+	($Ui/StylePage/Rows/Reset as Button).pressed.connect(_reset_style)
+	for part in STYLE_BUTTONS.size():
+		var button := _style_page.get_node("Rows/" + STYLE_BUTTONS[part]) as ChoiceButton
+		button.choices = PackedStringArray(CarStyle.get_names(part as CarStyle.Part))
+		button.colors = CarStyle.get_colors(part as CarStyle.Part)
+		button.chosen.connect(_on_style_chosen.bind(part))
+		button.focus_entered.connect(_on_style_focused.bind(part))
+		_style_choices.append(button)
+	_show_style()
+
+
+func _show_style() -> void:
+	for part in _style_choices.size():
+		_style_choices[part].show_choice(_style.choices[part])
+	# There is nothing to colour without stripes.
+	_style_choices[CarStyle.Part.STRIPE_COLOR].disabled = _style.choices[CarStyle.Part.STRIPES] == 0
+	_tyre_fact.text = CarStyle.TYRE_FACTS[_style.choices[CarStyle.Part.TYRES]]
+
+
+func _on_style_chosen(choice: int, part: int) -> void:
+	_style.choices[part] = choice
+	_change_style()
+
+
+func _on_style_focused(part: int) -> void:
+	_wants_zoom = part in WHEEL_PARTS
+
+
+func _reset_style() -> void:
+	_style = CarStyle.new()
+	_change_style()
+
+
+func _change_style() -> void:
+	_style.save_for(_shown_car)
+	_show_style()
+	_place_car()
 
 
 ## Shows another screen instead of the menu, until it is closed.
@@ -251,31 +342,41 @@ func _open(screen: CanvasLayer, button: Button) -> void:
 func _show_car(index: int) -> void:
 	_shown_car = index
 	_car_choice.show_choice(index)
-	_car.free()
-	_car = CAR_SCENE.instantiate()
-	_car.spec = CarList.get_car(index)
-	_car.transform = _car_place
-	add_child(_car)
-	# The car is only here to be looked at: no driving and no engine sound.
-	_car.set_physics_process(false)
-	# Without its physics nothing holds the car up, so it would sink into the road.
-	_car.freeze = true
-	_car.get_node("EngineSound").queue_free()
-	_show_bars(_car.spec)
+	_style = CarStyle.load_for(index)
+	_show_style()
+	_place_car()
 	var is_unlocked := Progress.is_unlocked(index)
+	_style_button.disabled = not is_unlocked
 	_car_next.disabled = not is_unlocked
 	# The line stays when it is empty, so the buttons don't move under the mouse.
 	_lock.text = "" if is_unlocked else "Locked: you have %d of %d stars" % [
 			Progress.get_stars(), CarList.STARS_NEEDED[index]]
 
 
+## Puts the shown car on the road, in its style.
+func _place_car() -> void:
+	_car.free()
+	_car = CAR_SCENE.instantiate()
+	_car.spec = CarList.get_car(_shown_car)
+	_car.style = _style
+	_car.transform = _car_place
+	add_child(_car)
+	(_car.get_node("Visuals") as CarModel).add_wheel_layer(WHEEL_LAYER)
+	# The car is only here to be looked at: no driving and no engine sound.
+	_car.set_physics_process(false)
+	# Without its physics nothing holds the car up, so it would sink into the road.
+	_car.freeze = true
+	_car.get_node("EngineSound").queue_free()
+	_show_bars()
+
+
 ## The bars compare the cars with each other, so the weakest isn't empty.
-func _show_bars(spec: CarSpec) -> void:
+func _show_bars() -> void:
 	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	_fill_bar(tween, _speed_bar, spec.top_speed, CarList.SPEED_RANGE)
-	_fill_bar(tween, _power_bar, spec.engine_power, CarList.POWER_RANGE)
-	_fill_bar(tween, _grip_bar, (spec.front_grip + spec.rear_grip) / 2.0, CarList.GRIP_RANGE)
-	_fill_bar(tween, _brake_bar, spec.brake_strength, CarList.BRAKE_RANGE)
+	_fill_bar(tween, _speed_bar, _car.top_speed, CarList.SPEED_RANGE)
+	_fill_bar(tween, _power_bar, _car.engine_power, CarList.POWER_RANGE)
+	_fill_bar(tween, _grip_bar, (_car.front_grip + _car.rear_grip) / 2.0, CarList.GRIP_RANGE)
+	_fill_bar(tween, _brake_bar, _car.brake_strength, CarList.BRAKE_RANGE)
 
 
 func _fill_bar(tween: Tween, bar: ProgressBar, value: float, limits: Vector2) -> void:

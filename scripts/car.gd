@@ -93,6 +93,10 @@ var _checks_even: bool = false
 var _ground: Vector3 = Vector3.UP
 
 var crash := CrashForces.new(self)
+## What the player changed on this car. Rivals have none.
+var style: CarStyle
+## Grip in puddles compared with road tyres.
+var puddle_grip: float = 1.0
 
 @onready var handling: DriverAssists = $DriverAssists
 @onready var dynamics: CarDynamics = $CarDynamics
@@ -106,6 +110,7 @@ var crash := CrashForces.new(self)
 func _enter_tree() -> void:
 	if chosen_in_menu:
 		spec = CarList.get_car(GameSettings.car)
+		style = CarStyle.load_for(GameSettings.car)
 	if spec != null:
 		_apply_spec()
 
@@ -148,6 +153,8 @@ func _apply_spec() -> void:
 	brake_strength = spec.brake_strength
 	front_grip = spec.front_grip
 	rear_grip = spec.rear_grip
+	if style != null:
+		_apply_style()
 	if spec.model.resource_path == CarModel.LA_FERRARI:
 		# car.tscn is already the right shape for this one.
 		return
@@ -156,6 +163,18 @@ func _apply_spec() -> void:
 	_place_wheel($WheelRearLeft, spec.rear_wheel, spec.rear_radius, 1.0)
 	_place_wheel($WheelRearRight, spec.rear_wheel, spec.rear_radius, -1.0)
 	_shape_body(spec.body_low, spec.body_high)
+
+
+## The tyres change the grip, and the dot on the map gets the colour of the paint.
+func _apply_style() -> void:
+	var grip := style.get_grip()
+	front_grip *= grip.x
+	rear_grip *= grip.y
+	puddle_grip = grip.z
+	var color := style.get_color(CarStyle.Part.PAINT)
+	if color.a > 0.0:
+		# Dark colours would be hard to see there.
+		map_color = Color.from_hsv(color.h, color.s, maxf(color.v, 0.6))
 
 
 func _place_wheel(wheel: CarWheel, middle: Vector3, radius: float, side: float) -> void:

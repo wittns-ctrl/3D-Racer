@@ -10,6 +10,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   test area.
 - Done: nine cars, six tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
+- Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
@@ -134,7 +135,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Godot's own `ui_accept` and `ui_cancel` have no gamepad buttons, so the Input Map adds
   A and B to them for the menus.
 - Low and Medium limit the 3D view to 720 lines, so fullscreen stays fast.
-- The menu has five pages: home, car, track, race and championship. `main_menu.gd` shows one at a time.
+- The menu has six pages: home, car, customize, track, race and championship. `main_menu.gd` shows one at a time.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
   marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
@@ -197,7 +198,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `road_reflections.gd` places the reflection probes. A probe is black until it has taken its
   picture, so it is only switched on after that.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.
-- Medium stays under 12 ms of GPU time on the owner's laptop (up to 12.2 ms in the cockpit). High doesn't reach 60 FPS there.
+- Medium stays around 10 ms of GPU time on the owner's laptop (up to 12.5 ms at the home start line). High doesn't reach 60 FPS there.
 
 - `crash_forces.gd` (`CrashForces`, one per car) keeps ordinary crashes on the ground: below 85 km/h
   of sudden speed change cars push and spin, and only above 150 km/h they may fly. The car's
@@ -213,6 +214,13 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   only stand behind something solid. A big track's places are in `resources/tracks/people/`,
   made by `tools/place_people.gd`: run it again after changing a track, and add the material
   names of its stands and banks there. The home circuit makes its own places.
+- Customization: `CarStyle` holds the choices for one car (paint, finish, stripes, rims, brakes,
+  windows, tyres) and saves them in `user://garage.cfg`. `CarStyler` puts them on the model.
+  The names of a car's rim and caliper materials are in the Style group of its `CarSpec`: a
+  new car needs them. Racing cars with a painted picture (`CarLook.LIVERIES`) also need
+  `paint_key`, the main colour of that picture. Only the player's car has a style.
+- Tyres change grip a little (`CarStyle.TYRE_GRIP`). Rivals always drive on road tyres.
+- `StartLights` (home circuit) go out at GO.
 - The sky is lifted (`horizon_lift` in `daylight.tscn`) on every map, to hide the photo's town.
 
 ## Commands

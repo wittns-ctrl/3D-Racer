@@ -8,6 +8,9 @@ signal chosen(index: int)
 @export var label: String = ""
 @export var choices: PackedStringArray
 
+## A colour for each choice, shown as a small square. Empty = no squares.
+var colors: Array[Color] = []
+
 var selected: int = 0
 
 ## True after a mouse click on the left part of the button.
@@ -40,6 +43,16 @@ func show_choice(index: int) -> void:
 	selected = index
 	var start := "" if label == "" else label + ":  "
 	text = "%s‹  %s  ›" % [start, choices[index]]
+	if not colors.is_empty():
+		icon = _make_square(colors[index])
+
+
+func _make_square(color: Color) -> Texture2D:
+	var picture := Image.create(18, 18, false, Image.FORMAT_RGBA8)
+	if color.a > 0.0:
+		picture.fill(Color(0.75, 0.78, 0.82))
+		picture.fill_rect(Rect2i(1, 1, 16, 16), color)
+	return ImageTexture.create_from_image(picture)
 
 
 func _step(direction: int) -> void:

@@ -29,3 +29,5 @@ gauges_color = Color(1, 0.8, 0.15, 1)
 gauges_place = Vector3(0.361, 0.966, 0.692)
 gauges_size = Vector2(0.251, 0.038)
 gauges_tilt = 5.0
+rims = Array[String](["lMAT_Details_Hub1"])
+calipers = Array[String](["lMAT_Brake1"])

@@ -164,7 +164,7 @@ func _build_start() -> void:
 	var line := track.get_spot(track.start_line, 0.0)
 	var way := track.get_spot(track.start_line + 1.0, 0.0) - line
 	var gantry := Transform3D(Basis(Vector3.UP, atan2(-way.x, -way.z)), line)
-	_put("Gantry", gantry, 0.0, false)
+	_put("Gantry", gantry, 0.0, false).add_child(StartLights.new())
 
 
 ## Most seats are taken.

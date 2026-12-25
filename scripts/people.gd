@@ -8,8 +8,8 @@ const MODELS: PackedScene = preload("res://assets/people/people.glb")
 const SHADER: Shader = preload("res://shaders/people.gdshader")
 const KINDS: Array[String] = ["Man", "Fan", "Woman", "Girl", "Elder"]
 ## Up to how far away each level of detail is used, in metres.
-const NEAR: float = 16.0
-const MIDDLE: float = 42.0
+const NEAR: float = 13.0
+const MIDDLE: float = 34.0
 ## Size of the groups.
 const CELL: float = 28.0
 ## People blend in with the crowd: these shares of them stand still, clap, cheer and so on.

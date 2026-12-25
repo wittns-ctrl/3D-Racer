@@ -28,3 +28,6 @@ gauges_color = Color(0.2, 0.85, 0.85, 1)
 gauges_place = Vector3(0.4, 0.765, 0.067)
 gauges_size = Vector2(0.118, 0.088)
 gauges_tilt = 0.0
+paint_key = Color(0.016, 0.078, 0.298, 1)
+rims = Array[String](["MI_Mercedes_AMG_GT3_Evo_Rim_Inst"])
+calipers = Array[String](["MI_Mercedes_AMG_GT3_Evo_Caliper_Inst"])

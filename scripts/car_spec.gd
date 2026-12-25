@@ -56,3 +56,18 @@ extends Resource
 @export var interior: PackedScene
 ## Materials of the model that block the driver's view, such as the helmet of a driver.
 @export var hidden_from_seat: Array[String] = []
+
+@export_group("Style")
+## The main colour of the picture on the body. Only that one changes. Leave it transparent
+## for a car with plain paint.
+@export var paint_key: Color = Color.TRANSPARENT
+## The names of the materials of the rims and the brake calipers.
+@export var rims: Array[String] = []
+@export var calipers: Array[String] = []
+## The main colour of the picture on the calipers. Transparent = change everything.
+@export var caliper_key: Color = Color.TRANSPARENT
+## Where the rim ends, as a share of the wheel's radius. 0 = find it from the rim's model.
+## Only needed when the rim and the tyre share one picture.
+@export_range(0.0, 1.0, 0.01) var rim_edge: float = 0.0
+## The paint then starts this far outside the middle of the wheel.
+@export_range(-0.2, 0.2, 0.005, "suffix:m") var rim_depth: float = 0.0

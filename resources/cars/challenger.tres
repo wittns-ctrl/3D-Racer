@@ -31,3 +31,5 @@ gauges_size = Vector2(0.308, 0.116)
 gauges_tilt = 14.0
 interior = ExtResource("3")
 hidden_from_seat = Array[String](["Material.001"])
+rims = Array[String](["RIMS_BLACK"])
+calipers = Array[String](["Material.009"])

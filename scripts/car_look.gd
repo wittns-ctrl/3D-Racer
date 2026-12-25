@@ -5,7 +5,11 @@ class_name CarLook
 ## It is only for looks. CarModel and TrafficCar use it.
 
 const PAINT_SHADER: Shader = preload("res://shaders/car_paint.gdshader")
+const TWO_SIDED_PAINT_SHADER: Shader = preload("res://shaders/car_paint_two_sided.gdshader")
 const LAMP_SHADER: Shader = preload("res://shaders/car_lamps.gdshader")
+
+## The painted pictures on the bodies of the racing cars.
+const LIVERIES: Array[String] = ["MI_Mercedes_AMG_GT3_Evo_Livery", "mat_607"]
 
 ## Roughness of rubber and metal parts, by the name of their material.
 const TIRE_ROUGHNESS: float = 0.8
@@ -56,7 +60,7 @@ static func improve(model: Node3D, car: Node3D) -> Array[MeshInstance3D]:
 				has_lamp = has_lamp or _is_lamp(old)
 		if has_lamp:
 			lamps.append(part)
-			var place := _get_place_in(part, car)
+			var place := get_place_in(part, car)
 			part.set_instance_shader_parameter(&"forwards", Vector4(
 					place.basis.x.z, place.basis.y.z, place.basis.z.z, place.origin.z))
 	return lamps
@@ -93,7 +97,7 @@ static func add_shadow(car: Node3D, low: Vector3, high: Vector3, front: Vector3,
 
 static func _improve_material(old: BaseMaterial3D) -> Material:
 	var name := old.resource_name
-	if name.begins_with("paint"):
+	if name.begins_with("paint") or name in LIVERIES:
 		return _make_paint(old)
 	var new := old.duplicate() as BaseMaterial3D
 	if name in TIRES:
@@ -115,7 +119,8 @@ static func _improve_material(old: BaseMaterial3D) -> Material:
 static func _make_paint(old: BaseMaterial3D) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.resource_name = old.resource_name
-	paint.shader = PAINT_SHADER
+	paint.shader = (TWO_SIDED_PAINT_SHADER if old.cull_mode == BaseMaterial3D.CULL_DISABLED
+			and old.resource_name in LIVERIES else PAINT_SHADER)
 	paint.set_shader_parameter("paint_color", old.albedo_color)
 	if old.albedo_texture != null:
 		paint.set_shader_parameter("picture", old.albedo_texture)
@@ -136,7 +141,10 @@ static func _is_lamp(material: Material) -> bool:
 	return material.resource_name in WHOLE_LAMPS or material.resource_name in LAMP_PICTURES
 
 
-static func _get_place_in(part: Node3D, car: Node3D) -> Transform3D:
+## Where a part of the model is, seen from the car or from a wheel.
+static func get_place_in(part: Node3D, car: Node3D) -> Transform3D:
+	if part == car:
+		return Transform3D.IDENTITY
 	var place := part.transform
 	var parent := part.get_parent() as Node3D
 	while parent != null and parent != car:

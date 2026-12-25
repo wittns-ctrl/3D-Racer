@@ -29,3 +29,7 @@ gauges_place = Vector3(0.344, 0.774, 0.735)
 gauges_size = Vector2(0.35, 0.115)
 gauges_tilt = 5.0
 gauges_bend = 0.035
+rims = Array[String](["Wheel1A"])
+calipers = Array[String](["CaliperAZonePaint", "CaliperAZone"])
+rim_edge = 0.78
+rim_depth = 0.03

@@ -30,3 +30,6 @@ gauges_place = Vector3(0.427, 0.872, 0.322)
 gauges_size = Vector2(0.268, 0.104)
 gauges_tilt = 14.0
 interior = ExtResource("3")
+rims = Array[String](["material"])
+calipers = Array[String](["Brake_Caliper"])
+caliper_key = Color(0.82, 0, 0, 1)

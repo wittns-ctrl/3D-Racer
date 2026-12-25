@@ -48,6 +48,7 @@ func set_up(new_car: Car) -> void:
 ## Drawing the instruments and hiding the driver are only needed in this view.
 func turn_on(is_on: bool) -> void:
 	visible = is_on
+	(car.get_node("Visuals") as CarModel).show_tint(not is_on)
 	_screen.render_target_update_mode = SubViewport.UPDATE_ALWAYS if is_on else SubViewport.UPDATE_DISABLED
 	if _plain_wheel != null:
 		_plain_wheel.visible = not is_on

@@ -293,7 +293,7 @@ func _feel_surface(wheel: CarWheel) -> void:
 	var moving := clampf(car.linear_velocity.length() / 10.0, 0.0, 1.0)
 	match wheel.surface:
 		CarWheel.Surface.WET:
-			wheel.surface_grip = wet_grip
+			wheel.surface_grip = wet_grip * car.puddle_grip
 		CarWheel.Surface.KERB:
 			wheel.surface_grip = kerb_grip
 			wheel.lift += sin((spot.x + spot.z) * 7.0) * kerb_bump * moving

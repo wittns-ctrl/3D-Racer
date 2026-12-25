@@ -57,6 +57,7 @@ var _last_wheel_angle: float = 0.0
 ## The parts with lamps.
 var _lamps: Array[MeshInstance3D] = []
 var _braking: float = 0.0
+var _windows: Array[TintedWindow] = []
 
 
 func _ready() -> void:
@@ -73,6 +74,8 @@ func _ready() -> void:
 		_set_up_la_ferrari()
 	add_steering_wheel(find_child("SteeringWheel", true, false) as Node3D)
 	_lamps = CarLook.improve(self, car)
+	if car.style != null and car.spec != null:
+		_windows = CarStyler.apply(car.style, car.spec, self, _wheels)
 	var is_la_ferrari := car.spec == null
 	CarLook.add_shadow(self, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
 			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high,
@@ -84,6 +87,21 @@ func _ready() -> void:
 func add_steering_wheel(steering_wheel: Node3D) -> void:
 	if steering_wheel != null:
 		_steering_wheels[steering_wheel] = steering_wheel.basis
+
+
+## Tinted windows are clear from inside, so the driver can see the road.
+func show_tint(is_tinted: bool) -> void:
+	for window in _windows:
+		window.show_tint(is_tinted)
+
+
+## Puts the wheels and the calipers on one more render layer, for a light that is only for them.
+func add_wheel_layer(layer: int) -> void:
+	for wheel in _wheels:
+		for node: Node3D in [wheel.spinning, wheel.caliper]:
+			if node != null:
+				for part in CarStyler.get_parts(node):
+					(part as MeshInstance3D).layers |= layer
 
 
 ## How the steering wheel is placed when the car drives straight.
