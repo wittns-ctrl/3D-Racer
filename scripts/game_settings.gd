@@ -12,11 +12,29 @@ const LAP_CHOICES: Array[int] = [1, 3, 5, 10]
 ## Rivals in a championship race. A single race can have from 0 to MOST_OPPONENTS.
 const CHAMPIONSHIP_OPPONENTS: int = 3
 const MOST_OPPONENTS: int = 7
-## Added to every opponent's pace. 0.01 is about 0.3 seconds a lap.
-const PACE_CHANGE: Dictionary[Difficulty, float] = {
-	Difficulty.EASY: -0.1,
-	Difficulty.NORMAL: 0.0,
-	Difficulty.HARD: 0.04,
+
+## How the rivals drive at each difficulty. Their cars are always as fast as the player's:
+## only the drivers get better.
+## Added to every rival's pace.
+const RIVAL_PACE: Dictionary[Difficulty, float] = {
+	Difficulty.EASY: -0.14, Difficulty.NORMAL: -0.04, Difficulty.HARD: 0.025,
+}
+## How far the slower rivals are behind the best one. 0 = all equally good.
+const RIVAL_SPREAD: Dictionary[Difficulty, float] = {
+	Difficulty.EASY: 1.0, Difficulty.NORMAL: 1.0, Difficulty.HARD: 0.35,
+}
+## How much they trust the extra grip in corners (see CarDynamics.corner_help). Above 1.6,
+## they run wide.
+const RIVAL_CORNERS: Dictionary[Difficulty, float] = {
+	Difficulty.EASY: 1.0, Difficulty.NORMAL: 1.2, Difficulty.HARD: 1.5,
+}
+## How late they brake.
+const RIVAL_BRAKING: Dictionary[Difficulty, float] = {
+	Difficulty.EASY: 0.8, Difficulty.NORMAL: 1.0, Difficulty.HARD: 1.3,
+}
+## How long they wait after GO, compared with their own reaction time.
+const RIVAL_REACTION: Dictionary[Difficulty, float] = {
+	Difficulty.EASY: 2.5, Difficulty.NORMAL: 1.0, Difficulty.HARD: 0.4,
 }
 
 static var laps: int = 3

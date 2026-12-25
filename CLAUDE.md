@@ -67,8 +67,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   steering, or when slow, it is a real handbrake. It is off for the rivals (`enabled` in
   `opponent.tscn`). `handling.is_drifting` notices every slide, for sounds and smoke.
 - Steering is like in Asphalt 8 too: quick (`DriverAssists.turn_in_time`), and
-  `CarDynamics.corner_help` lets every car corner tighter than real tyres can. Rivals and the
-  braking line count on a part of that (`RacingLine.CORNER_TRUST`).
+  `CarDynamics.corner_help` lets every car corner tighter than real tyres can. Rivals use a
+  part of that (`GameSettings.RIVAL_CORNERS`), and so does the braking line (`corner_trust`).
 - `CarDynamics` only pushes with impulses. Never set a moving car's `linear_velocity` in the
   game. Tests that do must also set every wheel's `spin_speed`, or the car skids.
 - The nitrous (`Powertrain.has_nitrous`) is off: the owner had nitro removed. It has no
@@ -138,7 +138,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
   opponents have the same physics as the player. They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  opponents lap in 27.7, 28.5 and 29.7 s without traffic. The owner's best lap of 26.79 s is
+  opponents lap in 28.8, 29.7 and 31.0 s on Medium without traffic (34.4 on Easy, 26.9 on Hard). The owner's best lap of 26.79 s is
   from the older arcade driving.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
@@ -182,7 +182,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `race.gd` holds them (`held`) until GO, ranks them by metres driven, and sets
   `has_finished` on the player's car, which then brakes by itself.
 - `GameSettings` holds the race choices, graphics, volume and fullscreen, and
-  saves them in `user://settings.cfg`. `Controls` saves the keys in `user://controls.cfg`. Difficulty is added to each opponent's `pace`.
+  saves them in `user://settings.cfg`. `Controls` saves the keys in `user://controls.cfg`. Difficulty
+  changes only how the rivals drive, never their cars: the `RIVAL_` tables there.
 - Maps without a Race node
   leave `race` empty on the Hud, which hides the countdown, place and map.
 - Sounds on opponents have `positional` on (see `car_sound.gd`).

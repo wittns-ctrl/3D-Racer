@@ -487,7 +487,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 script = ExtResource("choice")
 label = "Difficulty"
-choices = PackedStringArray("Easy", "Normal", "Hard")
+choices = PackedStringArray("Easy", "Medium", "Hard")
 text = "Difficulty"
 
 [node name="Opponents" type="Button" parent="Ui/RacePage/Rows"]
@@ -576,7 +576,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 script = ExtResource("choice")
 label = "Difficulty"
-choices = PackedStringArray("Easy", "Normal", "Hard")
+choices = PackedStringArray("Easy", "Medium", "Hard")
 text = "Difficulty"
 
 [node name="Start" type="Button" parent="Ui/ChampionshipPage/Rows"]

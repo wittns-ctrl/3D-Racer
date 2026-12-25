@@ -8,7 +8,7 @@ extends Car
 ## Counts from 0. Each rival drives a different car.
 @export_range(0, 6, 1) var rival_number: int = 0
 ## How fast this driver is. 1 = very fast, 0.8 = easy to beat. The difficulty
-## chosen in the main menu makes everyone a little faster or slower.
+## chosen in the main menu changes this, see GameSettings.RIVAL_PACE and below it.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.95
 ## Seconds before this driver reacts at the start.
 @export_range(0.0, 2.0, 0.05, "suffix:s") var reaction_time: float = 0.3
@@ -17,6 +17,10 @@ extends Car
 ## How hard this driver expects to brake. Lower = brakes earlier.
 @export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 11.0
 
+## The pace of the best rival, which the others are compared with.
+const BEST_PACE: float = 0.98
+## Cars with less grip than most can't use all the trust of the harder levels.
+const MOST_GRIP: float = 0.92
 const WHEELBASE: float = 2.75
 const CAR_LENGTH: float = 4.7
 ## Cars closer together than this, side to side, would touch.
@@ -64,9 +68,19 @@ func _ready() -> void:
 	if track.rival_braking > 0.0:
 		expected_braking = track.rival_braking
 	_line = track.get_racing_line()
-	_speeds = _line.get_speeds(corner_grip, expected_braking, top_speed / 3.6,
-			pace + GameSettings.PACE_CHANGE[GameSettings.difficulty])
+	_choose_speeds()
 	_get_ready()
+
+
+## The harder the level, the closer this driver gets to what the car can do.
+func _choose_speeds() -> void:
+	var level := GameSettings.difficulty
+	var most := dynamics.get_corner_grip(20.0) * MOST_GRIP
+	var grip := minf(corner_grip * GameSettings.RIVAL_CORNERS[level], most)
+	var my_pace := lerpf(BEST_PACE, pace, GameSettings.RIVAL_SPREAD[level]) + GameSettings.RIVAL_PACE[level]
+	_speeds = _line.get_speeds(grip, expected_braking * GameSettings.RIVAL_BRAKING[level],
+			top_speed / 3.6, my_pace)
+	reaction_time *= GameSettings.RIVAL_REACTION[level]
 
 
 func restart() -> void:

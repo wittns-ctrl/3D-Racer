@@ -38,9 +38,9 @@ const NAMES: Array[String] = [
 	"Twin Ring Motegi", "Snow Pass", "Highway Loop", "Motor City",
 ]
 
-## Lap times in seconds for bronze, silver and gold. The quickest rival on Normal
-## laps in 27.8, 75.9, 97.2, 125.8, 119.3, 135.8, 110.1, 69.7, 67.7 and 89.5 seconds. Gold is a
-## bit slower: making it harder would take stars away from players.
+## Lap times in seconds for bronze, silver and gold. Gold is a little slower than the quickest
+## rival on Medium, who laps in about 28.8, 79.9, 99.4, 127, 122, 140, 114, 71.5, 70 and 92
+## seconds. Making medals harder would take stars away from players.
 const MEDAL_TIMES: Array[Array] = [
 	[35.5, 32.0, 29.5],
 	[101.0, 91.5, 84.5],
