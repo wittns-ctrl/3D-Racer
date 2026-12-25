@@ -109,6 +109,10 @@ func _set_shadows(size: int, filter: RenderingServer.ShadowQuality, detailed: bo
 	_sun.directional_shadow_mode = (DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if detailed
 			else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
 	_sun.directional_shadow_blend_splits = detailed
+	# A sun with a size gives edges that get softer further away. With few samples that
+	# shows a grid of dots, so only High has it.
+	_sun.light_angular_distance = 0.5 if detailed else 0.0
+	_sun.shadow_blur = 1.0 if detailed else 1.6
 	_sun.directional_shadow_max_distance = 120.0 if detailed else 80.0
 
 

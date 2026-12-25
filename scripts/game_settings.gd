@@ -27,6 +27,8 @@ static var volume: int = 100
 ## Loudness of the music, from 0 to 100.
 static var music: int = 70
 static var fullscreen: bool = false
+## The player changes gear, instead of the car.
+static var manual_gears: bool = false
 ## Lets the gamepad shake.
 static var vibration: bool = true
 ## A place in TrackList.
@@ -62,6 +64,7 @@ static func _load() -> void:
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
 	music = clampi(int(file.get_value("sound", "music", music)), 0, 100)
+	manual_gears = bool(file.get_value("controls", "manual_gears", manual_gears))
 	vibration = bool(file.get_value("controls", "vibration", vibration))
 	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.PATHS.size() - 1)
@@ -113,6 +116,7 @@ static func save() -> void:
 	file.set_value("display", "camera_view", camera_view)
 	file.set_value("display", "fullscreen", fullscreen)
 	file.set_value("controls", "vibration", vibration)
+	file.set_value("controls", "manual_gears", manual_gears)
 	file.set_value("sound", "volume", volume)
 	file.set_value("sound", "music", music)
 	file.set_value("race", "track", track)

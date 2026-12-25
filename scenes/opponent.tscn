@@ -14,6 +14,3 @@ positional = true
 
 [node name="TireSound" parent="." index="10"]
 positional = true
-
-[node name="ArcadeHandling" parent="." index="11"]
-can_drift = false

@@ -20,6 +20,7 @@ var _daylight: Node
 @onready var _fullscreen: ChoiceButton = $Shade/Centre/Panel/Rows/Fullscreen
 @onready var _graphics: ChoiceButton = $Shade/Centre/Panel/Rows/Graphics
 @onready var _vibration: ChoiceButton = $Shade/Centre/Panel/Rows/Vibration
+@onready var _gears: ChoiceButton = $Shade/Centre/Panel/Rows/Gears
 @onready var _back_button: Button = $Shade/Centre/Panel/Rows/Back
 @onready var _sample: AudioStreamPlayer = $Sample
 @onready var _sample_timer: Timer = $SampleTimer
@@ -40,6 +41,7 @@ func _ready() -> void:
 	# F1, F2 and F3 work here too.
 	_daylight.quality_chosen.connect(_graphics.show_choice)
 	_vibration.chosen.connect(func(index: int) -> void: GameSettings.vibration = index == 1)
+	_gears.chosen.connect(func(index: int) -> void: GameSettings.manual_gears = index == 1)
 	_back_button.pressed.connect(close)
 	_sample_timer.timeout.connect(_sample.stop)
 
@@ -51,6 +53,7 @@ func open() -> void:
 	_fullscreen.show_choice(int(GameSettings.fullscreen))
 	_graphics.show_choice(GameSettings.graphics)
 	_vibration.show_choice(int(GameSettings.vibration))
+	_gears.show_choice(int(GameSettings.manual_gears))
 	show()
 	_volume.grab_focus()
 

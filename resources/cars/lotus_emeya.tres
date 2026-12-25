@@ -14,6 +14,7 @@ brake_strength = 58.0
 front_grip = 2.1
 rear_grip = 2.2
 engine_pitch = 1.12
+drive = 2
 front_wheel = Vector3(0.8348, 0.3944, 1.5345)
 rear_wheel = Vector3(0.8349, 0.3944, -1.5345)
 front_radius = 0.3944

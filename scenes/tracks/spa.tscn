@@ -11,7 +11,7 @@ road_width = 9.0
 start_line = 75.0
 speed_boost = 1.8
 rival_corner_grip = 15.0
-rival_braking = 7.5
+rival_braking = 9.0
 fall_limit = -15.0
 
 [node name="Model" parent="." instance=ExtResource("model")]

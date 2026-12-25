@@ -6,7 +6,7 @@ extends Node
 ## The driver let go of the accelerator while the turbo was at high pressure.
 signal blow_off(boost: float)
 
-enum Surface { ASPHALT, GRASS, KERB, AIR }
+enum Surface { ASPHALT, GRASS, KERB, AIR, WET }
 
 @export var car: Car
 
@@ -20,8 +20,6 @@ enum Surface { ASPHALT, GRASS, KERB, AIR }
 ## A roof further away than this doesn't count.
 @export_range(3.0, 50.0, 1.0, "suffix:m") var roof_height: float = 14.0
 
-## This much of the road's width at each side counts as the kerb, in metres.
-const KERB_WIDTH: float = 0.8
 ## Looks for a roof: straight up, and slanted to each side, forwards and backwards.
 const ROOF_DIRECTIONS: Array[Vector3] = [
 	Vector3(0, 1, 0), Vector3(0.7, 1, 0), Vector3(-0.7, 1, 0),
@@ -38,6 +36,8 @@ var speed: float = 0.0
 var turbo_boost: float = 0.0
 ## True only in the step when the blow-off valve opens.
 var bov_trigger: bool = false
+## Always false while the nitrous is switched off in the Powertrain.
+var nitro_active: bool = false
 ## How hard the tyres drift or skid.
 var tire_slip: float = 0.0
 var surface: Surface = Surface.ASPHALT
@@ -47,16 +47,16 @@ var enclosure: float = 0.0
 var _roof_hits: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
 var _next_ray: int = 0
 
-@onready var _engine: EngineSound = car.get_node("EngineSound")
 @onready var _tires: TireEffects = car.get_node("TireEffects")
 
 
 func _physics_process(delta: float) -> void:
-	rpm = clampf(inverse_lerp(_engine.idle_rpm, _engine.top_rpm, _engine.rpm), 0.0, 1.0)
+	rpm = car.powertrain.get_revs()
 	throttle_load = car.throttle
+	nitro_active = car.powertrain.nitrous_active
 	speed = clampf(absf(car.get_forward_speed()) * 3.6 / car.top_speed, 0.0, 1.0)
 	tire_slip = _tires.slide
-	if car.handling != null and car.handling.is_drifting:
+	if car.handling.is_drifting:
 		tire_slip = maxf(tire_slip, car.handling.drift_amount)
 	surface = _find_surface()
 	_update_turbo(delta)
@@ -71,25 +71,23 @@ func _update_turbo(delta: float) -> void:
 		bov_trigger = true
 		blow_off.emit(turbo_boost)
 		turbo_boost = 0.0
+	if nitro_active:
+		wanted = 1.0
 	turbo_boost = move_toward(turbo_boost, wanted, delta / spool_time)
 
 
+## What most of the wheels stand on. One wheel is enough for a kerb.
 func _find_surface() -> Surface:
-	var on_ground := 0
-	for wheel in _tires.get_wheels():
-		if wheel.is_in_contact():
-			on_ground += 1
-	if on_ground == 0:
+	var counts: Dictionary[CarWheel.Surface, int] = {}
+	for wheel in car.wheels:
+		counts[wheel.surface] = counts.get(wheel.surface, 0) + 1
+	if counts.get(CarWheel.Surface.AIR, 0) == 4:
 		return Surface.AIR
-	if _tires.on_grass >= 0.5:
+	if counts.get(CarWheel.Surface.DIRT, 0) >= 2:
 		return Surface.GRASS
-	if car.track != null:
-		var along := car.track.get_along(car.global_position)
-		var side := absf(car.track.get_side_offset(car.global_position, along))
-		# The wheels are about a metre from the middle of the car.
-		if side + 1.0 > car.track.road_width / 2.0 - KERB_WIDTH:
-			return Surface.KERB
-	return Surface.ASPHALT
+	if counts.has(CarWheel.Surface.KERB):
+		return Surface.KERB
+	return Surface.WET if counts.get(CarWheel.Surface.WET, 0) >= 2 else Surface.ASPHALT
 
 
 ## Looks in one direction each step, which costs almost nothing.

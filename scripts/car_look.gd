@@ -27,14 +27,16 @@ const LAMP_PICTURES: Array[String] = [
 	"MI_Mercedes_AMG_GT3_Evo_Lights",
 ]
 
-## Cars are drawn on this layer, so the shadow under a car doesn't darken the car.
+## Cars are drawn on this layer.
 const CAR_LAYER: int = 2
-const SHADOW_DARKNESS: float = 0.8
+const SHADOW_SHADER: Shader = preload("res://shaders/car_shadow.gdshader")
+## After the rubber on the road, and before the smoke.
+const SHADOW_PRIORITY: int = 1
+## Further away than this, in metres, the shadow is too small to see.
+const SHADOW_DISTANCE: float = 90.0
 
 ## The better version of each material, made once and shared by every car.
 static var _made: Dictionary[Material, Material] = {}
-static var _shadow_picture: ImageTexture
-static var _shade: ImageTexture
 
 
 ## Improves every material of a model. Returns the parts that have lamps.
@@ -65,22 +67,26 @@ static func set_braking(lamps: Array[MeshInstance3D], amount: float) -> void:
 		part.set_instance_shader_parameter(&"braking", amount)
 
 
-## A soft dark patch on the road under a car, so it doesn't seem to float.
-static func add_shadow(car: Node3D, low: Vector3, high: Vector3) -> Decal:
-	var shadow := Decal.new()
+## A soft dark patch on the road under a car, so it doesn't seem to float. front and rear
+## are the middles of the left wheels.
+static func add_shadow(car: Node3D, low: Vector3, high: Vector3, front: Vector3,
+		rear: Vector3) -> MeshInstance3D:
+	var middle := (high.z + low.z) / 2.0
+	var box := BoxMesh.new()
+	box.size = Vector3(high.x - low.x + 0.9, 0.7, high.z - low.z + 0.9)
+	var material := ShaderMaterial.new()
+	material.shader = SHADOW_SHADER
+	material.render_priority = SHADOW_PRIORITY
+	material.set_shader_parameter("half_size", Vector2(high.x - low.x, high.z - low.z) / 2.0)
+	material.set_shader_parameter("front_tire", Vector2(absf(front.x), front.z - middle))
+	material.set_shader_parameter("rear_tire", Vector2(absf(rear.x), rear.z - middle))
+	box.material = material
+	var shadow := MeshInstance3D.new()
 	shadow.name = "ContactShadow"
-	shadow.texture_albedo = _get_shadow_picture()
-	shadow.texture_orm = _shade
-	shadow.modulate = Color(0.0, 0.0, 0.0, SHADOW_DARKNESS)
-	# It fades with height, so it disappears when the car jumps.
-	shadow.size = Vector3((high.x - low.x) * 1.35, 0.8, (high.z - low.z) * 1.16)
-	shadow.position = Vector3(0.0, 0.15, (high.z + low.z) / 2.0)
-	shadow.upper_fade = 0.0001
-	shadow.lower_fade = 1.5
-	shadow.cull_mask = 1
-	shadow.distance_fade_enabled = true
-	shadow.distance_fade_begin = 70.0
-	shadow.distance_fade_length = 20.0
+	shadow.mesh = box
+	shadow.position.z = middle
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shadow.visibility_range_end = SHADOW_DISTANCE
 	# The car may still be busy adding its own parts.
 	car.add_child.call_deferred(shadow)
 	return shadow
@@ -138,22 +144,3 @@ static func _get_place_in(part: Node3D, car: Node3D) -> Transform3D:
 		place = parent.transform * place
 		parent = parent.get_parent() as Node3D
 	return place
-
-
-## A dark rectangle with soft edges.
-static func _get_shadow_picture() -> ImageTexture:
-	if _shadow_picture == null:
-		var image := Image.create(64, 64, true, Image.FORMAT_RGBA8)
-		for y in 64:
-			for x in 64:
-				var side := (Vector2(x + 0.5, y + 0.5) / 32.0 - Vector2.ONE).abs()
-				var outside := (side - Vector2(0.55, 0.72)).max(Vector2.ZERO) / Vector2(0.45, 0.28)
-				var dark := 1.0 - smoothstep(0.0, 1.0, outside.length())
-				image.set_pixel(x, y, Color(1.0, 1.0, 1.0, dark))
-		image.generate_mipmaps()
-		_shadow_picture = ImageTexture.create_from_image(image)
-		# No light from the sky (red) and rough (green), so puddles don't shine under a car.
-		var shade := Image.create(4, 4, false, Image.FORMAT_RGBA8)
-		shade.fill(Color(0.0, 1.0, 0.0, 1.0))
-		_shade = ImageTexture.create_from_image(shade)
-	return _shadow_picture

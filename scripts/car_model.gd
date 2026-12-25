@@ -29,16 +29,10 @@ const RED_PAINT: Material = preload("res://materials/car/paint.tres")
 
 ## One wheel: the physics part and the two visible parts that follow it.
 class WheelVisual:
-	var physics: VehicleWheel3D
-	var mount_height: float
+	var physics: CarWheel
 	var spinning: Node3D
 	var caliper: Node3D
-	## False until the physics has worked out where the wheel is.
-	var is_measured: bool = false
 
-
-## A parked car sinks this far into its suspension, in metres.
-const SITS_LOWER: float = 0.036
 
 ## The brake lights take this long to reach full brightness, in seconds.
 const LAMP_TIME: float = 0.08
@@ -57,7 +51,7 @@ func _ready() -> void:
 	if car.spec != null and car.spec.model.resource_path != LA_FERRARI:
 		_swap_model(car.spec.model)
 		for corner in CORNERS:
-			_add_wheel(car.get_node(CORNERS[corner]) as VehicleWheel3D,
+			_add_wheel(car.get_node(CORNERS[corner]) as CarWheel,
 					find_child("Wheel" + corner, true, false) as Node3D,
 					find_child("Caliper" + corner, true, false) as Node3D)
 	else:
@@ -67,7 +61,8 @@ func _ready() -> void:
 	_lamps = CarLook.improve(self, car)
 	var is_la_ferrari := car.spec == null
 	CarLook.add_shadow(car, LA_FERRARI_LOW if is_la_ferrari else car.spec.body_low,
-			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high)
+			LA_FERRARI_HIGH if is_la_ferrari else car.spec.body_high,
+			car.get_node("WheelFrontLeft").position, car.get_node("WheelRearLeft").position)
 	_follow_wheels()
 
 
@@ -78,10 +73,9 @@ func _swap_model(model: PackedScene) -> void:
 	add_child(new_model)
 
 
-func _add_wheel(physics: VehicleWheel3D, spinning: Node3D, caliper: Node3D) -> void:
+func _add_wheel(physics: CarWheel, spinning: Node3D, caliper: Node3D) -> void:
 	var wheel := WheelVisual.new()
 	wheel.physics = physics
-	wheel.mount_height = physics.position.y
 	wheel.spinning = spinning
 	wheel.caliper = caliper
 	_wheels.append(wheel)
@@ -90,7 +84,7 @@ func _add_wheel(physics: VehicleWheel3D, spinning: Node3D, caliper: Node3D) -> v
 func _set_up_la_ferrari() -> void:
 	for group_name in WHEELS:
 		var group := find_child(group_name, true, false) as Node3D
-		var physics := get_parent().get_node(WHEELS[group_name]) as VehicleWheel3D
+		var physics := get_parent().get_node(WHEELS[group_name]) as CarWheel
 		if group == null:
 			push_error("Wheel '%s' is missing from the car model." % group_name)
 			continue
@@ -145,30 +139,12 @@ func _add_pivot(centre: Vector3) -> Node3D:
 	return pivot
 
 
+## The suspension moves the physics wheels up and down, so the model only copies them.
 func _follow_wheels() -> void:
+	var car := get_parent() as Node3D
 	for wheel in _wheels:
-		var physics := wheel.physics
-		var centre := physics.position
-		centre.y = wheel.mount_height - _get_true_suspension_length(wheel)
-		# Go through global space, because this node is offset from the car.
-		var car := get_parent() as Node3D
-		var steer := Basis(Vector3.UP, physics.steering)
-		# Godot mirrors its wheels front to back. Flip them back, or logos are reversed.
-		var spin := physics.basis * Basis.FLIP_Z
-		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, centre)
+		var steer := Basis(Vector3.UP, wheel.physics.steering)
+		var spin := steer * Basis(Vector3.RIGHT, wheel.physics.spin_angle)
+		wheel.spinning.global_transform = car.global_transform * Transform3D(spin, wheel.physics.position)
 		if wheel.caliper != null:
-			wheel.caliper.global_transform = car.global_transform * Transform3D(steer, centre)
-
-
-## Godot measures the suspension from one wheel radius above the mount but
-## doesn't allow for it, so its wheels look sunk into the ground. This undoes it.
-func _get_true_suspension_length(wheel: WheelVisual) -> float:
-	var reported := wheel.mount_height - wheel.physics.position.y
-	var radius := wheel.physics.wheel_radius
-	if not wheel.is_measured:
-		if is_zero_approx(reported):
-			# The car has only just appeared, so show the wheels standing on the road.
-			return wheel.mount_height - radius - SITS_LOWER
-		wheel.is_measured = true
-	var reach := wheel.physics.wheel_rest_length + radius
-	return (reported + radius) * (reach + radius) / reach - 2.0 * radius
+			wheel.caliper.global_transform = car.global_transform * Transform3D(steer, wheel.physics.position)

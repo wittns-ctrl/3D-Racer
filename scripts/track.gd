@@ -134,16 +134,32 @@ func get_racing_line() -> RacingLine:
 
 
 ## True if this wheel is on the asphalt or the curbs.
-func is_wheel_on_road(wheel: VehicleWheel3D) -> bool:
-	return is_on_road(wheel.get_contact_point())
+func is_wheel_on_road(wheel: CarWheel) -> bool:
+	return wheel.surface != CarWheel.Surface.DIRT and wheel.surface != CarWheel.Surface.AIR
+
+
+## What a wheel stands on.
+func get_surface(wheel: CarWheel) -> CarWheel.Surface:
+	var spot := wheel.get_contact_point()
+	var along := get_along(spot)
+	var offset := get_side_offset(spot, along)
+	if not _is_between_edges(along, offset):
+		return CarWheel.Surface.DIRT
+	if absf(offset) > road_width / 2.0:
+		return CarWheel.Surface.KERB
+	var wetness: float = road_material.get_shader_parameter("wetness") if road_material != null \
+			and road_material.get_shader_parameter("wetness") != null else Puddles.USUAL_WETNESS
+	return CarWheel.Surface.WET if Puddles.is_water(spot, wetness) else CarWheel.Surface.ASPHALT
 
 
 ## True on the asphalt and the curbs, false on the grass.
 func is_on_road(spot: Vector3) -> bool:
-	var local := to_local(spot)
-	var along := curve.get_closest_offset(local)
+	var along := get_along(spot)
+	return _is_between_edges(along, get_side_offset(spot, along))
+
+
+func _is_between_edges(along: float, offset: float) -> bool:
 	var slice := int(along / _slice_length) % _points.size()
-	var offset := (local - _points[slice]).dot(_rights[slice])
 	var curb := _curbs_left[slice] if offset < 0.0 else _curbs_right[slice]
 	return absf(offset) <= road_width / 2.0 + curb_width * curb
 

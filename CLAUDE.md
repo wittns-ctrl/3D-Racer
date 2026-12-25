@@ -10,7 +10,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   test area.
 - Done: nine cars, six tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
-- Done: arcade driving with drifts, traffic, and realistic roads, paint and evening light.
+- Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
 - Later, only when asked: more tracks and cars.
 
 ## Rules
@@ -50,19 +50,31 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
-- The driving is arcade-like, inspired by Asphalt 8 (the owner asked for this).
-  `arcade_handling.gd` (node ArcadeHandling in every car) does steering, grip, downforce,
-  drifts and levelling in the air; tune it in the Inspector. `car.gd` does the engine
-  and wheels. Drift: brake or handbrake while steering above 50 km/h. A tap keeps the speed,
-  holding the brake slows down. The owner had nitro removed, so don't add it back.
-- Never set a moving car's `linear_velocity` or `angular_velocity` every step. That undoes the
-  suspension's push and the car sinks into the road. Use impulses, as `_change_speed()` does.
+- The driving is realistic but forgiving (the owner asked for this instead of the older
+  arcade driving). `Car` is a RigidBody3D with four `CarWheel` nodes, and calls these in
+  each physics step: `Powertrain` (engine, clutch, gears, drive split, differential),
+  `DriverAssists` (steering, counter-steer, traction control, spin help) and `CarDynamics`
+  (springs, roll bars, tyres, brakes with ABS, air). Tune them in the Inspector of
+  `car.tscn`. `CarDynamics` does 3 smaller steps in each physics step.
+- A drift isn't a mode: the rear tyres really slide. Handbrake in a corner starts it and the
+  accelerator holds it. `handling.is_drifting` only notices it, for sounds and smoke.
+- `CarDynamics` only pushes with impulses. Never set a moving car's `linear_velocity` in the
+  game. Tests that do must also set every wheel's `spin_speed`, or the car skids.
+- The nitrous (`Powertrain.has_nitrous`) is off: the owner had nitro removed. It has no
+  gauge on the screen and no row on the controls page.
+- Track models are made of flat pieces with hard edges. `CarDynamics.tyre_softness` and
+  `biggest_step` smooth them, so that every road feels like the home circuit.
+- `Track.get_surface()` tells what a wheel stands on: asphalt, puddle, kerb, dirt (grass and
+  gravel) or air. Puddles are worked out in `puddles.gd`, a copy of the shader's `water()`:
+  change both together.
+- `track_import.gd` finds kerbs and gravel by material name. After changing it, delete the
+  tracks' `.md5` files in `.godot/imported` and touch the `.gltf` files, or nothing happens.
 - The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
 - Units: metres, kilograms, seconds. Speeds in the Inspector are km/h.
 - Physics engine: Jolt, with physics interpolation on. Move things in
   `_physics_process`, and call `reset_physics_interpolation()` after a teleport.
-- Wheel settings are set every physics frame by `car.gd` from the car's
-  Inspector values, so change grip on the Car node, not on the wheels.
+- Grip is `front_grip` and `rear_grip` on the Car (from its `CarSpec`) times
+  `CarDynamics.grip_scale`.
 - `car.tscn` is the LaFerrari. Other cars change it when they load, from their
   `CarSpec`. New models need nodes named Body, WheelFL, WheelFR, WheelRL, WheelRR
   and optionally CaliperFL and so on, with the front towards +Z, the ground at
@@ -90,15 +102,16 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - On the home circuit, the road surface is at height 0, and the grass is drawn 3 cm lower.
 - PNGs made with ImageMagick can carry a gAMA tag that makes Godot change their
   values. Remove it from normal and roughness maps.
-- `Track.is_on_road()` tells road from grass. `car.gd` uses it to lower the grip.
+- `Track.is_on_road()` tells road from grass on the home circuit.
   A car with no Track set has full grip everywhere, as in the test area.
 - The engine loops in `assets/audio/` were cut from one real recording and brought
-  to a steady pitch. The revs of each one are listed in `engine_sound.gd`. Its gears
-  are only for the sound.
+  to a steady pitch. The revs of each one are listed in `engine_sound.gd`. It follows the
+  revs of the `Powertrain`.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
-  opponents have the same physics as the player (but `can_drift` is off). They follow `RacingLine`, which
+  opponents have the same physics as the player. They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  owner's best lap was 26.79 s; the opponents lap in 27.7, 28.5 and 29.7 s without traffic.
+  opponents lap in 29.3, 29.8 and 30.9 s without traffic. The owner's best lap of 26.79 s is
+  from the older arcade driving.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
 - In a race the HUD's big clock is the race time since GO. The lap time is below it.
@@ -109,8 +122,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Time gaps come from `Race.get_gap()`, which compares when two cars passed the same place.
 - `tire_effects.gd` (on every car) measures how much the tyres slide, and draws smoke and
   marks. `tire_sound.gd` and `vibration.gd` use its numbers. None of it affects handling.
-  The rear tyres slide under 2 m/s in normal corners and 4 m/s or more in drifts. With the
-  arcade grip a sudden turn doesn't slide, so `ArcadeHandling.flick` adds the squeal.
+  Slip 1 is the most grip, and `slide_start` keeps normal corners quiet. A sudden turn
+  hardly slides, so `DriverAssists.flick` adds the squeal.
   The owner wants squeal only in drifts, sudden turns and spins, not in normal corners.
 - `CarTelemetry` (in `main.tscn`) turns the player's car into numbers from 0 to 1: revs, load,
   speed, turbo, slip, surface, tunnel. `RaceAudio` uses them to turn the music down in loud
@@ -156,12 +169,14 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   a choice on the race page (`GameSettings.traffic`).
 - Never move a frozen body far in one step: the physics sweeps it there and it throws cars
   away at 500 m/s. Unfreeze it, move it, call `force_update_transform()`, freeze it again.
-- Cars are also on physics layer 2, for the traffic's look ahead, and on render layer 2, so
-  the shadow under them (a Decal on layer 1) doesn't darken the car.
+- Cars are also on physics layer 2, for the traffic's look ahead, and on render layer 2.
+- The dark patch under a car is `car_shadow.gdshader`, not a Decal: a Decal can't hide what
+  the road reflects. Sun shadows are soft-edged (a sun with a size) only on High, because
+  with fewer samples they show a grid of dots.
 - `car_look.gd` improves the materials of every car model when it loads: paint, tyres, discs
   and lamps. It finds them by material name, so add the names of a new car's lamps there.
 - `passing_sound.gd` plays the whoosh when two cars pass each other.
-- Puddles, tar and rubber are only for looks. `wetness` is on each big track's node, and in
+- Tar and rubber are only for looks. Puddles have less grip. `wetness` is on each big track's node, and in
   `materials/track/road.tres` for the home circuit.
 - `road_reflections.gd` places the reflection probes. A probe is black until it has taken its
   picture, so it is only switched on after that.

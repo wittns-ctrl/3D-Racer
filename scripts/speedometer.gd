@@ -1,6 +1,6 @@
 class_name Speedometer
 extends Control
-## A round speedometer with a needle and a number. Set the car on the HUD.
+## A round speedometer with a needle, a number and the gear. Set the car on the HUD.
 
 ## The number at the end of the dial.
 @export_range(60.0, 400.0, 20.0, "suffix:km/h") var dial_max: float = 160.0
@@ -13,6 +13,8 @@ const END_ANGLE: float = deg_to_rad(400.0)
 const FACE_COLOR := Color(0.04, 0.05, 0.07, 0.6)
 const COMPACT_SIZE := Vector2(144.0, 56.0)
 const MARK_COLOR := Color(0.85, 0.88, 0.92)
+const GEAR_COLOR := Color(1.0, 0.82, 0.3)
+const SHIFT_LIGHT: float = 0.92
 const NEEDLE_COLOR := Color(0.95, 0.2, 0.15)
 
 ## Shows only the number, for the view from the driver's seat.
@@ -26,8 +28,6 @@ var _shown_speed: float = 0.0
 func show_car(new_car: Car) -> void:
 	car = new_car
 	var fastest := car.top_speed
-	if car.handling != null:
-		fastest *= ArcadeHandling.EXIT_SPEED
 	if fastest > dial_max:
 		number_spacing = 40.0
 		dial_max = ceilf(fastest / number_spacing) * number_spacing
@@ -41,7 +41,20 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _get_gear() -> String:
+	if car.powertrain.gear < 0:
+		return "R"
+	return "N" if car.held or car.powertrain.gear == 0 else str(car.powertrain.gear)
+
+
+## Red means: time to change up.
+func _get_gear_color() -> Color:
+	return NEEDLE_COLOR if car.powertrain.get_revs() > SHIFT_LIGHT else GEAR_COLOR
+
+
 func _draw() -> void:
+	if car == null:
+		return
 	var centre := size / 2.0
 	var radius := minf(size.x, size.y) / 2.0
 	var font := get_theme_default_font()
@@ -49,7 +62,8 @@ func _draw() -> void:
 		var box := Rect2(size - COMPACT_SIZE, COMPACT_SIZE)
 		draw_rect(box, FACE_COLOR)
 		_draw_centred(font, box.position + Vector2(48.0, 28.0), str(roundi(_shown_speed)), 40, Color.WHITE)
-		_draw_centred(font, box.position + Vector2(112.0, 34.0), "km/h", 16, MARK_COLOR)
+		_draw_centred(font, box.position + Vector2(112.0, 40.0), "km/h", 14, MARK_COLOR)
+		_draw_centred(font, box.position + Vector2(112.0, 18.0), _get_gear(), 22, _get_gear_color())
 		return
 
 	draw_circle(centre, radius, FACE_COLOR, true, -1.0, true)
@@ -70,6 +84,7 @@ func _draw() -> void:
 
 	_draw_centred(font, centre + Vector2(0.0, radius * 0.48), str(roundi(_shown_speed)), 40, Color.WHITE)
 	_draw_centred(font, centre + Vector2(0.0, radius * 0.76), "km/h", 14, MARK_COLOR)
+	_draw_centred(font, centre + Vector2(0.0, -radius * 0.3), _get_gear(), 26, _get_gear_color())
 
 
 func _get_angle(speed: float) -> float:

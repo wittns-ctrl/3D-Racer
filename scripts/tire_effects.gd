@@ -7,15 +7,13 @@ extends Node3D
 @export var car: Car
 
 @export_group("Sliding")
-## The rear tyres slide sideways in drifts and spins. Slower than this is normal
-## cornering, and shows nothing.
-@export_range(0.5, 10.0, 0.1, "suffix:m/s") var rear_start: float = 2.0
-## Sliding this fast gives the most sound, smoke and marks.
-@export_range(2.0, 20.0, 0.5, "suffix:m/s") var rear_full: float = 7.0
-## The front tyres always scrub when you steer hard, even in a normal corner. Only
-## sudden turns at high speed go above this.
-@export_range(0.5, 10.0, 0.1, "suffix:m/s") var front_start: float = 3.4
-@export_range(2.0, 20.0, 0.5, "suffix:m/s") var front_full: float = 7.0
+## Tyres show and sound nothing below this slip. 1 is the most grip, so normal corners
+## stay quiet. See TireCurve.
+@export_range(1.0, 5.0, 0.1) var slide_start: float = 2.3
+## This much slip gives the most sound, smoke and marks.
+@export_range(1.5, 15.0, 0.5) var slide_full: float = 5.0
+## The front tyres scrub when you steer too far, so they start later.
+@export_range(1.0, 5.0, 0.1) var front_start: float = 2.8
 
 @export_group("Marks")
 ## The oldest marks disappear when there are more pieces than this.
@@ -23,11 +21,12 @@ extends Node3D
 @export_range(0.05, 0.5, 0.01, "suffix:m") var mark_width: float = 0.22
 @export_range(0.0, 1.0, 0.05) var mark_darkness: float = 0.5
 
-## How much wheelspin and the handbrake count, compared with a full slide.
-const WHEELSPIN_SLIDE: float = 0.4
-const LOCKED_SLIDE: float = 0.7
+## Slower than this, the tyres are quiet, in m/s.
+const SLOWEST: float = 1.0
 ## A sudden swing from left to right, or from right to left.
 const FLICK_SLIDE: float = 0.45
+## Wet tyres squeal and smoke less.
+const WET_SLIDE: float = 0.4
 ## Marks are made of pieces this long, in metres.
 const PIECE_LENGTH: float = 0.45
 ## A bigger gap than this means the car was moved, not driven.
@@ -40,7 +39,7 @@ var slide: float = 0.0
 ## How much of the car is on grass, from 0 to 1.
 var on_grass: float = 0.0
 
-var _wheels: Array[VehicleWheel3D] = []
+var _wheels: Array[CarWheel] = []
 var _marks: MultiMesh
 var _next_mark: int = 0
 ## Where each wheel's last piece of mark ended. Empty when it isn't sliding.
@@ -62,7 +61,7 @@ func _ready() -> void:
 	restart()
 
 
-func get_wheels() -> Array[VehicleWheel3D]:
+func get_wheels() -> Array[CarWheel]:
 	return _wheels
 
 
@@ -100,21 +99,16 @@ func _physics_process(_delta: float) -> void:
 ## How much a wheel slides, from 0 to 1.
 func _get_slide(i: int) -> float:
 	var wheel := _wheels[i]
+	var moves := maxf(absf(car.get_forward_speed()), absf(wheel.spin_speed * wheel.wheel_radius))
+	if moves < SLOWEST or car.held:
+		return 0.0
 	var is_rear := i >= 2
-	var arm := wheel.get_contact_point() - car.to_global(car.center_of_mass)
-	var moving := car.linear_velocity + car.angular_velocity.cross(arm)
-	var axle := car.global_basis.x.rotated(car.global_basis.y, wheel.steering)
-	var start := rear_start if is_rear else front_start
-	var full := rear_full if is_rear else front_full
-	var amount := clampf(inverse_lerp(start, full, absf(moving.dot(axle))), 0.0, 1.0)
-
-	var speed := car.get_forward_speed()
-	if is_rear and car.handbrake_input and speed > 4.0:
-		amount = maxf(amount, LOCKED_SLIDE)
-	elif is_rear and not car.held and car.accelerate_input > 0.9 and speed > 0.3 and speed < 6.0:
-		amount = maxf(amount, WHEELSPIN_SLIDE)
-	if is_rear and car.handling != null:
+	var start := slide_start if is_rear else front_start
+	var amount := clampf(inverse_lerp(start, slide_full, wheel.slip), 0.0, 1.0)
+	if is_rear:
 		amount = maxf(amount, car.handling.flick * FLICK_SLIDE)
+	if wheel.surface == CarWheel.Surface.WET:
+		amount *= WET_SLIDE
 	return amount
 
 

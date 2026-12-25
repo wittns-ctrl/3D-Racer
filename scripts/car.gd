@@ -1,6 +1,8 @@
 class_name Car
-extends VehicleBody3D
-## A drivable car. The front of the car points towards +Z.
+extends RigidBody3D
+## A drivable car. The front of the car points towards +Z. This script reads the driver
+## and puts the car in its place. The physics are in CarDynamics (suspension, tyres,
+## brakes, air), Powertrain (engine and gears) and DriverAssists (steering help).
 ## Select the Car node and change these values in the Inspector.
 
 ## Which car this is. Leave empty for the LaFerrari with the values below.
@@ -8,15 +10,11 @@ extends VehicleBody3D
 @export var spec: CarSpec
 ## Use the car chosen in the main menu.
 @export var chosen_in_menu: bool = false
-## Drive like an arcade racer, with drifts. See arcade_handling.gd.
-@export var arcade: bool = true
 
 @export_group("Speed")
-## Push from each of the two rear wheels, in newtons. Higher = faster acceleration.
+## Push of the engine, in newtons for each of two wheels at 165 km/h. Higher = more power.
 @export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
-## Push from each rear wheel when reversing.
-@export_range(0.0, 12000.0, 50.0) var reverse_power: float = 2500.0
-## The engine stops pushing at this speed.
+## The speed at the redline in top gear.
 @export_range(10.0, 300.0, 1.0, "suffix:km/h") var top_speed: float = 130.0
 ## Top speed when reversing.
 @export_range(5.0, 100.0, 1.0, "suffix:km/h") var top_reverse_speed: float = 35.0
@@ -24,18 +22,12 @@ extends VehicleBody3D
 @export_group("Brakes")
 ## Strength of the normal brakes on every wheel.
 @export_range(0.0, 200.0, 1.0) var brake_strength: float = 60.0
-## Strength of the handbrake. It only acts on the rear wheels.
-@export_range(0.0, 200.0, 1.0) var handbrake_strength: float = 70.0
-## Gentle slowing when you press nothing.
-@export_range(0.0, 20.0, 0.1) var coast_drag: float = 3.0
 
 @export_group("Grip")
 ## Front tyre grip. Lower = the car turns less and slides wide.
 @export_range(0.1, 10.0, 0.05) var front_grip: float = 2.2
 ## Rear tyre grip. Lower = the back slides out more easily.
 @export_range(0.1, 10.0, 0.05) var rear_grip: float = 2.3
-## Rear tyre grip while the handbrake is held. Lower = bigger slides.
-@export_range(0.1, 10.0, 0.05) var handbrake_grip: float = 0.9
 
 @export_group("Grass")
 ## The track to check for grass. Leave empty on maps without grass.
@@ -46,12 +38,8 @@ extends VehicleBody3D
 @export_range(0.0, 2.0, 0.05) var grass_drag: float = 0.3
 
 @export_group("Steering")
-## How far the front wheels turn when the car is slow.
+## How far the front wheels can turn.
 @export_range(5.0, 60.0, 0.5, "suffix:°") var low_speed_angle: float = 32.0
-## How far the front wheels turn at top speed. Smaller = more stable.
-@export_range(1.0, 60.0, 0.5, "suffix:°") var high_speed_angle: float = 7.0
-## How quickly the front wheels turn, in degrees per second.
-@export_range(10.0, 400.0, 5.0, "suffix:°/s") var steering_speed: float = 110.0
 
 @export_group("Looks")
 ## The colour of the car. Leave empty for the model's own red paint.
@@ -83,22 +71,26 @@ var accelerate_input: float = 0.0
 var brake_input: float = 0.0
 var steer_input: float = 0.0
 var handbrake_input: bool = false
+## Only does something when the Powertrain has nitrous.
+var nitrous_input: bool = false
 
-## Height of a wheel's mounting point above the middle of the wheel.
-const MOUNT_ABOVE_WHEEL: float = 0.2011
 ## Room between the middle of the car and the edge of the road after a reset.
 const ROAD_EDGE_ROOM: float = 1.6
 ## The size the car's resistance to turning over was measured for.
 const USUAL_LENGTH: float = 4.67
 
 var _start_transform: Transform3D
-var _steering_top_speed: float
+## How much the driver brakes now, from 0 to 1. The brake key also reverses.
+var _braking: float = 0.0
+var _wants_reverse: bool = false
+var _checks_even: bool = false
 
-## Empty for cars without arcade driving.
-var handling: ArcadeHandling
-
-@onready var _front_wheels: Array[VehicleWheel3D] = [$WheelFrontLeft, $WheelFrontRight]
-@onready var _rear_wheels: Array[VehicleWheel3D] = [$WheelRearLeft, $WheelRearRight]
+@onready var handling: DriverAssists = $DriverAssists
+@onready var dynamics: CarDynamics = $CarDynamics
+@onready var powertrain: Powertrain = $Powertrain
+## Front left, front right, rear left, rear right.
+@onready var wheels: Array[CarWheel] = [
+	$WheelFrontLeft, $WheelFrontRight, $WheelRearLeft, $WheelRearRight]
 
 
 ## Runs before the wheels and the model are set up, so they use the right car.
@@ -111,17 +103,15 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_start_transform = global_transform
-	# Steering depends on the car's own top speed, not on the track's boost.
-	_steering_top_speed = top_speed
 	if track != null:
 		top_speed *= track.speed_boost
 		fall_limit = track.fall_limit
 	add_to_group("restartable")
 	add_to_group("cars")
-	if arcade:
-		handling = $ArcadeHandling
-	else:
-		$ArcadeHandling.queue_free()
+	for wheel in wheels:
+		wheel.set_home(wheel.position, wheel.wheel_radius)
+	if spec != null:
+		powertrain.drive = spec.drive
 
 
 func _physics_process(delta: float) -> void:
@@ -134,11 +124,11 @@ func _physics_process(delta: float) -> void:
 	_read_controls(delta)
 	if has_finished:
 		_stop_after_finish()
-	if handling != null:
-		handling.update(delta)
-	_update_steering(delta)
-	_update_engine_and_brakes()
-	_update_grass()
+	_read_pedals()
+	powertrain.update(delta, throttle, _wants_reverse)
+	handling.update(delta)
+	dynamics.update(delta)
+	_slow_on_dirt()
 
 
 func _apply_spec() -> void:
@@ -158,8 +148,8 @@ func _apply_spec() -> void:
 	_shape_body(spec.body_low, spec.body_high)
 
 
-func _place_wheel(wheel: VehicleWheel3D, middle: Vector3, radius: float, side: float) -> void:
-	wheel.position = Vector3(middle.x * side, radius + MOUNT_ABOVE_WHEEL, middle.z)
+func _place_wheel(wheel: CarWheel, middle: Vector3, radius: float, side: float) -> void:
+	wheel.position = Vector3(middle.x * side, radius, middle.z)
 	wheel.wheel_radius = radius
 
 
@@ -198,6 +188,13 @@ func _read_controls(_delta: float) -> void:
 	# In Godot, a positive steering angle turns left.
 	steer_input = Input.get_axis("steer_right", "steer_left")
 	handbrake_input = Input.is_action_pressed("handbrake")
+	nitrous_input = Input.is_action_pressed("nitrous")
+	powertrain.is_manual = GameSettings.manual_gears
+	if powertrain.is_manual:
+		if Input.is_action_just_pressed("shift_up"):
+			powertrain.shift_up()
+		elif Input.is_action_just_pressed("shift_down"):
+			powertrain.shift_down()
 
 
 ## Takes over the pedals after the finish. The driver can still steer.
@@ -215,6 +212,7 @@ func get_start_position() -> Vector3:
 ## Puts the car back where it started.
 func restart() -> void:
 	_place_car(_start_transform)
+	powertrain.restart()
 
 
 ## Speed along the car's nose in m/s. Negative when rolling backwards.
@@ -271,108 +269,73 @@ func _place_car(new_transform: Transform3D) -> void:
 	global_transform = new_transform
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
-	steering = 0.0
-	if handling != null:
-		handling.stop_moves()
+	for wheel in wheels:
+		wheel.stop()
+	handling.stop_moves()
 	reset_physics_interpolation()
-
-
-func _update_steering(delta: float) -> void:
-	if handling != null:
-		steering = handling.get_steering()
-		return
-	var target := steer_input * get_max_steering_angle()
-	steering = move_toward(steering, target, deg_to_rad(steering_speed) * delta)
 
 
 ## How far the front wheels can turn at the current speed, in radians.
 func get_max_steering_angle() -> float:
-	if handling != null:
-		return handling.get_max_steering_angle()
-	var speed_ratio := clampf(absf(get_forward_speed()) * 3.6 / _steering_top_speed, 0.0, 1.0)
-	# sqrt() makes the steering calm down early, at medium speed.
-	return deg_to_rad(lerpf(low_speed_angle, high_speed_angle, sqrt(speed_ratio)))
+	return handling.get_max_steering_angle()
 
 
-func _update_engine_and_brakes() -> void:
+## Distance between the front and rear axles.
+func get_wheelbase() -> float:
+	return wheels[0].home.z - wheels[2].home.z
+
+
+## How hard the brakes are pressed, from 0 to 1.
+func get_braking() -> float:
+	return _braking
+
+
+func is_handbrake_on() -> bool:
+	return handbrake_input or held
+
+
+## One pair of pedals does four things: speeding up, braking, and both in reverse.
+func _read_pedals() -> void:
 	var speed := get_forward_speed()
-
-	var push := 0.0
-	var braking := 0.0
-
-	if accelerate_input > 0.0 and brake_input > 0.0:
-		braking = brake_strength * brake_input
-	elif accelerate_input > 0.0:
-		if speed < -STOPPED_SPEED:
-			braking = brake_strength * accelerate_input
-		else:
-			push = engine_power * accelerate_input * _power_left(speed, top_speed)
-			if handling != null:
-				push *= handling.get_engine_boost(speed)
-	elif brake_input > 0.0:
-		if speed > STOPPED_SPEED:
-			braking = brake_strength * brake_input
-		else:
-			push = -reverse_power * brake_input * _power_left(-speed, top_reverse_speed)
-	else:
-		braking = coast_drag
-
+	_braking = 0.0
 	throttle = accelerate_input
-	if push < 0.0:
-		throttle = brake_input
-
-	var handbrake := handbrake_input
-	if held:
-		push = 0.0
-		handbrake = true
-	if handling != null and not held:
-		_update_arcade_wheels(push, braking)
-		return
-
-	for wheel in _front_wheels:
-		wheel.brake = braking
-		wheel.wheel_friction_slip = front_grip
-
-	for wheel in _rear_wheels:
-		# The handbrake cuts the engine, because a pushed wheel ignores its brake.
-		wheel.engine_force = 0.0 if handbrake else push
-		wheel.brake = maxf(braking, handbrake_strength) if handbrake else braking
-		wheel.wheel_friction_slip = handbrake_grip if handbrake else rear_grip
+	if accelerate_input > 0.0 and speed < -STOPPED_SPEED:
+		_braking = accelerate_input
+		throttle = 0.0
+	elif brake_input > 0.0:
+		if speed > STOPPED_SPEED or accelerate_input > 0.0:
+			_braking = brake_input
+			_wants_reverse = false
+			# Braking comes first, but a little accelerator helps to hold a slide.
+			throttle = accelerate_input * (1.0 - brake_input)
+		else:
+			_wants_reverse = true
+			throttle = brake_input
+	if accelerate_input > 0.0 and _braking == 0.0:
+		_wants_reverse = false
+	if handbrake_input and not held and not handling.is_drifting:
+		# The handbrake opens the clutch.
+		throttle = 0.0
 
 
-## Even brakes and grip on all wheels, so braking never turns the car round. In a
-## drift the wheels only roll along, because ArcadeHandling moves the car.
-func _update_arcade_wheels(push: float, braking: float) -> void:
-	if handling.is_drifting or handling.is_leaving_drift():
-		braking = 0.0
-	elif handbrake_input:
-		braking = maxf(braking, handbrake_strength)
-		push = 0.0
-	var grip := handling.get_grip()
-	for wheel in _front_wheels:
-		wheel.brake = braking
-		wheel.wheel_friction_slip = front_grip * grip
-	for wheel in _rear_wheels:
-		wheel.engine_force = 0.0 if handling.is_drifting else push
-		wheel.brake = braking
-		wheel.wheel_friction_slip = rear_grip * grip
+## What each wheel stands on. The track knows its road, kerbs and puddles. Looking that up
+## takes time, so each step does two of the wheels.
+func find_surfaces() -> void:
+	_checks_even = not _checks_even
+	for i in 4:
+		var wheel := wheels[i]
+		if not wheel.is_in_contact():
+			wheel.surface = CarWheel.Surface.AIR
+		elif track == null:
+			wheel.surface = CarWheel.Surface.ASPHALT
+		elif (i % 2 == 0) == _checks_even or wheel.surface == CarWheel.Surface.AIR:
+			wheel.surface = track.get_surface(wheel)
 
 
-## Takes grip away from each wheel that is on the grass, and slows the car.
-func _update_grass() -> void:
-	if track == null:
-		return
-	var wheels_on_grass := 0
-	for wheel: VehicleWheel3D in _front_wheels + _rear_wheels:
-		if wheel.is_in_contact() and not track.is_wheel_on_road(wheel):
-			wheel.wheel_friction_slip *= grass_grip
-			wheel.brake *= grass_grip
-			wheels_on_grass += 1
-	if wheels_on_grass > 0:
-		apply_central_force(-linear_velocity * mass * grass_drag * wheels_on_grass / 4.0)
-
-
-## 1.0 for most of the speed range, then fades to 0.0 at the speed limit.
-func _power_left(speed: float, limit_kmh: float) -> float:
-	var ratio := speed * 3.6 / limit_kmh
-	return clampf((1.0 - ratio) / 0.1, 0.0, 1.0)
+## Grass and gravel are soft, so they hold the car back.
+func _slow_on_dirt() -> void:
+	var on_dirt := 0
+	for wheel in wheels:
+		on_dirt += int(wheel.surface == CarWheel.Surface.DIRT)
+	if on_dirt > 0:
+		apply_central_force(-linear_velocity * mass * grass_drag * on_dirt / 4.0)

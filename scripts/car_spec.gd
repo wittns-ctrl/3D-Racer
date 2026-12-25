@@ -11,12 +11,14 @@ extends Resource
 @export var map_color: Color = Color.RED
 
 @export_group("Speed")
-## Push from each of the two rear wheels, in newtons.
+## Push of the engine, in newtons for each of two wheels at 165 km/h.
 @export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
 @export_range(10.0, 300.0, 1.0, "suffix:km/h") var top_speed: float = 130.0
 @export_range(0.0, 200.0, 1.0) var brake_strength: float = 60.0
 @export_range(0.1, 10.0, 0.05) var front_grip: float = 2.2
 @export_range(0.1, 10.0, 0.05) var rear_grip: float = 2.3
+## Which wheels the engine turns.
+@export var drive: Powertrain.Drive = Powertrain.Drive.REAR
 ## Changes the pitch of the engine sound. Lower = a deeper engine.
 @export_range(0.5, 1.5, 0.01) var engine_pitch: float = 1.0
 

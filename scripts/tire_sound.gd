@@ -25,7 +25,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Starts quickly and fades out a little slower.
 	var handling := effects.car.handling
-	var is_drifting := handling != null and handling.is_drifting and effects.on_grass < 0.5
+	var is_drifting := handling.is_drifting and effects.on_grass < 0.5
 	var angle := handling.drift_amount if is_drifting else 0.0
 	var wanted_drift := lerpf(0.35, 1.0, angle) if is_drifting else 0.0
 	_drift_loudness = move_toward(_drift_loudness, wanted_drift, delta * (7.0 if is_drifting else 4.0))

@@ -11,7 +11,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_top.wav" id="s3"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_coast.wav" id="s4"]
 [ext_resource type="Script" path="res://scripts/crash_sound.gd" id="c"]
-[ext_resource type="Script" path="res://scripts/arcade_handling.gd" id="arcade"]
+[ext_resource type="Script" path="res://scripts/driver_assists.gd" id="assists"]
+[ext_resource type="Script" path="res://scripts/car_dynamics.gd" id="dynamics"]
+[ext_resource type="Script" path="res://scripts/powertrain.gd" id="powertrain"]
+[ext_resource type="Script" path="res://scripts/car_wheel.gd" id="wheel"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_1.wav" id="c0"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_light_2.wav" id="c1"]
 [ext_resource type="AudioStream" path="res://assets/audio/crash_real.wav" id="c2"]
@@ -55,11 +58,11 @@ mesh = SubResource("mark")
 [sub_resource type="QuadMesh" id="puff"]
 material = ExtResource("smoke")
 
-[node name="Car" type="VehicleBody3D"]
+[node name="Car" type="RigidBody3D"]
 collision_layer = 3
 mass = 1200.0
 center_of_mass_mode = 1
-center_of_mass = Vector3(0, 0.12, 0)
+center_of_mass = Vector3(0, 0.36, -0.08)
 inertia = Vector3(1774, 1513, 778)
 linear_damp_mode = 1
 can_sleep = false
@@ -75,62 +78,37 @@ shape = SubResource("body_shape")
 shape = SubResource("cabin_shape")
 
 [node name="Visuals" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0362, 0)
 script = ExtResource("2")
 
 [node name="Model" parent="Visuals" instance=ExtResource("3")]
 
-[node name="WheelFrontLeft" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.843, 0.5247, 1.3235)
-use_as_steering = true
-wheel_roll_influence = 0.15
+[node name="WheelFrontLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.843, 0.3236, 1.3235)
+script = ExtResource("wheel")
+is_front = true
+is_left = true
 wheel_radius = 0.3236
-wheel_rest_length = 0.25
-wheel_friction_slip = 2.2
-suspension_travel = 0.25
-suspension_stiffness = 45.0
-suspension_max_force = 20000.0
-damping_compression = 3.5
-damping_relaxation = 5.0
 
-[node name="WheelFrontRight" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.843, 0.5247, 1.3235)
-use_as_steering = true
-wheel_roll_influence = 0.15
+[node name="WheelFrontRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.843, 0.3236, 1.3235)
+script = ExtResource("wheel")
+is_front = true
+is_left = false
 wheel_radius = 0.3236
-wheel_rest_length = 0.25
-wheel_friction_slip = 2.2
-suspension_travel = 0.25
-suspension_stiffness = 45.0
-suspension_max_force = 20000.0
-damping_compression = 3.5
-damping_relaxation = 5.0
 
-[node name="WheelRearLeft" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.832, 0.5528, -1.3231)
-use_as_traction = true
-wheel_roll_influence = 0.15
+[node name="WheelRearLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.832, 0.3528, -1.3231)
+script = ExtResource("wheel")
+is_front = false
+is_left = true
 wheel_radius = 0.3528
-wheel_rest_length = 0.25
-wheel_friction_slip = 2.2
-suspension_travel = 0.25
-suspension_stiffness = 45.0
-suspension_max_force = 20000.0
-damping_compression = 3.5
-damping_relaxation = 5.0
 
-[node name="WheelRearRight" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.832, 0.5528, -1.3231)
-use_as_traction = true
-wheel_roll_influence = 0.15
+[node name="WheelRearRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.832, 0.3528, -1.3231)
+script = ExtResource("wheel")
+is_front = false
+is_left = false
 wheel_radius = 0.3528
-wheel_rest_length = 0.25
-wheel_friction_slip = 2.2
-suspension_travel = 0.25
-suspension_stiffness = 45.0
-suspension_max_force = 20000.0
-damping_compression = 3.5
-damping_relaxation = 5.0
 
 [node name="EngineSound" type="Node3D" parent="." node_paths=PackedStringArray("car")]
 script = ExtResource("4")
@@ -219,6 +197,14 @@ bus = &"Effects"
 stream = ExtResource("drift")
 bus = &"Effects"
 
-[node name="ArcadeHandling" type="Node" parent="." node_paths=PackedStringArray("car")]
-script = ExtResource("arcade")
+[node name="DriverAssists" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("assists")
+car = NodePath("..")
+
+[node name="CarDynamics" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("dynamics")
+car = NodePath("..")
+
+[node name="Powertrain" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("powertrain")
 car = NodePath("..")

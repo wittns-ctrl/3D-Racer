@@ -1,7 +1,7 @@
 class_name OpponentCar
 extends Car
 ## A car driven by the computer. It has the same engine, brakes and grip as
-## the player's car, but doesn't drift. It follows the racing line, brakes for corners, and steers
+## the player's car. It follows the racing line, brakes for corners, and steers
 ## round other cars.
 
 @export_group("Opponent")
@@ -13,9 +13,9 @@ extends Car
 ## Seconds before this driver reacts at the start.
 @export_range(0.0, 2.0, 0.05, "suffix:s") var reaction_time: float = 0.3
 ## Sideways grip this driver trusts in corners. Too high and they slide off.
-@export_range(2.0, 30.0, 0.5, "suffix:m/s²") var corner_grip: float = 19.0
+@export_range(2.0, 30.0, 0.5, "suffix:m/s²") var corner_grip: float = 17.5
 ## How hard this driver expects to brake. Lower = brakes earlier.
-@export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 9.0
+@export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 11.0
 
 const WHEELBASE: float = 2.75
 const CAR_LENGTH: float = 4.7

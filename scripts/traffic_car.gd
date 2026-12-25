@@ -72,7 +72,7 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 	add_child(_body)
 	_body.add_child(model)
 	_lamps = CarLook.improve(model, self)
-	CarLook.add_shadow(self, spec.body_low, spec.body_high)
+	CarLook.add_shadow(self, spec.body_low, spec.body_high, spec.front_wheel, spec.rear_wheel)
 	_own_paint(model)
 	_half_length = (spec.body_high.z - spec.body_low.z) / 2.0
 	for corner: String in CarModel.CORNERS:

@@ -7,6 +7,8 @@ extends Track
 
 ## The parts of the model that are road are in this group.
 const ROAD_GROUP: StringName = &"road_surface"
+## Those that are kerbs are in this one too.
+const KERB_GROUP: StringName = &"kerb_surface"
 const ROAD_SHADER: Shader = preload("res://shaders/track_road.gdshader")
 const STONES: Dictionary[String, Texture2D] = {
 	"color_map": preload("res://assets/textures/asphalt_track/asphalt_track_diff_4k.jpg"),
@@ -15,7 +17,7 @@ const STONES: Dictionary[String, Texture2D] = {
 }
 
 @export_group("Road surface")
-## 0 = dry, 1 = flooded. Puddles are only for looks: they don't change the grip.
+## 0 = dry, 1 = flooded. Tyres grip less in puddles.
 @export_range(0.0, 1.0, 0.05) var wetness: float = 0.3
 ## Cracks sealed with tar.
 @export_range(0.0, 1.0, 0.05) var cracks: float = 0.6
@@ -72,9 +74,16 @@ func _make_road(old: BaseMaterial3D) -> ShaderMaterial:
 
 
 ## The road can be any width here, so ask what the wheel is standing on.
-func is_wheel_on_road(wheel: VehicleWheel3D) -> bool:
-	var ground := wheel.get_contact_body()
-	return ground != null and ground.is_in_group(ROAD_GROUP)
+func get_surface(wheel: CarWheel) -> CarWheel.Surface:
+	var ground := wheel.get_contact_body() as Node
+	if ground == null or not ground.is_in_group(ROAD_GROUP):
+		return CarWheel.Surface.DIRT
+	if ground.is_in_group(KERB_GROUP):
+		return CarWheel.Surface.KERB
+	# Water runs off slopes. The road's shader does the same.
+	if wheel.get_contact_normal().y > 0.994 and Puddles.is_water(wheel.get_contact_point(), wetness):
+		return CarWheel.Surface.WET
+	return CarWheel.Surface.ASPHALT
 
 
 func _get_step() -> float:
