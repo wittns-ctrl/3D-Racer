@@ -14,7 +14,7 @@ extends Car
 @export_range(0.0, 2.0, 0.05, "suffix:s") var reaction_time: float = 0.3
 ## Sideways grip this driver trusts in corners. Too high and they slide off.
 @export_range(2.0, 30.0, 0.5, "suffix:m/s²") var corner_grip: float = 17.5
-## How hard this driver expects to brake. Lower = brakes earlier.
+## How hard this driver expects to brake when slow. Lower = brakes earlier.
 @export_range(2.0, 15.0, 0.5, "suffix:m/s²") var expected_braking: float = 11.0
 
 ## The pace of the best rival, which the others are compared with.
@@ -79,7 +79,7 @@ func _choose_speeds() -> void:
 	var grip := minf(corner_grip * GameSettings.RIVAL_CORNERS[level], most)
 	var my_pace := lerpf(BEST_PACE, pace, GameSettings.RIVAL_SPREAD[level]) + GameSettings.RIVAL_PACE[level]
 	_speeds = _line.get_speeds(grip, expected_braking * GameSettings.RIVAL_BRAKING[level],
-			top_speed / 3.6, my_pace)
+			top_speed / 3.6, my_pace, dynamics)
 	reaction_time *= GameSettings.RIVAL_REACTION[level]
 
 

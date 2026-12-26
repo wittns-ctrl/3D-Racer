@@ -193,6 +193,11 @@ func _shape_body(low: Vector3, high: Vector3) -> void:
 	var cabin := $CabinCollision as CollisionShape3D
 	body.shape = _stretch(body.shape, Vector3(-0.98, 0.375, -2.15), Vector3(0.98, 0.8, 2.52),
 			Vector3(low.x, 0.375, low.z), Vector3(high.x, 0.8, high.z))
+	var points := (body.shape as ConvexPolygonShape3D).points
+	for i in points.size():
+		var widest := maxf(high.x * 0.95, absf(points[i].x))
+		points[i].x = signf(points[i].x) * lerpf(absf(points[i].x), widest, spec.square_corners)
+	(body.shape as ConvexPolygonShape3D).points = points
 	cabin.shape = _stretch(cabin.shape, Vector3(-0.72, 0.75, -1.6), Vector3(0.72, 1.15, 1.35),
 			Vector3(low.x * 0.73, 0.75, low.z * 0.74), Vector3(high.x * 0.73, high.y, high.z * 0.45))
 	var length := (high.z - low.z) / USUAL_LENGTH

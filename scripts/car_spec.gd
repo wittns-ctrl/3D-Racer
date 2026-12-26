@@ -34,6 +34,8 @@ extends Resource
 ## Two opposite corners of the body, used for crashing into things.
 @export var body_low: Vector3 = Vector3(-0.98, 0.1, -2.15)
 @export var body_high: Vector3 = Vector3(0.98, 1.15, 2.52)
+## 0 = rounded corners like the LaFerrari, 1 = as square as a box.
+@export_range(0.0, 1.0, 0.05) var square_corners: float = 0.0
 
 ## The middle of the left headlight. The right one is on the other side.
 @export var headlight: Vector3 = Vector3(0.7, 0.65, 2.0)

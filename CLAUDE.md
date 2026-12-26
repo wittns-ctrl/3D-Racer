@@ -66,6 +66,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The brake key brakes in any direction (also after a spin). The car only reverses when it
   stands still: on a new press at once, or after holding on for `Car.REVERSE_DELAY`.
   `CarDynamics.abs_slip` sets how well the car steers while braking.
+- The brakes are like in Formula 1 (the owner's wish): `CarDynamics.get_brake_help()` makes them stronger
+  the faster the car goes. 100 to 0 km/h takes about 15 m, 200 to 0 about 50 m. Rivals and the driving
+  line use it too (`RacingLine.get_speeds`). More brakes at the rear in corners would start a slide.
 - The brake key only brakes, also while steering (the owner's wish). The drift key
   (`handbrake`, Space) works like in Asphalt 8 (`EasyDrift`): tap it while steering above
   50 km/h, and the drift keeps its speed until you straighten, tap again or brake. Without
@@ -83,7 +86,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `Track.get_surface()` tells what a wheel stands on: asphalt, puddle, kerb, dirt (grass and
   gravel) or air. Puddles are worked out in `puddles.gd`, a copy of the shader's `water()`:
   change both together.
-- `track_import.gd` finds kerbs and gravel by material name. After changing it, delete the
+- `track_import.gd` finds kerbs, gravel and solid rails in the decor (`BARRIERS`) by material name. After changing it, delete the
   tracks' `.md5` files in `.godot/imported` and touch the `.gltf` files, or nothing happens.
 - The car's front is **+Z** (VehicleBody3D drives towards +Z), so left is +X.
 - Units: metres, kilograms, seconds. Speeds in the Inspector are km/h.
@@ -175,7 +178,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   downloaded models (one name and folder at a time). Change the script, not the models. After
   changing a route, run it and `tools/place_people.gd` again. For the two made-up laps, the
   script also writes the route.
-- Motor City's model comes from a commercial game: Git ignores `assets/tracks/motor_city/`.
+- Motor City's model comes from a commercial game: Git ignores `assets/tracks/motor_city/`. Its download is
+  gone, so change the built model with `python3 -I tools/build_tracks.py motor_city_again x`. That runs
+  only `clear_city`, which takes everything off the street and builds the red and white barriers. The model
+  from before that is in `build/backup/` (not in Git either).
 - Materials whose names start with `PAVE_` drive like a road but keep their own look
   (`ModelTrack.PAVEMENTS`). `Scenery.BETTER` swaps in the game's own materials by name, like the
   snow (`snow_ground.gdshader`: rock where the land is steep).
@@ -230,7 +236,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   pictures one after another, from the start line on. While the graphics chip is still preparing its
   programs (the first start on a computer), a picture can be broken and turns everything round the probe
   black. So the helper looks at two test balls, and nobody sees a probe before its picture is good. Test
-  it with `MESA_SHADER_CACHE_DISABLE=true` and an empty `XDG_DATA_HOME`. The helper camera has its own
+  it with `MESA_SHADER_CACHE_DISABLE=true` and an empty `XDG_DATA_HOME`. A broken
+  picture can be black or bright green. The helper camera has its own
   empty `Environment`, because with the real sky each frame takes 100 ms.
 - The player's car is on `CarLook.INSIDE_LAYER` in the driver's view, so the lamps of the cars behind
   don't light the inside. New parts of the cockpit need that layer too.

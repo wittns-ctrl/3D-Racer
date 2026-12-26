@@ -24,7 +24,7 @@ enum Mode { OFF, CORNERS, FULL }
 ## Corners can be taken with more than real grip (see CarDynamics.corner_help). This is how
 ## much more the line counts on.
 @export_range(1.0, 2.0, 0.05) var corner_trust: float = 1.2
-## How hard the line expects you to brake. Lower = it turns red earlier.
+## How hard the line expects you to brake when slow. Lower = it turns red earlier.
 @export_range(2.0, 15.0, 0.5, "suffix:m/s²") var braking: float = 11.0
 ## 1 = the very limit. A bit less leaves room for mistakes.
 @export_range(0.5, 1.0, 0.01) var pace: float = 0.92
@@ -66,7 +66,7 @@ func _build() -> void:
 	var fastest := car.top_speed / 3.6
 	var speeds := line.get_speeds(
 			(track.rival_corner_grip if track.rival_corner_grip > 0.0 else corner_grip) * corner_trust,
-			track.rival_braking if track.rival_braking > 0.0 else braking, fastest, pace)
+			track.rival_braking if track.rival_braking > 0.0 else braking, fastest, pace, car.dynamics)
 	var corners := _find_corners(speeds, fastest * pace, line.slice_length)
 	var lap := track.get_lap_length()
 	var count := int(lap / spacing)

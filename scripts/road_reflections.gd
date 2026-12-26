@@ -28,6 +28,9 @@ const HELPER_DISTANCE: float = 5.0
 const HELPER_SIZE: int = 16
 ## The test balls shine this much by themselves. If one is darker, it reflects a broken picture.
 const BALL_GLOW: float = 0.3
+## A broken picture can also be bright green. In a good one, the weakest of red, green and blue
+## is at least this share of the strongest.
+const LEAST_COLOR: float = 0.35
 
 
 ## A place for a probe.
@@ -99,7 +102,10 @@ func _start_picture() -> void:
 func _is_picture_good() -> bool:
 	var picture := _helper.get_texture().get_image()
 	for x in range(1, HELPER_SIZE, 2):
-		if picture.get_pixel(x, HELPER_SIZE / 2).get_luminance() < BALL_GLOW * 0.5:
+		var color := picture.get_pixel(x, HELPER_SIZE / 2)
+		var brightest := maxf(color.r, maxf(color.g, color.b))
+		if color.get_luminance() < BALL_GLOW * 0.5 \
+				or minf(color.r, minf(color.g, color.b)) < brightest * LEAST_COLOR:
 			return false
 	return true
 

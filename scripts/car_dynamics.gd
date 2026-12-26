@@ -54,12 +54,17 @@ extends Node
 
 @export_group("Brakes")
 ## Turning force on each front wheel = the car's brake_strength times this.
-@export_range(5.0, 150.0, 1.0) var brake_torque: float = 52.0
+@export_range(5.0, 150.0, 1.0) var brake_torque: float = 80.0
+## Brakes like those of a Formula 1 car, which the air presses onto the road: this many times
+## stronger than the tyres alone, when almost standing. 1 = an ordinary car.
+@export_range(1.0, 4.0, 0.05) var brake_help: float = 1.2
+## The same from 250 km/h. So the brakes bite hardest when fast, and ease off as the car slows.
+@export_range(1.0, 4.0, 0.05) var brake_help_fast: float = 1.75
 ## The share of the braking that the front wheels do.
 @export_range(0.3, 0.9, 0.01) var brake_balance: float = 0.6
 ## The same with full steering. Higher = the back of the car stays calmer when braking in
 ## a corner.
-@export_range(0.3, 0.95, 0.01) var corner_brake_balance: float = 0.78
+@export_range(0.3, 0.95, 0.01) var corner_brake_balance: float = 0.87
 @export_range(0.0, 10000.0, 100.0, "suffix:N·m") var handbrake_torque: float = 3500.0
 ## Stops the wheels from locking.
 @export var has_abs: bool = true
@@ -80,6 +85,10 @@ const GRAVITY: float = 9.8
 ## Below this speed (m/s), slip is measured as if the car went this fast. Otherwise a
 ## parked car would have endless slip.
 const SLOWEST: float = 3.0
+## From this speed, in km/h, the brakes are at their strongest.
+const BRAKE_HELP_SPEED: float = 250.0
+## The brake_strength of an ordinary car.
+const USUAL_BRAKES: float = 60.0
 ## Bump stops are this many times stiffer than the springs.
 const BUMP_STOP: float = 4.0
 ## The furthest a wheel you see moves up into the car, in metres.
@@ -125,6 +134,12 @@ func get_corner_help(speed: float) -> float:
 	var fast := clampf(speed * 3.6 / 300.0, 0.0, 1.0)
 	# Not at walking speed, so a parked car stands still.
 	return lerpf(1.0, lerpf(corner_help, corner_help_fast, fast), smoothstep(2.0, 8.0, speed))
+
+
+## How much harder the car brakes than its tyres alone could, at this speed in m/s.
+func get_brake_help(speed: float) -> float:
+	var help := lerpf(brake_help, brake_help_fast, clampf(speed * 3.6 / BRAKE_HELP_SPEED, 0.0, 1.0))
+	return 1.0 + (help - 1.0) * car.brake_strength / USUAL_BRAKES
 
 
 func update(delta: float) -> void:
@@ -185,6 +200,7 @@ func update(delta: float) -> void:
 	var mass := car.mass
 	var slides_rear := car.is_handbrake_on()
 	var extra_side := get_corner_help(velocity.length()) - 1.0
+	var extra_brake := (get_brake_help(velocity.length()) - 1.0) * car.get_braking()
 	var abs_limit := peak_slip_ratio * abs_slip
 	var axles := basis.z * (wheels[0].home.z - _middle.z)
 	var rear_axles := basis.z * (wheels[2].home.z - _middle.z)
@@ -238,6 +254,8 @@ func update(delta: float) -> void:
 				tire_force += normals[i] * loads[i]
 				# The help pushes at the middle of the car, so it doesn't make it lean.
 				force += tire_force + lefts[i] * wheel.side_force * extra_side
+				if wheel.forward_force * ahead < 0.0:
+					force += forwards[i] * wheel.forward_force * extra_brake
 				torque += arms[i].cross(tire_force)
 				stiffness = per_slip / (peak_slip_ratio * least) * radius * radius
 

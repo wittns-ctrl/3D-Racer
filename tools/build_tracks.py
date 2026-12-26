@@ -151,12 +151,16 @@ class Model:
                 im = im.resize(size)
             uri = "textures/" + re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") + (".png" if clear else ".jpg")
             im.save(f"{self.folder}/{uri}", **({} if clear else {"quality": 92}))
-            self.images.append(uri)
-            m["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(self.images) - 1}
+            if uri not in self.images:
+                self.images.append(uri)
+            m["pbrMetallicRoughness"]["baseColorTexture"] = {"index": self.images.index(uri)}
         if mode != "OPAQUE":
             m["alphaMode"] = mode
         if mode == "MASK":
             m["alphaCutoff"] = cut
+        if name in self.numbers:
+            self.materials[self.numbers[name]] = m
+            return
         self.materials.append(m)
         self.numbers[name] = len(self.materials) - 1
 
@@ -689,11 +693,11 @@ def build_motor_city(folder):
         rows[..., 2] = -0.05
         q, _, w = ribbon(rows, [0, 1], np.zeros(4), closed=False)
         m.add("Road", "PAVE_CITY_GROUND", q, q[..., :2] / 8.0, w)
-    add_start(m, route, CITY_START, CITY_HALF)
+    write_route("motor_city", clear_city(m, route))
     m.save()
 
 
-CITY_START, CITY_HALF = 150.0, 6.0
+CITY_START = 150.0
 
 
 def dots(tris, gap):
@@ -754,6 +758,190 @@ class Walls:
         return out
 
 
+def read_model(name):
+    """A track that this script made before, to change it without the download."""
+    m = Model(name)
+    g = json.load(open(f"{m.folder}/{name}.gltf"))
+    data = open(f"{m.folder}/{name}.bin", "rb").read()
+    m.materials, m.images = g["materials"], [i["uri"] for i in g["images"]]
+    m.numbers = {x["name"]: i for i, x in enumerate(m.materials)}
+
+    def get(number):
+        a = g["accessors"][number]
+        n = SIZES[a["type"]]
+        return np.frombuffer(data, KINDS[a["componentType"]], a["count"] * n,
+                             g["bufferViews"][a["bufferView"]]["byteOffset"]).reshape(-1, n)
+
+    turn = lambda v: np.stack([v[..., 0], -v[..., 2], v[..., 1]], -1).astype(float)
+    for node in g["nodes"]:
+        kind, x, y = node["name"].split("_")
+        for p in g["meshes"][node["mesh"]]["primitives"]:
+            i = get(p["indices"]).reshape(-1, 3)
+            spots = turn(get(p["attributes"]["POSITION"]) + np.array(node["translation"], float))
+            m.cells.setdefault((kind, int(x.replace("m", "-")), int(y.replace("m", "-"))), []).append(
+                (p["material"], spots[i], turn(get(p["attributes"]["NORMAL"]))[i], get(p["attributes"]["TEXCOORD_0"])[i].astype(float)))
+    return m
+
+
+def around(values, reach, pick):
+    """The lowest (np.min) or highest (np.max) value near every point of a closed line."""
+    return pick([np.roll(values, k) for k in range(-reach, reach + 1)], axis=0)
+
+
+class Street:
+    """Looks up quickly where something is, seen from the route."""
+    CELL = 0.5
+    ROOM = 18.0
+
+    def __init__(self, route):
+        self.route, self.side = route, rights(route)
+        self.start = route[:, :2].min(0) - self.ROOM - 2.0
+        size = np.ceil((np.ptp(route[:, :2], axis=0) + 2 * self.ROOM + 4.0) / self.CELL).astype(int) + 1
+        self.nearest, far = np.full(size, -1), np.full(size, self.ROOM)
+        n = int(self.ROOM / self.CELL)
+        for i, spot in enumerate(route[:, :2]):
+            x, y = ((spot - self.start) / self.CELL).astype(int)
+            part = np.s_[x - n:x + n + 1, y - n:y + n + 1]
+            cx = (np.arange(x - n, x + n + 1) + 0.5) * self.CELL + self.start[0] - spot[0]
+            cy = (np.arange(y - n, y + n + 1) + 0.5) * self.CELL + self.start[1] - spot[1]
+            d = np.hypot(cx[:, None], cy[None])
+            closer = d < far[part]
+            far[part][closer] = d[closer]
+            self.nearest[part][closer] = i
+
+    def find(self, spots):
+        """The spots near the street: which ones, the nearest point of the route, how far to the
+        right of it, and how high above it."""
+        c = np.floor((spots[:, :2] - self.start) / self.CELL).astype(int)
+        which = np.where(((c >= 0) & (c < self.nearest.shape)).all(1))[0]
+        i = self.nearest[tuple(c[which].T)]
+        which, i = which[i >= 0], i[i >= 0]
+        away = spots[which] - self.route[i]
+        return which, i, (away[:, :2] * self.side[i]).sum(1), away[:, 2]
+
+
+def free_street(route, tris):
+    """How far it is from the route to the first of these things, on the left and the right."""
+    street, room = Street(route), Street.ROOM
+    low, high = tris.min(1), tris.max(1)
+    use = ((high[:, :2] > route[:, :2].min(0) - room) & (low[:, :2] < route[:, :2].max(0) + room)).all(1) \
+        & (high[:, 2] > route[:, 2].min() + 0.4) & (low[:, 2] < route[:, 2].max() + 1.6)
+    _, i, aside, up = street.find(dots(tris[use], 0.4))
+    stops = (up > 0.4) & (up < 1.6)
+    out = []
+    for way in (-1, 1):
+        free = np.full(len(route), 30.0)
+        here = stops & (aside * way > 0)
+        np.minimum.at(free, i[here], np.abs(aside[here]))
+        out.append(free)
+    return out
+
+
+def clear_city(m, route):
+    """Takes everything off the street and puts one painted barrier along each side. Cars
+    can't hit or drive through anything else. Returns the route, moved to the middle of the
+    narrow places."""
+    old = {m.numbers[n] for n in ("CITY_BLOCKS", "CITY_BARRIER", "START_SQUARES", "START_BANNER", "START_POSTS") if n in m.numbers}
+    for key in m.cells:
+        m.cells[key] = [p for p in m.cells[key] if p[0] not in old]
+    # All loose parts: which triangles they have, and how big they are.
+    where, lows, highs, owner, tris, total = [], [], [], [], [], 0
+    for key, pieces in m.cells.items():
+        for number, piece in enumerate(pieces):
+            if key[0] == "Decal":
+                continue
+            group = loose_parts(piece[1])
+            low, high = np.full((group.max() + 1, 3), 1e9), np.full((group.max() + 1, 3), -1e9)
+            np.minimum.at(low, group, piece[1].min(1))
+            np.maximum.at(high, group, piece[1].max(1))
+            where.append((key, number, total, group))
+            lows.append(low), highs.append(high), owner.append(group + total), tris.append(piece[1])
+            total += len(low)
+    low, high, owner, tris = (np.concatenate(x) for x in (lows, highs, owner, tris))
+    size = high - low
+    wide = np.maximum(size[:, 0], size[:, 1])
+    # Boxes, posts, bins and short low walls go away. Buildings and long walls stay, and the
+    # barrier passes in front of them.
+    small = (wide < CITY_SMALL) | ((wide < CITY_LOW) & (size[:, 2] < 1.3))
+    left, right = free_street(route, tris[~small[owner]])
+    print("without small things, narrowest", *(f"{x.min():.1f} m at {2 * x.argmin()} m," for x in (left, right)))
+    # To the middle of narrow places.
+    left, right = (around(np.minimum(x, 6.0), 6, np.min) for x in (left, right))
+    move = soften((right - left) / 2, 16)
+    side = rights(route)
+    route = np.c_[route[:, :2] + side * move[:, None], route[:, 2]]
+    side = rights(route)
+    edges = []
+    for free in free_street(route, tris[~small[owner]]):
+        # The barrier may stand in the wall of a house: only its front has to be free.
+        free = np.minimum(free - 0.12, CITY_EDGE)
+        edge = around(free, 3, np.min)
+        for _ in range(60):
+            edge = np.minimum(free, (np.roll(edge, 1) + 2 * edge + np.roll(edge, -1)) / 4)
+        edges.append(edge)
+    print("street, to the left and right:", *(f"{e.min():.1f} to {e.max():.1f} m, usually {np.median(e):.1f}, narrowest at {2 * e.argmin()};" for e in edges))
+    # The small things that reach over the barriers.
+    pick, street = np.where(small[owner])[0], Street(route)
+    gone = np.zeros(total, bool)
+    for w in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.34, .33, .33)):
+        which, i, aside, up = street.find(np.einsum("ijk,j->ik", tris[pick], np.array(w, float)))
+        room = np.where(aside < 0, edges[0][i], edges[1][i]) + CITY_THICK + 0.1
+        gone[owner[pick[which[(np.abs(aside) < room) & (up > 0.12) & (up < CITY_TALL)]]]] = True
+    # Pavements and road markings are thin and lie on the ground.
+    gone &= high[:, 2] - low[:, 2] + np.abs(low[:, 2]) > 0.12
+    # What hung on a pole goes with it.
+    for _ in range(2):
+        posts = np.where(gone & (size[:, 2] > 2.5))[0]
+        for i in np.where(small & ~gone & (size.max(1) < 5.0) & (low[:, 2] > 1.5))[0]:
+            gone[i] = ((low[posts] - 0.15 < high[i]) & (high[posts] + 0.15 > low[i])).all(1).any()
+    print("taken away:", int(gone.sum()), "of", total, "parts")
+    for key, number, first, group in where:
+        piece, keep = m.cells[key][number], ~gone[group + first]
+        m.cells[key][number] = (piece[0], *(x[keep] for x in piece[1:]))
+    for key in list(m.cells):
+        m.cells[key] = [p for p in m.cells[key] if len(p[1])]
+        if not m.cells[key]:
+            del m.cells[key]
+    # The barrier: concrete with red and white paint, upright on the road side.
+    m.material("CITY_BARRIER", barrier_picture(), rough=0.8, limit=512)
+    # Like paint that reflects light: the barrier can be seen at night, also without a lamp.
+    paint = m.materials[m.numbers["CITY_BARRIER"]]
+    paint["emissiveFactor"], paint["emissiveTexture"] = [0.09] * 3, paint["pbrMetallicRoughness"]["baseColorTexture"]
+    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[route, route[:1]], axis=0), axis=1))]
+    along *= round(along[-1] / 8.0) / along[-1]
+    for way, edge in zip((-1, 1), edges):
+        shape = [(0.0, -0.4), (0.0, CITY_HIGH), (CITY_THICK, CITY_HIGH), (CITY_THICK, -0.4)]
+        # Every face gets its own normals, so the edges look sharp.
+        for (x0, z0), (x1, z1), v in zip(shape, shape[1:], ((1.0, 0.12), (0.12, 0.0), (0.0, 1.0))):
+            rows = np.stack([beside(route, side, z, way * (edge + x)) for x, z in ((x0, z0), (x1, z1))], 1)
+            t, uv, n = ribbon(rows, along, v)
+            m.add("Solid", "CITY_BARRIER", t, uv, n * way)
+    start = int(CITY_START / 2)
+    add_start(m, route, CITY_START, max(e[start] for e in edges))
+    return route
+
+
+def barrier_picture():
+    """8 m of the barrier: red and white blocks, some dirt, and a dark foot."""
+    a = np.empty((128, 512, 3))
+    x = np.arange(512)
+    a[:] = np.where((x // 128 % 2 == 0)[None, :, None], (188, 22, 24), (232, 232, 228))
+    rng = np.random.default_rng(5)
+    rough = np.asarray(Image.fromarray((rng.random((16, 64)) * 255).astype(np.uint8)).resize((512, 128), Image.BICUBIC)) / 255.0
+    fine = rng.random((128, 512))
+    a *= (0.86 + 0.14 * rough + 0.05 * (fine - 0.5))[..., None]
+    a *= (1.0 - 0.45 * np.clip((np.arange(128) - 70) / 58.0, 0, 1) ** 1.5)[:, None, None]
+    a[:, x % 128 < 2] *= 0.45
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def build_motor_city_again(_folder):
+    """Only clear_city, for when the download is gone."""
+    m = read_model("motor_city")
+    write_route("motor_city", clear_city(m, read_route("motor_city")))
+    m.save()
+
+
 def city_blocks(m, route, walls, ground):
     """Concrete blocks wherever a car could leave the route: side streets and open yards."""
     side = rights(route)
@@ -777,6 +965,12 @@ def city_blocks(m, route, walls, ground):
 CITY_EDGE = 9.0
 # Things nearer to the middle of the road than this are taken away.
 CITY_CLEAR = 3.4
+# The barriers along the street: at most this far from its middle, this thick and this high.
+CITY_THICK, CITY_HIGH = 0.4, 1.0
+# Things shorter and narrower than this are taken off the street, up to this height above it.
+CITY_SMALL, CITY_TALL = 6.0, 4.5
+# Low walls may be this long.
+CITY_LOW = 25.0
 
 
 # --- Laps made from a piece of road -----------------------------------------------------
@@ -1069,4 +1263,5 @@ def highway_bridge(m, spot, right, road):
 
 
 if __name__ == "__main__":
-    {"motegi": build_motegi, "motor_city": build_motor_city, "snow_pass": build_snow_pass, "highway": build_highway}[sys.argv[1]](sys.argv[2])
+    {"motegi": build_motegi, "motor_city": build_motor_city, "snow_pass": build_snow_pass, "highway": build_highway,
+     "motor_city_again": build_motor_city_again}[sys.argv[1]](sys.argv[2])

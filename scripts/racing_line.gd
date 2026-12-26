@@ -56,7 +56,9 @@ func get_offset(along: float) -> float:
 
 ## The fastest sensible speed at each slice in m/s, slowing down in time for each corner.
 ## grip is sideways and braking backwards, both in m/s². A pace of 1 is the limit.
-func get_speeds(grip: float, braking: float, fastest: float, pace: float) -> PackedFloat32Array:
+## The brakes are stronger at high speed: see CarDynamics.get_brake_help().
+func get_speeds(grip: float, braking: float, fastest: float, pace: float,
+		dynamics: CarDynamics) -> PackedFloat32Array:
 	var count := bends.size()
 	var speeds := PackedFloat32Array()
 	speeds.resize(count)
@@ -68,5 +70,5 @@ func get_speeds(grip: float, braking: float, fastest: float, pace: float) -> Pac
 	# Go backwards from each corner. Twice, because the track is a loop.
 	for n in range(count * 2 - 1, -1, -1):
 		var next := speeds[(n + 1) % count]
-		speeds[n % count] = minf(speeds[n % count], sqrt(next * next + 2.0 * braking * slice_length))
+		speeds[n % count] = minf(speeds[n % count], sqrt(next * next + 2.0 * braking * dynamics.get_brake_help(next) * slice_length))
 	return speeds

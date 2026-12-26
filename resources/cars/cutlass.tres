@@ -22,6 +22,7 @@ front_radius = 0.3309
 rear_radius = 0.3311
 body_low = Vector3(-0.989, 0.1, -2.705)
 body_high = Vector3(0.989, 1.4, 2.514)
+square_corners = 0.7
 bumper_view = Vector3(0, 0.55, 2.564)
 cockpit_view = Vector3(0.37, 1.16, -0.24)
 bonnet_view = Vector3(0, 1.2, 0.75)

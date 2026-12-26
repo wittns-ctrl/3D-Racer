@@ -11,6 +11,12 @@ extends EditorScenePostImport
 const KERBS: Array[String] = [
 	"Object6321", "Object3521", "RMBL", "Curb_new", "Meshesroadrmbl", "Meshesgbrmrmbl",
 ]
+## Rails and fences inside the Decor parts. Cars hit these, but not the rest of the decor:
+## Monaco, Nürburgring, Suzuka, Silverstone and Spa.
+const BARRIERS: Array[String] = [
+	"mon_sidehills_tga.004_9", "mon_sidehills_tga.004_35", "mon_sidehills_tga.004_8",
+	"Object2521Mtl", "TIESIWANG01", "metals1.003", "Meshesfncpostsfbxtexturedmaterialfence",
+]
 
 
 func _post_import(scene: Node) -> Object:
@@ -19,6 +25,8 @@ func _post_import(scene: Node) -> Object:
 		var is_ground := part.name.begins_with("Ground")
 		if is_road or is_ground or part.name.begins_with("Solid"):
 			_make_solid(scene, part, is_road)
+		elif part.name.begins_with("Decor"):
+			_make_barriers_solid(scene, part)
 		if is_road or is_ground or part.name.begins_with("Decal"):
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return scene
@@ -45,6 +53,15 @@ func _make_solid(scene: Node, part: MeshInstance3D, is_road: bool) -> void:
 	_add_body(scene, part, "Kerbs", kerbs, [ModelTrack.ROAD_GROUP, ModelTrack.KERB_GROUP])
 	_add_body(scene, part, "Ground", other, [])
 	_add_body(scene, part, "Grass", grass, [ModelTrack.GRASS_GROUP])
+
+
+func _make_barriers_solid(scene: Node, part: MeshInstance3D) -> void:
+	var rails := PackedVector3Array()
+	for surface in part.mesh.get_surface_count():
+		var material := part.mesh.surface_get_material(surface)
+		if material != null and Scenery.starts_with_any(material.resource_name, BARRIERS):
+			rails.append_array(_get_faces(part.mesh, surface))
+	_add_body(scene, part, "Barrier", rails, [])
 
 
 ## The corners of every triangle of one surface.
