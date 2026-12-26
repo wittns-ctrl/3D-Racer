@@ -34,6 +34,9 @@ const LAMP_PICTURES: Array[String] = [
 
 ## Cars are drawn on this layer.
 const CAR_LAYER: int = 2
+## The player's car is on this layer instead while you sit in it. The lamps of the other cars
+## leave it out, because their light has no shadows and would shine through the body.
+const INSIDE_LAYER: int = 16
 const SHADOW_SHADER: Shader = preload("res://shaders/car_shadow.gdshader")
 ## Godot draws distant things with fewer triangles. Cars keep this many times more of them
 ## than the rest: the player's car always looks whole, the others while they are near.

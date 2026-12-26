@@ -54,6 +54,7 @@ func turn_on(is_on: bool) -> void:
 	_screen.render_target_update_mode = SubViewport.UPDATE_ALWAYS if is_on else SubViewport.UPDATE_DISABLED
 	if _plain_wheel != null:
 		_plain_wheel.visible = not is_on
+	_move_to_layer(CarLook.INSIDE_LAYER if is_on else CarLook.CAR_LAYER)
 	for i in _hidden_parts.size():
 		var part := _hidden_parts[i]
 		var surface := _hidden_surfaces[i]
@@ -65,13 +66,23 @@ func turn_on(is_on: bool) -> void:
 			part.set_surface_override_material(surface, _shown_materials[i])
 
 
+## The whole car, with everything in it.
+func _move_to_layer(layer: int) -> void:
+	var both := CarLook.CAR_LAYER | CarLook.INSIDE_LAYER
+	# This node may not be in the car yet.
+	for half: Node in [car.get_node("Visuals"), self]:
+		for part: MeshInstance3D in half.find_children("*", "MeshInstance3D", true, false):
+			if part.layers & both:
+				part.layers = part.layers & ~both | layer
+
+
 func _add_light() -> void:
 	var light := OmniLight3D.new()
 	light.light_color = LIGHT_COLOR
 	light.light_energy = LIGHT_ENERGY
 	light.omni_range = LIGHT_RANGE
 	light.light_specular = 0.2
-	light.light_cull_mask = CarLook.CAR_LAYER
+	light.light_cull_mask = CarLook.CAR_LAYER | CarLook.INSIDE_LAYER
 	light.position = spec.cockpit_view + LIGHT_PLACE * Vector3(signf(spec.cockpit_view.x), 1.0, 1.0)
 	add_child(light)
 

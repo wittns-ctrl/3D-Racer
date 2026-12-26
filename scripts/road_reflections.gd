@@ -14,48 +14,66 @@ extends Node3D
 
 const HEIGHT: float = 2.5
 const ROOF_HEIGHT: float = 14.0
-## A probe takes its picture in about 9 drawn frames, and only one probe at a time does so.
-## It is switched on after this many frames of its own. Too early, and it would show random
-## colours or turn everything round it black, and that can last.
-const PICTURE_FRAMES: float = 18.0
+## A probe takes its picture in about 9 drawn frames, and once more when it is switched on.
+## It gets this many frames each time. Until the first picture is ready, it would show random
+## colours. And when two probes work at the same time, one of them can turn everything round
+## it black for good. So the next probe is only made when the last one is ready.
+const PICTURE_FRAMES: int = 18
 ## Every kind of object uses the probe's reflections.
 const EVERYTHING: int = 0xFFFFF
+## Only the probes are on this layer, so the helper camera draws nothing else.
+const PROBE_LAYER: int = 1 << 18
+const HELPER_DISTANCE: float = 5.0
 
-## Probes that aren't ready, and how many frames they have had.
-var _waiting: Dictionary[ReflectionProbe, float] = {}
+## The places that still need a probe, and whether they have a roof.
+var _spots: Array[float] = []
+var _covered: Array[bool] = []
+## The probe that is working, and how many frames it has had.
+var _probe: ReflectionProbe
+var _frames: int = 0
 var _last_drawn: int = 0
+## A probe only works while a camera sees it. This one looks at each of them in turn.
+var _helper := SubViewport.new()
+var _helper_camera := Camera3D.new()
 
 
 func _ready() -> void:
+	_helper.size = Vector2i(16, 16)
+	_helper.positional_shadow_atlas_size = 0
+	_helper.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_helper_camera.cull_mask = PROBE_LAYER
+	# With the real sky, two cameras in different places would make it redraw all the time.
+	_helper_camera.environment = Environment.new()
+	_helper.add_child(_helper_camera)
+	add_child(_helper)
 	# The roads can be measured only when the physics has started.
+	set_process(false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	_place_probes()
+	_find_places()
+	set_process(true)
 
 
 func _process(_delta: float) -> void:
-	var camera := get_viewport().get_camera_3d()
 	var drawn := Engine.get_frames_drawn()
-	if camera == null or drawn == _last_drawn or _waiting.is_empty():
+	if drawn == _last_drawn:
 		return
 	_last_drawn = drawn
-	# A probe that isn't in view doesn't work on its picture. Every probe that may be in view
-	# can take a turn, even if only a corner of its box is visible.
-	var planes := camera.get_frustum()
-	var sharing := 0
-	for probe: ReflectionProbe in _waiting:
-		var reach := probe.size.length() / 2.0
-		if planes.all(func(plane: Plane) -> bool: return plane.distance_to(probe.global_position) < reach):
-			sharing += 1
-	for probe: ReflectionProbe in _waiting.keys():
-		if camera.is_position_in_frustum(probe.global_position):
-			_waiting[probe] += 1.0 / sharing
-			if _waiting[probe] > PICTURE_FRAMES:
-				probe.reflection_mask = EVERYTHING
-				_waiting.erase(probe)
+	_frames += 1
+	if _probe != null and _frames <= PICTURE_FRAMES:
+		return
+	_frames = 0
+	if _probe != null and _probe.reflection_mask == 0:
+		_probe.reflection_mask = EVERYTHING
+	elif _spots.is_empty():
+		_helper.queue_free()
+		set_process(false)
+	else:
+		_probe = _add_probe(_spots.pop_front(), _covered.pop_front())
 
 
-func _place_probes() -> void:
+## From the start line on, so the first ones are ready before the race begins.
+func _find_places() -> void:
 	var length := track.get_lap_length()
 	var spots: Array[float] = []
 	var covered: Array[bool] = []
@@ -74,17 +92,18 @@ func _place_probes() -> void:
 	var skip_every := float(open) / too_many if too_many > 0 else INF
 	var until_skip := skip_every
 	for i in spots.size():
-		if get_child_count() >= most_probes:
+		if _spots.size() >= most_probes:
 			break
 		if not covered[i]:
 			until_skip -= 1.0
 			if until_skip <= 0.0:
 				until_skip += skip_every
 				continue
-		_add_probe(spots[i], covered[i])
+		_spots.append(spots[i])
+		_covered.append(covered[i])
 
 
-func _add_probe(along: float, is_covered: bool) -> void:
+func _add_probe(along: float, is_covered: bool) -> ReflectionProbe:
 	var probe := ReflectionProbe.new()
 	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.interior = is_covered
@@ -97,12 +116,15 @@ func _add_probe(along: float, is_covered: bool) -> void:
 	probe.max_distance = 120.0 if is_covered else 300.0
 	# Everything except the cars, which will have moved on.
 	probe.cull_mask = 1
+	probe.layers = 1 | PROBE_LAYER
 	add_child(probe)
 	var spot := track.get_spot(along, 0.0)
 	var ahead := track.get_spot(along + 5.0, 0.0) - spot
 	probe.global_position = spot + Vector3.UP * HEIGHT
 	probe.global_rotation.y = atan2(ahead.x, ahead.z)
-	_waiting[probe] = 0.0
+	_helper_camera.global_position = probe.global_position - ahead.normalized() * HELPER_DISTANCE
+	_helper_camera.look_at(probe.global_position)
+	return probe
 
 
 func _has_roof(along: float) -> bool:

@@ -83,6 +83,7 @@ func _add_beam(place: Vector3, outwards: float, share: float) -> void:
 	# A light shines along its -Z, and the car looks along +Z.
 	beam.basis = Basis(Vector3.UP, PI + deg_to_rad(outwards)) * Basis(Vector3.RIGHT, -deg_to_rad(tilt))
 	if not _is_player:
+		beam.light_cull_mask &= ~CarLook.INSIDE_LAYER
 		beam.distance_fade_enabled = true
 		beam.distance_fade_begin = FADE_START * StreetLamps.reach
 		beam.distance_fade_length = FADE_LENGTH * StreetLamps.reach

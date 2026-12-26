@@ -64,7 +64,7 @@ func _ready() -> void:
 	var person := MODEL.instantiate()
 	add_child(person)
 	for part: MeshInstance3D in person.find_children("*", "MeshInstance3D", true, false):
-		part.layers = CarLook.CAR_LAYER
+		part.layers = CarLook.INSIDE_LAYER
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# The arms move far from where they were built, so Godot can't know their size.
 		part.ignore_occlusion_culling = true
