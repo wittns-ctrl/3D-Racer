@@ -29,3 +29,6 @@ resources/cars/far/*.res filter=lfs diff=lfs merge=lfs -text
 *.ogg filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
 *.flac filter=lfs diff=lfs merge=lfs -text
+
+# The website. GitHub Pages can't show files that are in LFS. Keep this at the end.
+docs/img/* -filter -diff -merge -text

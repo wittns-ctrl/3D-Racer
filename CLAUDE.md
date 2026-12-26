@@ -14,6 +14,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Done: day and night, with street lamps and headlights.
 - Done: a version for everyone, for Linux, Windows and Android.
 - Done: realistic tyres, suspension, engine and gears with natural drifts, traffic, and realistic roads, paint and evening light.
+- Done: a website for the game, in `docs/`.
 - Later, only when asked: more tracks and cars.
 
 ## Rules
@@ -51,6 +52,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `shaders/`: road (`road` for the home circuit, `track_road` for the others, both with
   `asphalt.gdshaderinc`), tyre rubber, car paint, car lamps, curbs, grass, sky and test grid
 - `tools/`: Blender scripts that make models
+- `docs/`: the website (GitHub Pages): `index.html`, `style.css`, `site.js`, the lists in `data.js`, and
+  pictures in `img/`. Godot skips it (`.gdignore`)
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
 ## Conventions
@@ -282,6 +285,11 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - When making things faster, check that the driving stays the same: with `--fixed-fps 60` and a fixed
   `seed()`, a race gives the same distances to the millimetre each time.
 - `credits_screen.gd` shows the authors in the game. Keep it the same as `CREDITS.md`.
+- The website only shows what the public version has: take its pictures from that version. Its files must
+  stay out of LFS (end of `.gitattributes`), or the pictures don't show. The download buttons find the
+  newest GitHub release by the end of the file names (`_windows.zip`, `_linux.zip`, `_android.apk`), so
+  keep those. After a release, also update the links, sizes and version in `index.html`: they are the
+  fallback. New cars and tracks go in `data.js`.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
   `TouchControls` (in the Hud) presses the ordinary actions; the gas is automatic unless the
   setting Gas is Pedal. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
@@ -307,4 +315,5 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Open the editor: `godot -e --path .`
 - Import and check for errors: `godot --headless --path . --import`
 - Build the version for everyone: `tools/build_release.sh` (or with `Android`)
+- Look at the website: `python3 -m http.server 8000 -d docs`, then open http://localhost:8000
 - Short run without a window: `godot --headless --path . --quit-after 300`
