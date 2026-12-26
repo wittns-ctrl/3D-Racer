@@ -9,6 +9,9 @@ const FOLDER: String = "res://resources/cars/far/%s.res"
 const MATERIAL_SHADER: Shader = preload("res://shaders/far_car.gdshader")
 
 static var _material: ShaderMaterial
+## The last settings, for cars that arrive later. See set_quality().
+static var _distance: float = 40.0
+static var _has_simple_shadow: bool = false
 
 ## The simple model you see far away.
 var _seen := MeshInstance3D.new()
@@ -31,6 +34,7 @@ static func add(visuals: Node3D, model: PackedScene, lamps: Array[MeshInstance3D
 			far._parts.append(part)
 			if part.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 				far._casters.append(part)
+	CarLook.keep_detail(visuals, CarLook.RIVAL_DETAIL)
 	far._build(load(path) as ArrayMesh)
 	visuals.add_child(far)
 	lamps.append(far._seen)
@@ -68,10 +72,13 @@ func _find_paint(its_name: String) -> Material:
 
 func _ready() -> void:
 	add_to_group("far_cars")
+	set_quality(_distance, _has_simple_shadow)
 
 
 ## Further away than distance (in metres) you see the simple model.
 func set_quality(distance: float, has_simple_shadow: bool) -> void:
+	_distance = distance
+	_has_simple_shadow = has_simple_shadow
 	_seen.visibility_range_begin = distance
 	_shadow.visible = has_simple_shadow
 	_seen.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if has_simple_shadow

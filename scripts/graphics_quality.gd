@@ -21,9 +21,11 @@ const MOST_LINES: float = 720.0
 ## The same for Low on a phone.
 const PHONE_LINES: float = 540.0
 ## How sharp the 3D view stays at each step of savings, compared with none.
-const SHARPNESS: Array[float] = [1.0, 0.85, 0.72, 0.6, 0.5]
+const SHARPNESS: Array[float] = [1.0, 0.88, 0.78, 0.7, 0.62]
 ## The least sharp the picture gets, in lines.
-const FEWEST_LINES: float = 270.0
+const FEWEST_LINES: float = 330.0
+## Up to this many steps of savings, the game still looks good.
+const EASY_SAVINGS: int = 2
 
 var quality: Quality
 
@@ -44,7 +46,15 @@ func _ready() -> void:
 	_fps_timer.timeout.connect(_update_fps)
 	get_viewport().size_changed.connect(_update_resolution)
 	_helper.savings_changed.connect(_on_savings_changed)
-	_helper.reset(GameSettings.savings)
+	if adjusts_itself:
+		# Each race tries one step less of the strongest savings, so one slow race doesn't
+		# make the game ugly for good.
+		if GameSettings.savings > EASY_SAVINGS:
+			GameSettings.savings -= 1
+		_helper.reset(GameSettings.savings)
+	else:
+		# The menu shows one parked car from close by, so it hardly saves anything.
+		_helper.reset(mini(GameSettings.savings, 1))
 	# Wait until the whole map is loaded, so the grass exists.
 	set_quality.call_deferred(GameSettings.graphics as Quality)
 
@@ -73,7 +83,7 @@ func set_quality(new_quality: Quality) -> void:
 			_set_shadows(2048, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 			_set_grass(0.35, 35.0)
 			_set_people(0.45, 110.0, false)
-			_set_cars(22.0, true)
+			_set_cars(32.0, true)
 			_set_ground(true)
 			_set_lamps(0.6)
 			get_viewport().mesh_lod_threshold = 3.0
@@ -85,7 +95,7 @@ func set_quality(new_quality: Quality) -> void:
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
 			_set_grass(0.6, 50.0)
 			_set_people(0.75, 170.0, false)
-			_set_cars(35.0, true)
+			_set_cars(40.0, true)
 			_set_ground(false)
 			_set_lamps(1.0)
 			get_viewport().mesh_lod_threshold = 1.5
@@ -129,13 +139,13 @@ func _save_time(steps: int) -> void:
 		_set_lamps(0.45)
 		_set_grass(0.15, 22.0)
 		_set_people(0.25, 60.0, false)
-		_set_cars(14.0, true)
+		_set_cars(26.0, true)
 		_set_shadows(1024, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 		_sun.directional_shadow_max_distance = 45.0
 		get_viewport().mesh_lod_threshold = 5.0
 	if steps >= 3:
 		_set_grass(0.0, 1.0)
-		_set_cars(9.0, true)
+		_set_cars(22.0, true)
 	if steps >= 4:
 		_set_people(0.0, 1.0, false)
 	# The dark patch under each car stays.

@@ -382,6 +382,7 @@ func _place_car() -> void:
 	_car.free()
 	_car = CAR_SCENE.instantiate()
 	_car.spec = CarList.get_car(_shown_car)
+	_car.is_on_show = true
 	_car.style = _style
 	_car.transform = _car_place
 	add_child(_car)

@@ -10,6 +10,8 @@ extends RigidBody3D
 @export var spec: CarSpec
 ## Use the car chosen in the main menu.
 @export var chosen_in_menu: bool = false
+## Only looked at from close by, as in the menu. It never becomes a simple model.
+@export var is_on_show: bool = false
 
 @export_group("Speed")
 ## Push of the engine, in newtons for each of two wheels at 165 km/h. Higher = more power.

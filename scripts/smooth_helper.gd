@@ -20,6 +20,8 @@ const WINDOW: float = 1.0
 const REST: float = 2.5
 ## The graphics chip is hardly busy below this part of a frame. Then fewer pixels don't help.
 const IDLE_SHARE: float = 0.55
+## Details come back when the chip is busy for less than this part of the slowest frame.
+const SPARE_SHARE: float = 0.6
 ## A frame longer than this is a hiccup, such as loading, in seconds.
 const HICCUP: float = 0.5
 
@@ -100,7 +102,7 @@ func _judge() -> void:
 		return
 	_slow_time = 0.0
 	# Only a chip that tells its time can say whether there is room for more.
-	if savings > _least and gpu_time > 0.0 and gpu_time < 1000.0 / wanted * 0.45:
+	if savings > _least and gpu_time > 0.0 and gpu_time < 1000.0 / wanted * SPARE_SHARE:
 		_good_time += _time
 		if _good_time >= spare_time:
 			_is_trying_less = true

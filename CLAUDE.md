@@ -277,8 +277,11 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   steps of savings (0 to 4, saved in the settings) on top of Low and Medium, never on High.
   `graphics_quality.gd` `_save_time()` says what each step leaves out. Phones start with 2. F4 shows
   FPS, savings, GPU time and the name of the graphics chip: ask players with a slow game for a photo.
-- `FarCar` (every car but the player's) shows a simple model beyond 9 to 70 m, and uses it for the
-  shadow. `tools/build_far_cars.gd` makes them (`resources/cars/far/`): run it for a new or changed
+- `FarCar` (rivals and traffic) shows a simple model beyond 22 to 70 m, and uses it for the shadow. It
+  looks broken from close by: never show it nearer than 20 m. The player's car and the menu's car
+  (`Car.is_on_show`) never have one. `CarLook.keep_detail` keeps Godot from simplifying near cars.
+  The menu uses at most one step of savings, and each race tries one step less than 3 or 4.
+  `tools/build_far_cars.gd` makes the simple models (`resources/cars/far/`): run it for a new or changed
   car. Those of cars that may not be shared are ignored by Git and left out of the release.
 - `simple_ground` (global shader value) leaves out fine detail of the road, snow and grass on Low.
   Puddles must stay the same, because of `puddles.gd`.

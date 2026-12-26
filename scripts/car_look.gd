@@ -35,6 +35,10 @@ const LAMP_PICTURES: Array[String] = [
 ## Cars are drawn on this layer.
 const CAR_LAYER: int = 2
 const SHADOW_SHADER: Shader = preload("res://shaders/car_shadow.gdshader")
+## Godot draws distant things with fewer triangles. Cars keep this many times more of them
+## than the rest: the player's car always looks whole, the others while they are near.
+const PLAYER_DETAIL: float = 6.0
+const RIVAL_DETAIL: float = 2.5
 ## After the rubber on the road, and before the smoke.
 const SHADOW_PRIORITY: int = 1
 ## Further away than this, in metres, the shadow is too small to see.
@@ -76,6 +80,12 @@ static func set_braking(lamps: Array[MeshInstance3D], amount: float) -> void:
 static func set_lights(lamps: Array[MeshInstance3D], amount: float) -> void:
 	for part in lamps:
 		part.set_instance_shader_parameter(&"lit", amount)
+
+
+## Draws every part of a car with more triangles than Godot would choose. See PLAYER_DETAIL.
+static func keep_detail(car: Node3D, times: float) -> void:
+	for part: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+		part.lod_bias = times
 
 
 ## A soft dark patch on the road under a car, so it doesn't seem to float. front and rear
