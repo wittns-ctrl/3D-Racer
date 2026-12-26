@@ -227,9 +227,11 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Tar and rubber are only for looks. Puddles have less grip. `wetness` is on each big track's node, and in
   `materials/track/road.tres` for the home circuit.
 - `road_reflections.gd` places the reflection probes. A tiny helper camera makes them take their
-  pictures one after another, from the start line on. The first picture of a probe is often broken and
-  turns everything round it black, so each takes two before anybody sees it (`layers`). The helper
-  camera has its own empty `Environment`, because with the real sky each frame takes 100 ms.
+  pictures one after another, from the start line on. While the graphics chip is still preparing its
+  programs (the first start on a computer), a picture can be broken and turns everything round the probe
+  black. So the helper looks at two test balls, and nobody sees a probe before its picture is good. Test
+  it with `MESA_SHADER_CACHE_DISABLE=true` and an empty `XDG_DATA_HOME`. The helper camera has its own
+  empty `Environment`, because with the real sky each frame takes 100 ms.
 - The player's car is on `CarLook.INSIDE_LAYER` in the driver's view, so the lamps of the cars behind
   don't light the inside. New parts of the cockpit need that layer too.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.

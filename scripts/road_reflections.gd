@@ -14,23 +14,33 @@ extends Node3D
 
 const HEIGHT: float = 2.5
 const ROOF_HEIGHT: float = 14.0
-## A probe takes a picture in about 9 drawn frames, and gets this many. The first picture is often
-## broken and would turn everything round the probe black. So each probe takes two before
-## anybody sees it. Only one probe works at a time, or they can spoil each other's pictures.
+## A probe takes a picture in about 9 drawn frames, and gets this many. Only one probe works at a
+## time.
 const PICTURE_FRAMES: int = 18
-## Only the probes are on this layer, and only the helper camera sees it: ordinary cameras stop
-## at layer 20.
-const PROBE_LAYER: int = 1 << 20
-const PICTURES: int = 2
+## While the graphics chip is still preparing its programs, a picture can be broken, and then
+## everything round the probe turns black. So nobody sees a probe before its picture is checked.
+## A broken one is taken again later, this many times. After that, the road reflects the sky.
+const MOST_TRIES: int = 12
+## Only the probes and the test balls are on this layer, and only the helper camera sees it:
+## ordinary cameras stop at layer 20.
+const HELPER_LAYER: int = 1 << 20
 const HELPER_DISTANCE: float = 5.0
+const HELPER_SIZE: int = 16
+## The test balls shine this much by themselves. If one is darker, it reflects a broken picture.
+const BALL_GLOW: float = 0.3
 
-## The places that still need a probe, and whether they have a roof.
-var _spots: Array[float] = []
-var _covered: Array[bool] = []
-## The probe that is working, and how many frames it has had.
-var _probe: ReflectionProbe
+
+## A place for a probe.
+class Place:
+	var along: float
+	var is_covered: bool
+	var probe: ReflectionProbe
+	var tries: int = 0
+
+
+## The places without a good picture. The first one is being worked on.
+var _places: Array[Place] = []
 var _frames: int = 0
-var _pictures: int = 0
 var _last_drawn: int = 0
 ## A probe only works while a camera sees it. This one looks at each of them in turn.
 var _helper := SubViewport.new()
@@ -38,19 +48,13 @@ var _helper_camera := Camera3D.new()
 
 
 func _ready() -> void:
-	_helper.size = Vector2i(16, 16)
-	_helper.positional_shadow_atlas_size = 0
-	_helper.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	_helper_camera.cull_mask = PROBE_LAYER
-	# With the real sky, two cameras in different places would make it redraw all the time.
-	_helper_camera.environment = Environment.new()
-	_helper.add_child(_helper_camera)
-	add_child(_helper)
+	_make_helper()
 	# The roads can be measured only when the physics has started.
 	set_process(false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_find_places()
+	_start_picture()
 	set_process(true)
 
 
@@ -60,23 +64,70 @@ func _process(_delta: float) -> void:
 		return
 	_last_drawn = drawn
 	_frames += 1
-	if _probe != null and _frames <= PICTURE_FRAMES:
+	if _frames <= PICTURE_FRAMES:
 		return
-	_frames = 0
-	if _probe != null:
-		_pictures += 1
-		if _pictures < PICTURES:
-			# Any change of the probe makes it take a new picture.
-			_probe.max_distance += 1.0
-			return
+	var place: Place = _places.pop_front()
+	if _is_picture_good():
 		# From now on, everybody sees it.
-		_probe.layers |= 1
-	_pictures = 0
-	if _spots.is_empty():
+		place.probe.layers = 1
+	else:
+		place.probe.layers = 0
+		if place.tries < MOST_TRIES:
+			_places.append(place)
+	if _places.is_empty():
 		_helper.queue_free()
 		set_process(false)
 	else:
-		_probe = _add_probe(_spots.pop_front(), _covered.pop_front())
+		_start_picture()
+
+
+func _start_picture() -> void:
+	_frames = 0
+	var place := _places[0]
+	place.tries += 1
+	if place.probe == null:
+		place.probe = _add_probe(place.along, place.is_covered)
+	else:
+		# Any change of the probe makes it take a new picture.
+		place.probe.max_distance += 1.0
+	place.probe.layers = HELPER_LAYER
+	_helper_camera.global_transform = place.probe.global_transform.translated_local(
+			Vector3.BACK * HELPER_DISTANCE)
+
+
+## The balls stay in front of the helper camera, and reflect the probe it looks at.
+func _is_picture_good() -> bool:
+	var picture := _helper.get_texture().get_image()
+	for x in range(1, HELPER_SIZE, 2):
+		if picture.get_pixel(x, HELPER_SIZE / 2).get_luminance() < BALL_GLOW * 0.5:
+			return false
+	return true
+
+
+func _make_helper() -> void:
+	_helper.size = Vector2i.ONE * HELPER_SIZE
+	_helper.positional_shadow_atlas_size = 0
+	_helper.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_helper_camera.cull_mask = HELPER_LAYER
+	# With the real sky, two cameras in different places would make it redraw all the time.
+	_helper_camera.environment = Environment.new()
+	_helper.add_child(_helper_camera)
+	add_child(_helper)
+	# One ball for matt things such as trees, and one for shiny ones such as cars.
+	for side: float in [-1.0, 1.0]:
+		var material := StandardMaterial3D.new()
+		material.metallic = 1.0
+		material.roughness = 1.0 if side < 0.0 else 0.3
+		material.emission_enabled = true
+		material.emission = Color.WHITE
+		material.emission_energy_multiplier = BALL_GLOW
+		var ball := MeshInstance3D.new()
+		ball.mesh = SphereMesh.new()
+		ball.material_override = material
+		ball.layers = HELPER_LAYER
+		ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ball.position = Vector3(side * 0.5, 0.0, -0.75)
+		_helper_camera.add_child(ball)
 
 
 ## From the start line on, so the first ones are ready before the race begins.
@@ -99,15 +150,17 @@ func _find_places() -> void:
 	var skip_every := float(open) / too_many if too_many > 0 else INF
 	var until_skip := skip_every
 	for i in spots.size():
-		if _spots.size() >= most_probes:
+		if _places.size() >= most_probes:
 			break
 		if not covered[i]:
 			until_skip -= 1.0
 			if until_skip <= 0.0:
 				until_skip += skip_every
 				continue
-		_spots.append(spots[i])
-		_covered.append(covered[i])
+		var place := Place.new()
+		place.along = spots[i]
+		place.is_covered = covered[i]
+		_places.append(place)
 
 
 func _add_probe(along: float, is_covered: bool) -> ReflectionProbe:
@@ -122,14 +175,13 @@ func _add_probe(along: float, is_covered: bool) -> ReflectionProbe:
 	probe.max_distance = 120.0 if is_covered else 300.0
 	# Everything except the cars, which will have moved on.
 	probe.cull_mask = 1
-	probe.layers = PROBE_LAYER
+	# For everything, and for the test balls.
+	probe.reflection_mask = 0xFFFFF | HELPER_LAYER
 	add_child(probe)
 	var spot := track.get_spot(along, 0.0)
 	var ahead := track.get_spot(along + 5.0, 0.0) - spot
 	probe.global_position = spot + Vector3.UP * HEIGHT
 	probe.global_rotation.y = atan2(ahead.x, ahead.z)
-	_helper_camera.global_position = probe.global_position - ahead.normalized() * HELPER_DISTANCE
-	_helper_camera.look_at(probe.global_position)
 	return probe
 
 
