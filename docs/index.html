@@ -16,15 +16,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=1.0.3">
 </head>
 <body>
-<header class="top">
+<header class="top glass" id="top">
 	<a href="#start" class="brand"><img src="img/logo.png" width="388" height="152" alt="Asphalt Redline"></a>
-	<nav aria-label="Main">
+	<button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+	<nav aria-label="Main" id="links">
 		<a href="#cars">Cars</a>
 		<a href="#tracks">Tracks</a>
+		<a href="#settings">Settings</a>
 		<a href="#play">How to play</a>
 		<a href="#download" class="go">Download</a>
 	</nav>
@@ -32,8 +34,10 @@
 
 <main>
 <section class="hero" id="start">
-	<img src="img/hero.jpg" width="1920" height="1080" alt="A purple Challenger leads on a snowy mountain road between red and white barriers" fetchpriority="high">
-	<div class="lead">
+	<div class="slides" id="slides">
+		<img class="on" src="img/hero_1.jpg" width="1920" height="1080" alt="A red Gallardo comes out of a corner on the Home Circuit, with houses behind it" fetchpriority="high">
+	</div>
+	<div class="lead glass">
 		<h1>Asphalt Redline</h1>
 		<p>A free 3D racing game for Windows, Linux and Android. Race up to seven rivals on a circuit, a snowy mountain pass or a motorway, by day or by night.</p>
 		<p class="buttons">
@@ -41,6 +45,11 @@
 			<a class="button quiet" href="#download">All versions</a>
 		</p>
 		<p class="small">No account, no adverts, nothing to buy.</p>
+	</div>
+	<div class="picker glass" id="picker" role="group" aria-label="Pictures from the game" hidden>
+		<button type="button" class="pause" id="pause" aria-label="Pause the pictures"></button>
+		<span id="caption"></span>
+		<span class="dots" id="dots"></span>
 	</div>
 </section>
 <div class="kerb" aria-hidden="true"></div>
@@ -56,8 +65,11 @@
 
 <section class="band pale" id="cars">
 	<h2>14 cars, four of them ready to drive</h2>
-	<p class="intro">Medals, first wins and the championship give you stars, and stars unlock the rest. Every car has its own cockpit view, and you can change its paint, stripes, rims, brakes, windows and tyres.</p>
-	<ul class="cars" id="car-list"></ul>
+	<p class="intro">Every car has its own cockpit view, and you can change its paint, stripes, rims, brakes, windows and tyres.</p>
+	<ul class="cars ready" id="cars-ready"></ul>
+	<h3 class="next">Ten more to unlock</h3>
+	<p>Medals, first wins and the championship give you stars. Stars unlock these cars.</p>
+	<ul class="cars" id="cars-locked"></ul>
 </section>
 
 <section class="band" id="tracks">
@@ -97,12 +109,12 @@
 </section>
 <div class="kerb" aria-hidden="true"></div>
 
-<section class="band red" id="download">
+<section class="band night" id="download">
+	<img class="back" src="img/download.jpg" width="1920" height="1080" alt="" loading="lazy">
 	<h2>Download version <span data-version>1.0.2</span></h2>
-	<p class="intro">The files come from the game's page on GitHub. You don't need an account.</p>
-	<p class="intro"><b>The very first start is slow.</b> The game prepares your graphics chip, which can take a minute or more. After that it starts in seconds.</p>
+	<p class="intro">Free, straight from the game's page on GitHub.</p>
 	<div class="files">
-		<article id="windows">
+		<article class="glass" id="windows">
 			<h3>Windows</h3>
 			<a class="button" data-file="windows.zip" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.2/asphalt_redline_1.0.2_windows.zip">Download for Windows</a>
 			<p class="size"><span data-size="windows.zip">303 MB</span>, zip file</p>
@@ -113,7 +125,7 @@
 			</ol>
 			<p class="needs">Needs 64-bit Windows and graphics with Vulkan.</p>
 		</article>
-		<article id="linux">
+		<article class="glass" id="linux">
 			<h3>Linux</h3>
 			<a class="button" data-file="linux.zip" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.2/asphalt_redline_1.0.2_linux.zip">Download for Linux</a>
 			<p class="size"><span data-size="linux.zip">294 MB</span>, zip file</p>
@@ -124,7 +136,7 @@
 			</ol>
 			<p class="needs">Made on Fedora. Needs a 64-bit computer and graphics with Vulkan.</p>
 		</article>
-		<article id="android">
+		<article class="glass" id="android">
 			<h3>Android</h3>
 			<a class="button" data-file="android.apk" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.2/asphalt_redline_1.0.2_android.apk">Download for Android</a>
 			<p class="size"><span data-size="android.apk">399 MB</span>, apk file</p>
@@ -136,6 +148,7 @@
 			<p class="needs">Needs a 64-bit phone with Vulkan. This version is new and not yet tested on a real phone.</p>
 		</article>
 	</div>
+	<p class="slow"><b>The very first start is slow.</b> The game prepares your graphics chip, which can take a minute or more. After that it starts in seconds.</p>
 </section>
 
 <section class="band" id="play">
@@ -176,11 +189,18 @@
 </main>
 
 <footer class="band">
-	<img src="img/logo.png" width="388" height="152" alt="" loading="lazy">
-	<p>Asphalt Redline is a free fan game made with <a href="https://godotengine.org">Godot</a>. It may not be sold. It is not connected to any car maker, circuit, sponsor or other game. All brand names belong to their owners.</p>
-	<p><a href="https://github.com/wittns-ctrl/3D-Racer">Source code</a> <a href="https://github.com/wittns-ctrl/3D-Racer/issues">Report a problem</a> <a href="https://github.com/wittns-ctrl/3D-Racer/releases">Older versions</a></p>
+	<div>
+		<img src="img/logo.png" width="388" height="152" alt="" loading="lazy">
+		<p>Asphalt Redline is a free fan game made with <a href="https://godotengine.org">Godot</a>. It may not be sold. It is not connected to any car maker, circuit, sponsor or other game. All brand names belong to their owners.</p>
+	</div>
+	<ul>
+		<li><a href="https://github.com/wittns-ctrl/3D-Racer">Source code</a></li>
+		<li><a href="https://github.com/wittns-ctrl/3D-Racer/issues">Report a problem</a></li>
+		<li><a href="https://github.com/wittns-ctrl/3D-Racer/releases">Older versions</a></li>
+	</ul>
 </footer>
-<script src="data.js"></script>
-<script src="site.js"></script>
+<script src="data.js?v=1.0.3"></script>
+<script src="site.js?v=1.0.3"></script>
+<script src="glass.js?v=1.0.3"></script>
 </body>
 </html>

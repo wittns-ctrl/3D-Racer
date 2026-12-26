@@ -11,12 +11,67 @@
 	const picture = (name, alt, className = "") =>
 		make("img", { src: `img/${name}.jpg`, alt, className, loading: "lazy", width: 960, height: 540 });
 
+	// The pictures at the top change by themselves, until somebody pauses them or chooses one.
+	{
+		const SHOW_FOR = 7000;
+		const slides = [byId("slides").firstElementChild], dots = [];
+		let now = 0, timer = 0;
+		let isPlaying = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+		for (const [i, hero] of HERO.entries()) {
+			slides[i] ??= make("img", { alt: hero.alt, width: 1920, height: 1080 });
+			slides[i].style.setProperty("--middle", hero.middle);
+			const dot = make("button", { type: "button", ariaLabel: `Show picture ${i + 1}: ${hero.name}` });
+			dot.addEventListener("click", () => { setPlaying(false); show(i); });
+			dots.push(dot);
+		}
+		byId("slides").replaceChildren(...slides);
+		byId("dots").append(...dots);
+		const load = async (i) => {
+			if (slides[i].complete && slides[i].naturalWidth) return;
+			if (!slides[i].getAttribute("src")) slides[i].src = `img/${HERO[i].picture}.jpg`;
+			await slides[i].decode();
+		};
+		const show = async (i) => {
+			clearTimeout(timer);
+			now = i;
+			// A picture only appears when it is ready, so the top is never empty. The first one is already there.
+			if (!slides[i].classList.contains("on")) await load(i).catch(() => {});
+			if (now !== i) return;
+			slides.forEach((slide, n) => { slide.classList.toggle("on", n === i); slide.ariaHidden = String(n !== i); });
+			dots.forEach((dot, n) => dot.setAttribute("aria-current", String(n === i)));
+			byId("caption").textContent = HERO[i].name;
+			if (isPlaying) {
+				const next = (i + 1) % HERO.length;
+				load(next).catch(() => {});
+				timer = setTimeout(() => show(next), SHOW_FOR);
+			}
+		};
+		const setPlaying = (value) => {
+			isPlaying = value;
+			clearTimeout(timer);
+			byId("start").classList.toggle("is-still", !value);
+			byId("pause").ariaLabel = value ? "Pause the pictures" : "Play the pictures";
+		};
+		byId("pause").addEventListener("click", () => { setPlaying(!isPlaying); show(isPlaying ? (now + 1) % HERO.length : now); });
+		document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (isPlaying) show(now); });
+		byId("picker").hidden = false;
+		setPlaying(isPlaying);
+		show(0);
+	}
+
+	// The menu on small screens.
+	const setMenu = (isOpen) => {
+		byId("top").classList.toggle("is-open", isOpen);
+		byId("menu").setAttribute("aria-expanded", String(isOpen));
+	};
+	byId("menu").addEventListener("click", () => setMenu(byId("menu").getAttribute("aria-expanded") !== "true"));
+	byId("links").addEventListener("click", () => setMenu(false));
+	document.addEventListener("keydown", (event) => { if (event.key === "Escape") setMenu(false); });
+
 	for (const car of CARS) {
-		const need = car.stars ? `${car.stars} stars to unlock` : "Ready to drive";
-		byId("car-list").append(make("li", {},
-			picture(car.picture, car.name),
-			make("b", { textContent: car.name }),
-			make("span", { textContent: need, className: car.stars ? "" : "ready" })));
+		const item = make("li", {}, picture(car.picture, car.name), make("b", { textContent: car.name }));
+		if (car.stars) item.append(make("span", { textContent: `${car.stars} stars` }));
+		byId(car.stars ? "cars-locked" : "cars-ready").append(item);
 	}
 
 	const drawMap = (points) => {

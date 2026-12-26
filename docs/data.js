@@ -1,4 +1,13 @@
 // The lists on the page. Taken from the game's own files.
+// The changing pictures at the top. "middle" is where the car is, so narrow screens show it.
+const HERO = [
+	{"picture": "hero_1", "name": "Gallardo, Home Circuit", "middle": "82%", "alt": "A red Gallardo comes out of a corner on the Home Circuit, with houses behind it"},
+	{"picture": "hero_2", "name": "BMW M4, Snow Pass", "middle": "82%", "alt": "A dark green BMW M4 slides through a corner on a snowy mountain road"},
+	{"picture": "hero_3", "name": "Challenger SRT, Highway Loop", "middle": "88%", "alt": "A purple Challenger follows a rival along the motorway at night"},
+	{"picture": "hero_4", "name": "Corvette C7, Twin Ring Motegi", "middle": "72%", "alt": "A light blue Corvette on the Motegi circuit in the evening sun"},
+	{"picture": "hero_5", "name": "Cutlass '71, Home Circuit", "middle": "82%", "alt": "A Cutlass from 1971 crosses the start line in front of a full stand"},
+];
+
 const CARS = [
 	{"name": "LaFerrari", "stars": 0, "picture": "car_00"},
 	{"name": "Corvette C7", "stars": 0, "picture": "car_01"},

@@ -52,7 +52,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `shaders/`: road (`road` for the home circuit, `track_road` for the others, both with
   `asphalt.gdshaderinc`), tyre rubber, car paint, car lamps, curbs, grass, sky and test grid
 - `tools/`: Blender scripts that make models
-- `docs/`: the website (GitHub Pages): `index.html`, `style.css`, `site.js`, the lists in `data.js`, and
+- `docs/`: the website (GitHub Pages): `index.html`, `style.css`, `site.js`, the lists in `data.js`, `glass.js`, and
   pictures in `img/`. Godot skips it (`.gdignore`)
 - `assets/`: downloaded models, sky and textures (keep their license files)
 
@@ -321,7 +321,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   stay out of LFS (end of `.gitattributes`), or the pictures don't show. The download buttons find the
   newest GitHub release by the end of the file names (`_windows.zip`, `_linux.zip`, `_android.apk`), so
   keep those. After a release, also update the links, sizes and version in `index.html`: they are the
-  fallback. New cars and tracks go in `data.js`.
+  fallback. New cars and tracks go in `data.js`, and so do the changing pictures at the top (`HERO`). Every
+  change of a `.css` or `.js` file needs a new number behind `?v=` in `index.html`, or visitors see old copies.
+- Glass on the website: the class `glass`. `glass.js` bends the picture at its edges, which only Chrome,
+  Edge and other Chromium browsers can show. Firefox and Safari show frosted glass.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
   `TouchControls` (in the Hud) presses the ordinary actions; Auto accelerate starts switched
   on there. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
