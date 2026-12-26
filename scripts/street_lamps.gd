@@ -16,6 +16,9 @@ const ANGLE: float = 72.0
 const FADE_START: float = 130.0
 const FADE_LENGTH: float = 60.0
 
+## Only the lamps up to this share of the usual distance are lit. Lower on slow computers.
+static var reach: float = 1.0
+
 var _places: Array[Transform3D] = []
 var _height: float = 8.0
 # How strong the light is, and where each lamp points. Without places it is just past its foot.
@@ -55,6 +58,7 @@ func aim(aims: Array[Vector3], strength: float) -> void:
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		add_to_group(DayAndNight.GROUP)
+		add_to_group("night_lights")
 		set_night(DayAndNight.is_night)
 
 
@@ -64,6 +68,12 @@ func set_night(is_night: bool) -> void:
 			_add_light(i)
 	for light in _lights:
 		light.visible = is_night
+
+
+func update_reach() -> void:
+	for light in _lights:
+		light.distance_fade_begin = FADE_START * reach
+		light.distance_fade_length = FADE_LENGTH * reach
 
 
 func _add_light(index: int) -> void:
@@ -76,8 +86,8 @@ func _add_light(index: int) -> void:
 	light.spot_angle = ANGLE
 	light.spot_angle_attenuation = 0.7
 	light.distance_fade_enabled = true
-	light.distance_fade_begin = FADE_START
-	light.distance_fade_length = FADE_LENGTH
+	light.distance_fade_begin = FADE_START * reach
+	light.distance_fade_length = FADE_LENGTH * reach
 	add_child(light)
 	# Down, and a little towards the middle of the road.
 	var head := place * _get_head(-0.15)

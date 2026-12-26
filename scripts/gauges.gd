@@ -46,7 +46,8 @@ func set_up(new_car: Car, new_style: Style, new_accent: Color) -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_visible_in_tree():
+	# Cockpit stops this picture in the other views. Being hidden doesn't reach into a viewport.
+	if (get_viewport() as SubViewport).render_target_update_mode == SubViewport.UPDATE_DISABLED:
 		return
 	var smoothing := 1.0 - exp(-18.0 * delta)
 	_speed = lerpf(_speed, car.linear_velocity.length() * 3.6, smoothing)

@@ -1,5 +1,9 @@
 // Smooth random values from 0 to 1, used to make surfaces look less uniform.
 
+// 1 = leave out fine detail that costs a lot of time, for slow graphics chips. Set by
+// graphics_quality.gd.
+global uniform float simple_ground;
+
 float hash(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
 	q += dot(q, q.yzx + 33.33);
@@ -23,4 +27,10 @@ float layered_noise(vec2 p) {
 	total += noise(p) * 0.3;
 	p = turn * p + 31.0;
 	return total + noise(p) * 0.2;
+}
+
+// The same for large, soft patches that are only for looks. It is one layer on slow computers.
+// Puddles always need layered_noise, because puddles.gd works out the same places.
+float soft_noise(vec2 p) {
+	return simple_ground > 0.5 ? mix(0.5, noise(p * 1.4), 0.7) : layered_noise(p);
 }

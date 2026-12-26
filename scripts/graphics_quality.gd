@@ -9,6 +9,9 @@ enum Quality { LOW, MEDIUM, HIGH }
 
 ## Show the FPS counter when the game starts.
 @export var show_fps: bool = false
+## Leave out details when this computer is too slow. See SmoothHelper. The menu only uses what
+## the races found out.
+@export var adjusts_itself: bool = true
 
 ## How long the name of the new quality stays on screen, in seconds.
 const NOTICE_TIME: float = 2.0
@@ -17,6 +20,10 @@ const NOTICE_TIME: float = 2.0
 const MOST_LINES: float = 720.0
 ## The same for Low on a phone.
 const PHONE_LINES: float = 540.0
+## How sharp the 3D view stays at each step of savings, compared with none.
+const SHARPNESS: Array[float] = [1.0, 0.85, 0.72, 0.6, 0.5]
+## The least sharp the picture gets, in lines.
+const FEWEST_LINES: float = 270.0
 
 var quality: Quality
 
@@ -26,6 +33,7 @@ var quality: Quality
 @onready var _notice_label: Label = $Overlay/NoticeLabel
 @onready var _notice_timer: Timer = $Overlay/NoticeTimer
 @onready var _fps_timer: Timer = $Overlay/FpsTimer
+@onready var _helper: SmoothHelper = $SmoothHelper
 
 
 func _ready() -> void:
@@ -35,6 +43,8 @@ func _ready() -> void:
 	_notice_timer.timeout.connect(_notice_label.hide)
 	_fps_timer.timeout.connect(_update_fps)
 	get_viewport().size_changed.connect(_update_resolution)
+	_helper.savings_changed.connect(_on_savings_changed)
+	_helper.reset(GameSettings.savings)
 	# Wait until the whole map is loaded, so the grass exists.
 	set_quality.call_deferred(GameSettings.graphics as Quality)
 
@@ -63,6 +73,10 @@ func set_quality(new_quality: Quality) -> void:
 			_set_shadows(2048, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 			_set_grass(0.35, 35.0)
 			_set_people(0.45, 110.0, false)
+			_set_cars(22.0, true)
+			_set_ground(true)
+			_set_lamps(0.6)
+			get_viewport().mesh_lod_threshold = 3.0
 		Quality.MEDIUM:
 			_update_resolution()
 			_environment.ssao_enabled = _has_all_effects()
@@ -71,6 +85,10 @@ func set_quality(new_quality: Quality) -> void:
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_LOW, false)
 			_set_grass(0.6, 50.0)
 			_set_people(0.75, 170.0, false)
+			_set_cars(35.0, true)
+			_set_ground(false)
+			_set_lamps(1.0)
+			get_viewport().mesh_lod_threshold = 1.5
 		Quality.HIGH:
 			_update_resolution()
 			_environment.ssao_enabled = _has_all_effects()
@@ -79,11 +97,49 @@ func set_quality(new_quality: Quality) -> void:
 			_set_shadows(4096, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, true)
 			_set_grass(1.0, 70.0)
 			_set_people(1.0, 260.0, true)
+			_set_cars(70.0, false)
+			_set_ground(false)
+			_set_lamps(1.0)
+			get_viewport().mesh_lod_threshold = 1.0
+			_sun.shadow_enabled = true
+	# On High the player wants everything, however slow it is.
+	_helper.set_process(adjusts_itself and quality != Quality.HIGH)
+	if quality != Quality.HIGH:
+		_save_time(_helper.savings)
 	if not _has_all_effects():
 		return
 	RenderingServer.environment_set_ssao_quality(
 			RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
 	RenderingServer.environment_set_ssr_half_size(true)
+
+
+func _on_savings_changed(steps: int) -> void:
+	GameSettings.savings = steps
+	GameSettings.save()
+	set_quality(quality)
+
+
+## Leaves out more with each step, on top of Low or Medium. The first step is only sharpness.
+func _save_time(steps: int) -> void:
+	if steps >= 1:
+		# This costs the most of all.
+		_environment.ssao_enabled = false
+	if steps >= 2 or (steps == 1 and SmoothHelper.is_processor_slow):
+		_set_ground(true)
+		_set_lamps(0.45)
+		_set_grass(0.15, 22.0)
+		_set_people(0.25, 60.0, false)
+		_set_cars(14.0, true)
+		_set_shadows(1024, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
+		_sun.directional_shadow_max_distance = 45.0
+		get_viewport().mesh_lod_threshold = 5.0
+	if steps >= 3:
+		_set_grass(0.0, 1.0)
+		_set_cars(9.0, true)
+	if steps >= 4:
+		_set_people(0.0, 1.0, false)
+	# The dark patch under each car stays.
+	_sun.shadow_enabled = steps < 4
 
 
 ## Phones use a simpler renderer, without SSAO and SSR.
@@ -93,6 +149,8 @@ func _has_all_effects() -> bool:
 
 ## Changes the quality and remembers it for next time.
 func choose_quality(new_quality: Quality) -> void:
+	_helper.reset(0)
+	GameSettings.savings = 0
 	set_quality(new_quality)
 	GameSettings.graphics = new_quality
 	GameSettings.save()
@@ -107,11 +165,18 @@ func choose_quality(new_quality: Quality) -> void:
 ## menus and the race display always stay sharp.
 func _update_resolution() -> void:
 	var viewport := get_viewport()
-	var lines := float(get_window().size.y)
-	var most := PHONE_LINES if Phone.is_on and quality == Quality.LOW else MOST_LINES
-	viewport.scaling_3d_scale = 1.0 if quality == Quality.HIGH else minf(0.85, most / lines)
 	# FXAA is a cheap way to smooth jagged edges.
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+	var lines := float(get_window().size.y)
+	var most := PHONE_LINES if Phone.is_on and quality == Quality.LOW else MOST_LINES
+	var scale := 1.0 if quality == Quality.HIGH else minf(0.85, most / lines)
+	if quality != Quality.HIGH and not SmoothHelper.is_processor_slow:
+		scale = maxf(scale * SHARPNESS[_helper.savings], minf(scale, FEWEST_LINES / lines))
+	if is_equal_approx(viewport.scaling_3d_scale, scale):
+		return
+	viewport.scaling_3d_scale = scale
+	# The first picture in a new size can have bright dots, so draw one that nobody sees.
+	RenderingServer.force_draw.call_deferred(false)
 
 
 ## Detailed shadows use four zones instead of two, so they stay sharp both
@@ -137,8 +202,30 @@ func _set_people(amount: float, view_distance: float, far_shadows: bool) -> void
 	get_tree().call_group("people", "set_quality", amount, view_distance, far_shadows)
 
 
+## Further away than this, the other cars are simple models. See far_car.gd.
+func _set_cars(distance: float, simple_shadows: bool) -> void:
+	get_tree().call_group("far_cars", "set_quality", distance, simple_shadows)
+
+
+## Simple = the road, the snow and the grass without their finest details.
+func _set_ground(is_simple: bool) -> void:
+	RenderingServer.global_shader_parameter_set(&"simple_ground", 1.0 if is_simple else 0.0)
+
+
+## The street lamps and headlights that shine at night, up to this share of the usual distance.
+func _set_lamps(reach: float) -> void:
+	StreetLamps.reach = reach
+	get_tree().call_group("night_lights", "update_reach")
+
+
+## The second line tells why a computer is slow: a photo of it is enough to find out.
 func _update_fps() -> void:
-	_fps_label.text = "%d FPS  %s" % [Engine.get_frames_per_second(), _get_quality_name()]
+	if not _fps_label.visible:
+		return
+	_fps_label.text = "%d FPS  %s  savings %d\nGraphics %.0f ms  sharpness %d%%  %s  %s" % [
+			Engine.get_frames_per_second(), _get_quality_name(), _helper.savings,
+			_helper.gpu_time, roundi(get_viewport().scaling_3d_scale * 100.0),
+			RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_driver_name()]
 
 
 func _get_quality_name() -> String:

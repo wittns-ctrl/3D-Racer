@@ -84,6 +84,8 @@ const SLOWEST: float = 3.0
 const BUMP_STOP: float = 4.0
 ## The furthest a wheel you see moves up into the car, in metres.
 const MOST_SEEN_LIFT: float = 0.25
+## Closer to the camera than this, the wheels you see follow the road exactly, in metres.
+const CLOSE: float = 35.0
 ## The most one wheel can carry, compared with the weight of the car.
 const MOST_LOAD: float = 1.6
 
@@ -337,9 +339,12 @@ func _feel_surface(wheel: CarWheel) -> void:
 
 ## Shows the wheels where the suspension holds them.
 func _move_wheels(delta: float, next: Transform3D) -> void:
+	var camera := get_viewport().get_camera_3d()
+	# Further away nobody can see whether a wheel stands exactly on the road.
+	var is_close := camera == null or camera.global_position.distance_to(next.origin) < CLOSE
 	for wheel in car.wheels:
 		var droop := _droop[0 if wheel.is_front else 1]
-		var height := clampf(wheel.find_seen_lift(car, next), -droop, MOST_SEEN_LIFT)
+		var height := clampf(wheel.find_seen_lift(car, next) if is_close else wheel.lift, -droop, MOST_SEEN_LIFT)
 		# A wheel in the air drops down in a moment, not at once.
 		var now := wheel.position.y - wheel.home.y
 		wheel.position.y = wheel.home.y + (height if height > now else move_toward(now, height, delta * 2.0))

@@ -236,3 +236,8 @@ Made with Godot Engine (https://godotengine.org), which uses the MIT license
 The downloads leave out every car and track above whose license is unknown or doesn't allow
 sharing: Ferrari 296, Mustang GT3, Kia K4, Monaco Coast, Nürburgring, Suzuka, Silverstone, Spa
 and Motor City.
+
+## Simple car models
+
+The files in `resources/cars/far/` are simplified copies of the car models listed above, made with
+`tools/build_far_cars.gd`. Each one has the same author and license as its original.

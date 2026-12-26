@@ -76,6 +76,8 @@ func _ready() -> void:
 		_set_up_la_ferrari()
 	add_steering_wheel(find_child("SteeringWheel", true, false) as Node3D)
 	_lamps = CarLook.improve(self, car)
+	if not car.chosen_in_menu and car.spec != null:
+		FarCar.add(self, car.spec.model, _lamps)
 	if car.style != null and car.spec != null:
 		_windows = CarStyler.apply(car.style, car.spec, self, _wheels)
 	var is_la_ferrari := car.spec == null

@@ -7,6 +7,8 @@
 *.obj filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
 
+resources/cars/far/*.res filter=lfs diff=lfs merge=lfs -text
+
 # Textures (SVG is text, so it stays in normal Git)
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text

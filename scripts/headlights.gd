@@ -45,6 +45,7 @@ func set_up(lamps: Array[MeshInstance3D], place: Vector3, front: float, is_playe
 	else:
 		_add_beam(Vector3(0.0, place.y, front + 0.05), 0.0, 1.6)
 	add_to_group(DayAndNight.GROUP)
+	add_to_group("night_lights")
 	set_night(DayAndNight.is_night)
 
 
@@ -57,6 +58,14 @@ func switch(new_state: bool) -> void:
 	is_on = new_state
 	_beams.visible = is_on
 	CarLook.set_lights(_lamps, 1.0 if is_on or not _is_player else 0.0)
+
+
+## Slow computers draw the beams of the other cars less far away.
+func update_reach() -> void:
+	for beam: Node in _beams.get_children():
+		if beam is SpotLight3D and beam.distance_fade_enabled:
+			beam.distance_fade_begin = FADE_START * StreetLamps.reach
+			beam.distance_fade_length = FADE_LENGTH * StreetLamps.reach
 
 
 func _add_beam(place: Vector3, outwards: float, share: float) -> void:
@@ -75,8 +84,8 @@ func _add_beam(place: Vector3, outwards: float, share: float) -> void:
 	beam.basis = Basis(Vector3.UP, PI + deg_to_rad(outwards)) * Basis(Vector3.RIGHT, -deg_to_rad(tilt))
 	if not _is_player:
 		beam.distance_fade_enabled = true
-		beam.distance_fade_begin = FADE_START
-		beam.distance_fade_length = FADE_LENGTH
+		beam.distance_fade_begin = FADE_START * StreetLamps.reach
+		beam.distance_fade_length = FADE_LENGTH * StreetLamps.reach
 	_beams.add_child(beam)
 
 

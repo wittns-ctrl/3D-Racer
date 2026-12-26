@@ -47,6 +47,9 @@ func _physics_process(delta: float) -> void:
 	rpm = lerpf(idle_rpm, top_rpm, engine.get_revs())
 	var wanted_load := 0.0 if engine.is_shifting else engine.throttle
 	_load = move_toward(_load, wanted_load, delta * 12.0)
+	# Every second step is enough for the others.
+	if car is OpponentCar and (Engine.get_physics_frames() + car.get_index()) % 2 == 0:
+		return
 	_blend_sounds()
 
 

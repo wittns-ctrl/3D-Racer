@@ -77,6 +77,7 @@ func set_up(spec: CarSpec, new_track: Track) -> void:
 	_lamps = CarLook.improve(model, self)
 	CarLook.add_shadow(self, spec.body_low, spec.body_high, spec.front_wheel, spec.rear_wheel)
 	_own_paint(model)
+	FarCar.add(_body, spec.model, _lamps)
 	_damage.car = self
 	add_child(_damage)
 	_half_length = (spec.body_high.z - spec.body_low.z) / 2.0

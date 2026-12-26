@@ -47,6 +47,9 @@ static var traffic: bool = true
 static var night: bool = false
 ## 0 = Low, 1 = Medium, 2 = High. See graphics_quality.gd.
 static var graphics: int = 0
+## How much the game leaves out by itself to stay smooth, from 0 to 4. See smooth_helper.gd.
+## A phone starts with less, and gets more when it is fast enough.
+static var savings: int = 2 if Phone.is_on else 0
 ## Loudness of the whole game, from 0 to 100.
 static var volume: int = 100
 ## Loudness of the music, from 0 to 100.
@@ -93,6 +96,7 @@ static func _load() -> void:
 	opponents = clampi(int(file.get_value("race", "opponents", opponents)), 0, MOST_OPPONENTS)
 	driving_line = clampi(int(file.get_value("display", "driving_line", driving_line)), 0, 2) as DrivingLine.Mode
 	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
+	savings = clampi(int(file.get_value("display", "savings", savings)), 0, SmoothHelper.MOST_SAVINGS)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
 	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
 	music = clampi(int(file.get_value("sound", "music", music)), 0, 100)
@@ -160,6 +164,7 @@ static func save() -> void:
 	file.set_value("race", "opponents", opponents)
 	file.set_value("display", "driving_line", driving_line)
 	file.set_value("display", "graphics", graphics)
+	file.set_value("display", "savings", savings)
 	file.set_value("display", "camera_view", camera_view)
 	file.set_value("display", "fullscreen", fullscreen)
 	file.set_value("controls", "vibration", vibration)

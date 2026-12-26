@@ -52,25 +52,26 @@ void fragment() {
 	mat2 turn = mat2(vec2(cos(angle), sin(angle)), vec2(-sin(angle), cos(angle)));
 	vec2 uv_a = place / texture_size;
 	vec2 uv_b = turn * place / (texture_size * 1.37) + 0.37;
-	float patch_mix = smoothstep(0.35, 0.65, noise(place * 0.23));
-
-	vec3 color = mix(texture(color_map, uv_a).rgb, texture(color_map, uv_b).rgb, patch_mix);
-	float rough = mix(texture(roughness_map, uv_a).r, texture(roughness_map, uv_b).r, patch_mix);
-	vec2 bump_a = texture(normal_map, uv_a).rg * 2.0 - 1.0;
-	vec2 bump_b = texture(normal_map, uv_b).rg * 2.0 - 1.0;
-	// Turn the second copy's bumps back to match the first. V points down in
-	// textures but up in normal maps, which reverses the direction.
-	bump_b = turn * bump_b;
-	vec2 bump = mix(bump_a, bump_b, patch_mix);
+	vec3 color = texture(color_map, uv_a).rgb;
+	float rough = texture(roughness_map, uv_a).r;
+	vec2 bump = texture(normal_map, uv_a).rg * 2.0 - 1.0;
+	if (simple_ground < 0.5) {
+		float patch_mix = smoothstep(0.35, 0.65, noise(place * 0.23));
+		color = mix(color, texture(color_map, uv_b).rgb, patch_mix);
+		rough = mix(rough, texture(roughness_map, uv_b).r, patch_mix);
+		// Turn the second copy's bumps back to match the first. V points down in
+		// textures but up in normal maps, which reverses the direction.
+		bump = mix(bump, turn * (texture(normal_map, uv_b).rg * 2.0 - 1.0), patch_mix);
+	}
 
 	// Large, soft light and dark areas, as on a real old road.
-	float wear = layered_noise(place * 0.09);
+	float wear = soft_noise(place * 0.09);
 	color *= tint * brightness * mix(0.78, 1.2, wear);
 
 	// Darker, smoother strips where most tyres run.
 	float lane = abs(abs(UV.x) - half_width * 0.5);
 	float tyres = band(lane, 0.8, 0.1) + exp(-pow((lane - 0.8) / 0.45, 2.0));
-	tyres = clamp(tyres, 0.0, 1.0) * (0.5 + 0.5 * noise(vec2(UV.x * 1.5, UV.y * 0.06)));
+	tyres = clamp(tyres, 0.0, 1.0) * (simple_ground > 0.5 ? 0.75 : 0.5 + 0.5 * noise(vec2(UV.x * 1.5, UV.y * 0.06)));
 	color *= 1.0 - 0.28 * tyres;
 	rough -= 0.10 * tyres;
 
@@ -100,7 +101,11 @@ void fragment() {
 	color = mix(color, vec3(0.02), in_start * 0.8);
 
 	// Old paint is thin and chipped.
-	paint *= mix(0.55, 1.0, smoothstep(0.15, 0.55, noise(place * 5.0) * 0.6 + noise(place * 21.0) * 0.4));
+	if (paint > 0.0 && simple_ground < 0.5) {
+		paint *= mix(0.55, 1.0, smoothstep(0.15, 0.55, noise(place * 5.0) * 0.6 + noise(place * 21.0) * 0.4));
+	} else {
+		paint *= 0.85;
+	}
 
 	color = mix(color, paint_color * 0.75, paint);
 	rough = mix(rough, 0.6, paint);

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sky/german_town_street_4k.exr" id="2"]
 [ext_resource type="Script" path="res://scripts/graphics_quality.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/day_and_night.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/smooth_helper.gd" id="5"]
 
 [sub_resource type="ShaderMaterial" id="sky_material"]
 resource_local_to_scene = true
@@ -70,6 +71,9 @@ directional_shadow_max_distance = 120.0
 script = ExtResource("4")
 world = NodePath("../WorldEnvironment")
 sun = NodePath("../Sun")
+
+[node name="SmoothHelper" type="Node" parent="."]
+script = ExtResource("5")
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 

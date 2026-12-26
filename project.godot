@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Asphalt Redline"
 config/description="A free 3D racing game."
-config/version="1.0.0"
+config/version="1.0.1"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Racing Game"
 config/custom_user_dir_name.public="Asphalt Redline"
@@ -164,6 +164,7 @@ pause={
 
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
+common/max_physics_steps_per_frame=4
 
 [rendering]
 
@@ -174,6 +175,10 @@ reflections/reflection_atlas/reflection_count=32
 [shader_globals]
 
 night={
+"type": "float",
+"value": 0.0
+}
+simple_ground={
 "type": "float",
 "value": 0.0
 }

@@ -5,6 +5,9 @@
 // Thin, wandering lines of tar, only in some places. The line follows the edge
 // between high and low noise. 1 = tar.
 float tar_lines(vec2 place) {
+	if (simple_ground > 0.5) {
+		return 0.0;
+	}
 	float where = smoothstep(0.52, 0.66, noise(place * 0.041 + 7.0));
 	float value = noise(place * vec2(0.21, 0.17) + noise(place * 1.3) * 0.16);
 	float blur = fwidth(value) + 0.0001;

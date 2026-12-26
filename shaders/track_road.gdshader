@@ -51,19 +51,23 @@ void fragment() {
 	const mat2 turn = mat2(vec2(0.796, 0.605), vec2(-0.605, 0.796));
 	vec2 uv_a = place.xz / texture_size;
 	vec2 uv_b = turn * place.xz / (texture_size * 1.37) + 0.37;
-	float patch_mix = smoothstep(0.35, 0.65, noise(place.xz * 0.23));
-	vec3 stone = mix(texture(color_map, uv_a).rgb, texture(color_map, uv_b).rgb, patch_mix);
+	vec3 stone = texture(color_map, uv_a).rgb;
 	vec3 usual = textureLod(color_map, vec2(0.5), 12.0).rgb;
-	float rough = mix(texture(roughness_map, uv_a).r, texture(roughness_map, uv_b).r, patch_mix);
-	vec2 bump_a = texture(normal_map, uv_a).rg * 2.0 - 1.0;
-	vec2 bump_b = turn * (texture(normal_map, uv_b).rg * 2.0 - 1.0);
-	vec2 bump = mix(bump_a, bump_b, patch_mix) * bumpiness;
+	float rough = texture(roughness_map, uv_a).r;
+	vec2 bump = texture(normal_map, uv_a).rg * 2.0 - 1.0;
+	if (simple_ground < 0.5) {
+		float patch_mix = smoothstep(0.35, 0.65, noise(place.xz * 0.23));
+		stone = mix(stone, texture(color_map, uv_b).rgb, patch_mix);
+		rough = mix(rough, texture(roughness_map, uv_b).r, patch_mix);
+		bump = mix(bump, turn * (texture(normal_map, uv_b).rg * 2.0 - 1.0), patch_mix);
+	}
+	bump *= bumpiness;
 
 	// Old pictures of roads are often a little purple. Real asphalt is grey.
 	color = mix(color, vec3(dot(color, vec3(0.3, 0.55, 0.15))) * vec3(1.0, 0.985, 0.96), asphalt * 0.85);
 	const vec3 eye = vec3(0.3, 0.55, 0.15);
 	color *= mix(1.0, dot(stone, eye) / max(dot(usual, eye), 0.001), stones * asphalt);
-	color *= mix(1.0, mix(0.82, 1.16, layered_noise(place.xz * 0.09)), asphalt) * brightness;
+	color *= mix(1.0, mix(0.82, 1.16, soft_noise(place.xz * 0.09)), asphalt) * brightness;
 
 	float tar = tar_lines(place.xz) * cracks * asphalt;
 	color *= 1.0 - 0.6 * tar;

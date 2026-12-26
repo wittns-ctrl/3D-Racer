@@ -48,6 +48,8 @@ extends Path3D
 @export_range(1.0, 40.0, 1.0, "suffix:m") var grass_reach: float = 16.0
 @export var grass_material: ShaderMaterial
 
+## get_along remembers this many places.
+const MOST_ANSWERS: int = 64
 const POST_SPACING: int = 2
 const GRASS_CHUNK: int = 12
 ## Slices of road in one piece.
@@ -77,6 +79,8 @@ var _grass_amount: float = 1.0
 var _grass_view_distance: float = 60.0
 var _rebuild_queued: bool = false
 var _racing_line: RacingLine
+## The last places get_along was asked for, and the answers.
+var _answers: Dictionary[Vector3, float] = {}
 
 
 func _ready() -> void:
@@ -93,7 +97,15 @@ func get_lap_length() -> float:
 
 ## How far along the path a place is, in metres from its first point.
 func get_along(spot: Vector3) -> float:
-	return curve.get_closest_offset(to_local(spot))
+	# This searches the whole lap, and many scripts ask for the same cars in each step. So
+	# remember the answers for a moment.
+	if _answers.has(spot):
+		return _answers[spot]
+	if _answers.size() >= MOST_ANSWERS:
+		_answers.clear()
+	var along := curve.get_closest_offset(to_local(spot))
+	_answers[spot] = along
+	return along
 
 
 ## How far a place is from the middle of the road. Positive = right.
@@ -186,6 +198,7 @@ func set_grass_quality(amount: float, view_distance: float) -> void:
 func build() -> void:
 	_grass.clear()
 	_racing_line = null
+	_answers.clear()
 	if _generated != null:
 		_generated.free()
 	_generated = Node3D.new()

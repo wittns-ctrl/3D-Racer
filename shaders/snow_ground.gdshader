@@ -25,13 +25,19 @@ void fragment() {
 	vec3 white = texture(snow, place.xz / snow_size).rgb * 1.18 * snow_tint;
 	// Wind draws soft waves in the snow. They fade out before they are too small to see.
 	float near = clamp(1.0 - length(fwidth(place.xz)) * 2.0, 0.0, 1.0);
-	float waves = noise(vec2(place.x * 0.9 + place.z * 0.4, place.z * 2.2 - place.x * 0.8));
+	float waves = simple_ground > 0.5 ? 0.5 : noise(vec2(place.x * 0.9 + place.z * 0.4, place.z * 2.2 - place.x * 0.8));
 	white *= mix(1.0, 0.90 + 0.14 * waves, near) * mix(0.93, 1.04, noise(place.xz * 0.11));
 
 	vec3 sides = pow(abs(up), vec3(4.0));
 	sides /= sides.x + sides.y + sides.z;
-	vec3 stone = texture(rock, place.zy / rock_size).rgb * sides.x + texture(rock, place.xz / rock_size).rgb * sides.y
-			+ texture(rock, place.xy / rock_size).rgb * sides.z;
+	vec3 stone = vec3(0.25);
+	if (simple_ground < 0.5) {
+		stone = texture(rock, place.zy / rock_size).rgb * sides.x + texture(rock, place.xz / rock_size).rgb * sides.y
+				+ texture(rock, place.xy / rock_size).rgb * sides.z;
+	} else if (up.y < 0.97) {
+		// Flat snow never shows the rock.
+		stone = texture(rock, vec2(sides.x > sides.z ? place.z : place.x, place.y) / rock_size).rgb;
+	}
 	stone *= rock_tint;
 
 	// Snow also lies in the light cracks of the rock, so the edge between them is ragged.
@@ -40,7 +46,10 @@ void fragment() {
 	ALBEDO = mix(white, stone, bare);
 	ROUGHNESS = mix(0.82, 0.95, bare);
 	SPECULAR = 0.25;
-	vec3 tilt = vec3(noise(place.xz * 1.7) - 0.5, 0.0, noise(place.zx * 1.7 + 7.0) - 0.5) * 0.22 * near;
+	vec3 tilt = vec3(0.0);
+	if (simple_ground < 0.5) {
+		tilt = vec3(noise(place.xz * 1.7) - 0.5, 0.0, noise(place.zx * 1.7 + 7.0) - 0.5) * 0.22 * near;
+	}
 	vec3 tilted = normalize(up + tilt);
 	NORMAL = normalize((VIEW_MATRIX * vec4(FRONT_FACING ? tilted : -tilted, 0.0)).xyz);
 }

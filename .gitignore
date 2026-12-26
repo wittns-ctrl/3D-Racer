@@ -18,3 +18,7 @@ export_credentials.cfg
 # May not be shared: the license of this model only allows using it, not giving the file away
 /assets/cars/kia_k4/
 /assets/tracks/motor_city/
+# The simple versions of cars that may not be shared (tools/build_far_cars.gd makes them)
+/resources/cars/far/kia_k4.res
+/resources/cars/far/ferrari_296.res
+/resources/cars/far/mustang_gt3.res

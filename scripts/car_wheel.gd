@@ -44,6 +44,8 @@ var _touches: bool = false
 var _point: Vector3
 var _normal: Vector3 = Vector3.UP
 var _ground: Object
+## Used again and again, because making new ones takes time.
+var _ray := PhysicsRayQueryParameters3D.new()
 
 
 ## Call this after moving the wheel or changing its size.
@@ -81,13 +83,15 @@ func find_ground(car: RigidBody3D, droop: float, smoothing: float, biggest_step:
 	var up := car.global_basis.y
 	var start := car.global_transform * (home + Vector3.UP * ROOM_ABOVE)
 	var reach := ROOM_ABOVE + wheel_radius + droop
-	var ray := PhysicsRayQueryParameters3D.create(start, start - up * reach)
+	var space := car.get_world_3d().direct_space_state
 	var ignored: Array[RID] = [car.get_rid()]
+	_ray.from = start
+	_ray.to = start - up * reach
 	_touches = false
 	# Other cars and cones are pushed by the body, not driven over.
 	for attempt in 3:
-		ray.exclude = ignored
-		var hit := car.get_world_3d().direct_space_state.intersect_ray(ray)
+		_ray.exclude = ignored
+		var hit := space.intersect_ray(_ray)
 		if hit.is_empty():
 			break
 		if hit.collider is RigidBody3D:
@@ -121,9 +125,10 @@ func find_seen_lift(car: RigidBody3D, place: Transform3D) -> float:
 	if not _touches:
 		return lift
 	var start := place * (home + Vector3.UP * ROOM_ABOVE)
-	var ray := PhysicsRayQueryParameters3D.create(
-			start, start - place.basis.y * (ROOM_ABOVE * 2.0 + wheel_radius), 0xffffffff, [car.get_rid()])
-	var hit := car.get_world_3d().direct_space_state.intersect_ray(ray)
+	_ray.from = start
+	_ray.to = start - place.basis.y * (ROOM_ABOVE * 2.0 + wheel_radius)
+	_ray.exclude = [car.get_rid()]
+	var hit := car.get_world_3d().direct_space_state.intersect_ray(_ray)
 	if hit.is_empty() or hit.collider is RigidBody3D or absf(hit.normal.dot(place.basis.y)) < 0.5:
 		return lift
 	return maxf(lift, wheel_radius + ROOM_ABOVE - start.distance_to(hit.position))

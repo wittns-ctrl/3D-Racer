@@ -270,6 +270,17 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   never to be shared or lost: updates need the same key). For each new Android version, raise
   `version/code` in `export_presets.cfg`. Google's emulator can't show Vulkan pictures on the
   owner's laptop: a test copy has to use `RenderingServer.force_draw(false)` and save pictures.
+- Speed: `SmoothHelper` (in `daylight.tscn`) watches the frames in a race. When it stays slow, it adds
+  steps of savings (0 to 4, saved in the settings) on top of Low and Medium, never on High.
+  `graphics_quality.gd` `_save_time()` says what each step leaves out. Phones start with 2. F4 shows
+  FPS, savings, GPU time and the name of the graphics chip: ask players with a slow game for a photo.
+- `FarCar` (every car but the player's) shows a simple model beyond 9 to 70 m, and uses it for the
+  shadow. `tools/build_far_cars.gd` makes them (`resources/cars/far/`): run it for a new or changed
+  car. Those of cars that may not be shared are ignored by Git and left out of the release.
+- `simple_ground` (global shader value) leaves out fine detail of the road, snow and grass on Low.
+  Puddles must stay the same, because of `puddles.gd`.
+- When making things faster, check that the driving stays the same: with `--fixed-fps 60` and a fixed
+  `seed()`, a race gives the same distances to the millimetre each time.
 - `credits_screen.gd` shows the authors in the game. Keep it the same as `CREDITS.md`.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
   `TouchControls` (in the Hud) presses the ordinary actions; the gas is automatic unless the
