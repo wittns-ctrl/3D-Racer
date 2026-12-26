@@ -36,6 +36,10 @@ const CORNER_SPEED: float = 0.9
 ## They start this far before that place, in metres.
 const CORNER_WARNING: float = 60.0
 
+## Green, yellow and red, and the colours everyone can tell apart.
+const COLORS: Array[Color] = [Color(0.42, 0.86, 0.38), Color(1.0, 0.8, 0.12), Color(0.95, 0.1, 0.06)]
+const CLEAR_COLORS: Array[Color] = [Color(0.1, 0.45, 1.0), Color(1.0, 0.95, 0.6), Color(1.0, 0.42, 0.0)]
+
 var _material := ShaderMaterial.new()
 var _mesh: MeshInstance3D
 
@@ -58,6 +62,10 @@ func _process(_delta: float) -> void:
 	var spot := car.get_global_transform_interpolated().origin
 	_material.set_shader_parameter("car_along", track.get_along(spot))
 	_material.set_shader_parameter("car_speed", maxf(car.get_forward_speed(), 0.0))
+	var colors := CLEAR_COLORS if GameSettings.clear_colors else COLORS
+	_material.set_shader_parameter("go_color", colors[0])
+	_material.set_shader_parameter("lift_color", colors[1])
+	_material.set_shader_parameter("brake_color", colors[2])
 	_material.set_shader_parameter("only_corners", GameSettings.driving_line == Mode.CORNERS)
 
 

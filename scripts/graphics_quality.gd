@@ -7,8 +7,6 @@ signal quality_chosen(new_quality: Quality)
 
 enum Quality { LOW, MEDIUM, HIGH }
 
-## Show the FPS counter when the game starts.
-@export var show_fps: bool = false
 ## Leave out details when this computer is too slow. See SmoothHelper. The menu only uses what
 ## the races found out.
 @export var adjusts_itself: bool = true
@@ -40,7 +38,10 @@ var quality: Quality
 
 func _ready() -> void:
 	add_to_group("graphics")
-	_fps_label.visible = show_fps
+	if Phone.is_on:
+		# Below the buttons.
+		_fps_label.position.y = 100.0
+	apply_settings()
 	_notice_label.hide()
 	_notice_timer.timeout.connect(_notice_label.hide)
 	_fps_timer.timeout.connect(_update_fps)
@@ -67,7 +68,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("graphics_high"):
 		choose_quality(Quality.HIGH)
 	elif event.is_action_pressed("toggle_fps"):
-		_fps_label.visible = not _fps_label.visible
+		GameSettings.show_fps = not _fps_label.visible
+		GameSettings.save()
+		apply_settings()
+
+
+## Brightness and the FPS counter.
+func apply_settings() -> void:
+	($WorldEnvironment as WorldEnvironment).environment.tonemap_exposure = GameSettings.brightness / 100.0
+	_fps_label.visible = GameSettings.show_fps
 
 
 func set_quality(new_quality: Quality) -> void:

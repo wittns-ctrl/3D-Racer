@@ -68,6 +68,8 @@ func _process(delta: float) -> void:
 	# The big dial would hide the dashboard.
 	_speedometer.compact = Phone.is_on or GameSettings.camera_view == FollowCamera.View.COCKPIT
 	if race != null:
+		_map.visible = GameSettings.show_map
+		_place_tags.visible = GameSettings.show_places
 		_show_race()
 		_gap_wait -= delta
 		if _gap_wait <= 0.0:

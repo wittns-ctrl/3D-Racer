@@ -229,6 +229,9 @@ func _read_controls(_delta: float) -> void:
 	# In Godot, a positive steering angle turns left.
 	steer_input = Input.get_axis("steer_right", "steer_left")
 	handbrake_input = Input.is_action_pressed("handbrake")
+	if GameSettings.auto_accelerate and brake_input == 0.0 and not held:
+		accelerate_input = 1.0
+	_follow_settings()
 	nitrous_input = Input.is_action_pressed("nitrous")
 	powertrain.is_manual = GameSettings.manual_gears
 	if powertrain.is_manual:
@@ -236,6 +239,14 @@ func _read_controls(_delta: float) -> void:
 			powertrain.shift_up()
 		elif Input.is_action_just_pressed("shift_down"):
 			powertrain.shift_down()
+
+
+## The driving help the player chose.
+func _follow_settings() -> void:
+	dynamics.has_abs = GameSettings.abs_brakes
+	handling.has_traction_control = GameSettings.traction_control
+	handling.has_stability_control = GameSettings.stability_control
+	handling.steering_speed = GameSettings.steering_speed / 100.0
 
 
 ## Takes over the pedals after the finish. The driver can still steer.

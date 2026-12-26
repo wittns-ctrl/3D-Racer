@@ -57,7 +57,7 @@ func _place_buttons() -> void:
 		&"brake": Vector3(right - 300.0, low - 106.0, 74.0),
 		&"handbrake": Vector3(right - 116.0, low - 118.0, 84.0),
 	}
-	if not GameSettings.auto_gas:
+	if not GameSettings.auto_accelerate:
 		_places[&"accelerate"] = _places[&"handbrake"]
 		_places[&"handbrake"] = Vector3(right - 104.0, low - 288.0, 64.0)
 	for i in TAPS.size():
@@ -98,10 +98,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	# The gas is automatic, except while braking.
-	if GameSettings.auto_gas and visible:
-		_press(&"accelerate", not _pressed.get(&"brake", false))
-	if GameSettings.auto_gas == _places.has(&"accelerate"):
+	if GameSettings.auto_accelerate == _places.has(&"accelerate"):
 		# The setting was changed in the pause menu.
 		_let_go()
 		_place_buttons()
@@ -122,8 +119,7 @@ func _find_button(place: Vector2) -> StringName:
 
 func _update() -> void:
 	for action in DRIVING:
-		if action != &"accelerate" or not GameSettings.auto_gas:
-			_press(action, action in _fingers.values())
+		_press(action, action in _fingers.values())
 	queue_redraw()
 
 

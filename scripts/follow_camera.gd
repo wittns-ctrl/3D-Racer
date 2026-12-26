@@ -93,9 +93,9 @@ func _process(delta: float) -> void:
 	var ratio := clampf(target.get_forward_speed() * 3.6 / target.top_speed, 0.0, 1.0)
 	var most := speed_widening * (0.5 if view == View.COCKPIT else 1.0)
 	var smoothing := 1.0 - exp(-WIDENING_SMOOTHING * delta)
-	var wanted := most * ratio * ratio
+	var wanted := most * ratio * ratio if GameSettings.speed_effect else 0.0
 	_widening = lerpf(_widening, wanted, smoothing)
-	fov = _outside_fov if _is_looking_behind else _normal_fov + _widening
+	fov = (_outside_fov if _is_looking_behind else _normal_fov + _widening) + GameSettings.field_of_view
 
 
 func _physics_process(delta: float) -> void:

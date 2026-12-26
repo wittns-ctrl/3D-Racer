@@ -68,6 +68,12 @@ const LAUNCH_SPEED: float = 12.0
 const SUDDEN_TURN: float = 1.2
 const SUDDEN_TURN_SPEED: float = 14.0
 
+## The player can switch these off in the settings.
+var has_traction_control: bool = true
+var has_stability_control: bool = true
+## How quickly the wheels turn, compared with the times above.
+var steering_speed: float = 1.0
+
 var is_drifting: bool = false
 ## The angle between where the car points and where it goes, from 0 to 1.
 var drift_amount: float = 0.0
@@ -147,7 +153,7 @@ func is_on_road() -> bool:
 
 ## The slip ratio where traction control starts. Drifts need some wheelspin.
 func get_wheelspin_limit() -> float:
-	if wheelspin <= 0.0:
+	if wheelspin <= 0.0 or not has_traction_control:
 		return INF
 	if is_drifting:
 		return slide_wheelspin
@@ -195,6 +201,8 @@ func _get_yaw_push(turning: float) -> float:
 		return 0.0
 	if car.easy_drift.is_active:
 		return car.easy_drift.get_yaw_push(turning, _get_path_turning())
+	if not has_stability_control:
+		return 0.0
 	var slide := get_slide_angle()
 	if absf(slide) > deg_to_rad(drift_start_angle):
 		# In a slide, only slow down a spin: the nose turning away much faster than the
@@ -228,7 +236,7 @@ func _smooth_steering(delta: float) -> void:
 	if car.get_forward_speed() > SUDDEN_TURN_SPEED and _air_time == 0.0 \
 			and absf(wanted - _steer) > SUDDEN_TURN:
 		flick = 1.0
-	_steer = move_toward(_steer, wanted, delta / time)
+	_steer = move_toward(_steer, wanted, delta * steering_speed / time)
 
 
 func _turn_wheels() -> void:

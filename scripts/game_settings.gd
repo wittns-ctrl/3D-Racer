@@ -50,19 +50,70 @@ static var graphics: int = 0
 ## How much the game leaves out by itself to stay smooth, from 0 to 4. See smooth_helper.gd.
 ## A phone starts with less, and gets more when it is fast enough.
 static var savings: int = 2 if Phone.is_on else 0
-## Loudness of the whole game, from 0 to 100.
-static var volume: int = 100
-## Loudness of the music, from 0 to 100.
-static var music: int = 70
-static var fullscreen: bool = false
+
+## Everything on the settings page: where it is saved, and its lowest and highest value.
+const SETTINGS: Dictionary[StringName, Array] = {
+	&"auto_accelerate": ["controls", 0, 1], &"manual_gears": ["controls", 0, 1],
+	&"driving_line": ["display", 0, 2], &"abs_brakes": ["driving", 0, 1],
+	&"traction_control": ["driving", 0, 1], &"stability_control": ["driving", 0, 1],
+	&"damage": ["driving", 0, 1],
+	&"steering_speed": ["controls", 50, 150], &"dead_zone": ["controls", 0, 40],
+	&"vibration": ["controls", 0, 1],
+	&"graphics": ["display", 0, 2], &"fullscreen": ["display", 0, 1],
+	&"frame_limit": ["display", 0, 3], &"vsync": ["display", 0, 1],
+	&"brightness": ["display", 50, 150], &"field_of_view": ["display", -15, 25],
+	&"speed_effect": ["display", 0, 1], &"miles": ["display", 0, 1],
+	&"show_map": ["display", 0, 1], &"show_places": ["display", 0, 1],
+	&"show_fps": ["display", 0, 1], &"clear_colors": ["display", 0, 1],
+	&"volume": ["sound", 0, 100], &"music": ["sound", 0, 100],
+	&"engine_volume": ["sound", 0, 100], &"effects_volume": ["sound", 0, 100],
+	&"rivals_volume": ["sound", 0, 100],
+}
+## Frames per second for each choice of frame_limit. 0 = no limit.
+const FRAME_LIMITS: Array[int] = [0, 30, 60, 120]
+
+## The car accelerates by itself, except while braking.
+static var auto_accelerate: bool = Phone.is_on
 ## The player changes gear, instead of the car.
 static var manual_gears: bool = false
-## On a phone, the car accelerates by itself.
-static var auto_gas: bool = true
 ## The dashes on the road that show where to brake.
 static var driving_line: DrivingLine.Mode = DrivingLine.Mode.FULL
+## The driving help of the player's car. Rivals always have it.
+static var abs_brakes: bool = true
+static var traction_control: bool = true
+static var stability_control: bool = true
+## Crashes leave dents and scratches. They are only for looks.
+static var damage: bool = true
+## How quickly the wheels follow the keys or the stick, in percent.
+static var steering_speed: int = 100
+## The part of the stick's way that does nothing, in percent.
+static var dead_zone: int = 15
 ## Lets the gamepad shake.
 static var vibration: bool = true
+static var fullscreen: bool = false
+## A place in FRAME_LIMITS.
+static var frame_limit: int = 0
+## Waits for the screen before showing a picture, so that no picture is torn.
+static var vsync: bool = true
+static var brightness: int = 100
+## Makes the view wider or narrower, in degrees.
+static var field_of_view: int = 0
+## The view gets wider at high speed.
+static var speed_effect: bool = true
+## Speeds in mph instead of km/h.
+static var miles: bool = false
+static var show_map: bool = true
+## The signs 1st, 2nd and so on above the other cars.
+static var show_places: bool = true
+static var show_fps: bool = false
+## Braking line in colours that everyone can tell apart.
+static var clear_colors: bool = false
+## Loudness of the whole game, and of its parts, from 0 to 100.
+static var volume: int = 100
+static var music: int = 70
+static var engine_volume: int = 100
+static var effects_volume: int = 100
+static var rivals_volume: int = 100
 ## A place in TrackList.
 static var track: int = 0
 ## A place in CarList.
@@ -74,12 +125,36 @@ static var camera_view: int = 0
 static var _rivals: Array[int] = []
 
 
+## The settings before anything was changed.
+static var _defaults: Dictionary[StringName, Variant] = {}
+
+
 ## Runs once, when the game first uses this script.
 static func _static_init() -> void:
+	for setting in SETTINGS:
+		_defaults[setting] = read(setting)
 	_load()
-	apply_volume()
+	apply()
 	if fullscreen:
 		apply_fullscreen()
+
+
+## The value of one of the SETTINGS, by its name.
+static func read(setting: StringName) -> Variant:
+	var script: Object = GameSettings
+	return script.get(setting)
+
+
+## Changes one of the SETTINGS. On and off can also be 1 and 0.
+static func change(setting: StringName, value: int) -> void:
+	var script: Object = GameSettings
+	var is_switch: bool = _defaults[setting] is bool
+	script.set(setting, value == 1 if is_switch else clampi(value, SETTINGS[setting][1], SETTINGS[setting][2]))
+
+
+static func reset_to_defaults() -> void:
+	for setting in _defaults:
+		change(setting, int(_defaults[setting]))
 
 
 static func _load() -> void:
@@ -94,26 +169,32 @@ static func _load() -> void:
 	traffic = bool(file.get_value("race", "traffic", traffic))
 	night = bool(file.get_value("race", "night", night))
 	opponents = clampi(int(file.get_value("race", "opponents", opponents)), 0, MOST_OPPONENTS)
-	driving_line = clampi(int(file.get_value("display", "driving_line", driving_line)), 0, 2) as DrivingLine.Mode
-	graphics = clampi(int(file.get_value("display", "graphics", graphics)), 0, 2)
 	savings = clampi(int(file.get_value("display", "savings", savings)), 0, SmoothHelper.MOST_SAVINGS)
 	camera_view = clampi(int(file.get_value("display", "camera_view", camera_view)), 0, 4)
-	volume = clampi(int(file.get_value("sound", "volume", volume)), 0, 100)
-	music = clampi(int(file.get_value("sound", "music", music)), 0, 100)
-	manual_gears = bool(file.get_value("controls", "manual_gears", manual_gears))
-	auto_gas = bool(file.get_value("controls", "auto_gas", auto_gas))
-	vibration = bool(file.get_value("controls", "vibration", vibration))
-	fullscreen = bool(file.get_value("display", "fullscreen", fullscreen))
+	if Phone.is_on:
+		# The name of this setting in older versions, where only phones had it.
+		auto_accelerate = bool(file.get_value("controls", "auto_gas", auto_accelerate))
+	for setting in SETTINGS:
+		change(setting, int(file.get_value(SETTINGS[setting][0], setting, read(setting))))
 	track = clampi(int(file.get_value("race", "track", track)), 0, TrackList.get_count() - 1)
 	car = clampi(int(file.get_value("race", "car", car)), 0, CarList.get_count() - 1)
 
 
-static func apply_volume() -> void:
-	AudioServer.set_bus_volume_linear(0, volume / 100.0)
-	AudioServer.set_bus_mute(0, volume == 0)
-	var bus := AudioServer.get_bus_index(&"Music")
-	AudioServer.set_bus_volume_linear(bus, music / 100.0)
-	AudioServer.set_bus_mute(bus, music == 0)
+## Makes the sound, the screen and the stick follow the settings. Everything else reads them
+## when it needs them.
+static func apply() -> void:
+	var loudness: Dictionary[StringName, int] = {&"Master": volume, &"Music": music,
+			&"Engine": engine_volume, &"Effects": effects_volume, &"Rivals": rivals_volume}
+	for bus_name in loudness:
+		var bus := AudioServer.get_bus_index(bus_name)
+		AudioServer.set_bus_volume_linear(bus, loudness[bus_name] / 100.0)
+		AudioServer.set_bus_mute(bus, loudness[bus_name] == 0)
+	for action: StringName in [&"steer_left", &"steer_right"]:
+		InputMap.action_set_deadzone(action, dead_zone / 100.0)
+	Engine.max_fps = FRAME_LIMITS[frame_limit]
+	var mode := DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() != mode:
+		DisplayServer.window_set_vsync_mode(mode)
 
 
 static func apply_fullscreen() -> void:
@@ -162,16 +243,10 @@ static func save() -> void:
 	file.set_value("race", "traffic", traffic)
 	file.set_value("race", "night", night)
 	file.set_value("race", "opponents", opponents)
-	file.set_value("display", "driving_line", driving_line)
-	file.set_value("display", "graphics", graphics)
 	file.set_value("display", "savings", savings)
 	file.set_value("display", "camera_view", camera_view)
-	file.set_value("display", "fullscreen", fullscreen)
-	file.set_value("controls", "vibration", vibration)
-	file.set_value("controls", "manual_gears", manual_gears)
-	file.set_value("controls", "auto_gas", auto_gas)
-	file.set_value("sound", "volume", volume)
-	file.set_value("sound", "music", music)
+	for setting in SETTINGS:
+		file.set_value(SETTINGS[setting][0], setting, read(setting))
 	file.set_value("race", "track", track)
 	file.set_value("race", "car", car)
 	var error := file.save(SAVE_PATH)

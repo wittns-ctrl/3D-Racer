@@ -1,14 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/settings_screen.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/choice_button.gd" id="choice"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_power_mid.wav" id="engine"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 40.0
-content_margin_top = 28.0
+content_margin_top = 18.0
 content_margin_right = 40.0
-content_margin_bottom = 36.0
+content_margin_bottom = 24.0
 bg_color = Color(0.05, 0.06, 0.08, 0.92)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
@@ -45,7 +44,7 @@ theme_override_styles/panel = SubResource("panel")
 
 [node name="Rows" type="VBoxContainer" parent="Shade/Centre/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Shade/Centre/Panel/Rows"]
 layout_mode = 2
@@ -53,114 +52,44 @@ text = "Settings"
 label_settings = SubResource("title")
 horizontal_alignment = 1
 
-[node name="Volume" type="HBoxContainer" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(0, 54)
+[node name="Tabs" type="HBoxContainer" parent="Shade/Centre/Panel/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="Name" type="Label" parent="Shade/Centre/Panel/Rows/Volume"]
+[node name="Page" type="HBoxContainer" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(0, 358)
 layout_mode = 2
-custom_minimum_size = Vector2(96, 0)
-theme_override_font_sizes/font_size = 24
-text = "Volume"
+theme_override_constants/separation = 18
 
-[node name="Slider" type="HSlider" parent="Shade/Centre/Panel/Rows/Volume"]
-custom_minimum_size = Vector2(200, 0)
+[node name="Left" type="VBoxContainer" parent="Shade/Centre/Panel/Rows/Page"]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-step = 5.0
-value = 100.0
+theme_override_constants/separation = 8
 
-[node name="Percent" type="Label" parent="Shade/Centre/Panel/Rows/Volume"]
-custom_minimum_size = Vector2(66, 0)
+[node name="Right" type="VBoxContainer" parent="Shade/Centre/Panel/Rows/Page"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "100%"
-horizontal_alignment = 2
+theme_override_constants/separation = 8
 
-[node name="Music" type="HBoxContainer" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(0, 54)
+[node name="Help" type="Label" parent="Shade/Centre/Panel/Rows"]
+custom_minimum_size = Vector2(938, 28)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="Shade/Centre/Panel/Rows/Music"]
+[node name="Buttons" type="HBoxContainer" parent="Shade/Centre/Panel/Rows"]
 layout_mode = 2
-custom_minimum_size = Vector2(96, 0)
-theme_override_font_sizes/font_size = 24
-text = "Music"
+theme_override_constants/separation = 14
+alignment = 1
 
-[node name="Slider" type="HSlider" parent="Shade/Centre/Panel/Rows/Music"]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-step = 5.0
-value = 70.0
-
-[node name="Percent" type="Label" parent="Shade/Centre/Panel/Rows/Music"]
-custom_minimum_size = Vector2(66, 0)
+[node name="Defaults" type="Button" parent="Shade/Centre/Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(300, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "70%"
-horizontal_alignment = 2
+text = "Reset all"
 
-[node name="Fullscreen" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Fullscreen"
-choices = PackedStringArray("Off", "On")
-text = "Fullscreen"
-
-[node name="Graphics" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Graphics"
-choices = PackedStringArray("Low", "Medium", "High")
-text = "Graphics"
-
-[node name="DrivingLine" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Braking line"
-choices = PackedStringArray("Off", "Corners", "Full")
-text = "Braking line"
-
-[node name="Vibration" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Vibration"
-choices = PackedStringArray("Off", "On")
-text = "Vibration"
-
-[node name="Gears" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Gears"
-choices = PackedStringArray("Automatic", "Manual")
-text = "Gears"
-
-[node name="Gas" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-script = ExtResource("choice")
-label = "Gas"
-choices = PackedStringArray("Automatic", "Pedal")
-text = "Gas"
-
-[node name="Back" type="Button" parent="Shade/Centre/Panel/Rows"]
-custom_minimum_size = Vector2(380, 54)
+[node name="Back" type="Button" parent="Shade/Centre/Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(300, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Back"

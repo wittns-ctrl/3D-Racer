@@ -27,7 +27,7 @@ const END_ANGLE: float = deg_to_rad(400.0)
 ## From here on, the rev counter is red.
 const RED_ZONE: float = 0.88
 const SHIFT_LIGHTS: int = 10
-## The speed at the end of a dial goes up in steps of this, in km/h.
+## The speed at the end of a dial goes up in steps of this.
 const DIAL_STEP: float = 40.0
 
 var car: Car
@@ -50,9 +50,9 @@ func _process(delta: float) -> void:
 	if (get_viewport() as SubViewport).render_target_update_mode == SubViewport.UPDATE_DISABLED:
 		return
 	var smoothing := 1.0 - exp(-18.0 * delta)
-	_speed = lerpf(_speed, car.linear_velocity.length() * 3.6, smoothing)
+	_speed = lerpf(_speed, TextFormat.speed(car.linear_velocity.length() * 3.6), smoothing)
 	_revs = lerpf(_revs, clampf(car.powertrain.rpm / car.powertrain.redline_rpm, 0.0, 1.0), smoothing)
-	_dial_max = maxf(ceilf(car.top_speed * 1.1 / DIAL_STEP) * DIAL_STEP, 160.0)
+	_dial_max = maxf(ceilf(TextFormat.speed(car.top_speed) * 1.1 / DIAL_STEP) * DIAL_STEP, 160.0)
 	queue_redraw()
 
 
@@ -81,7 +81,7 @@ func _draw_centre() -> void:
 	_write(middle + Vector2(0.0, radius * 0.72), "x1000 rpm", radius * 0.13, GREY)
 	var left := Vector2((middle.x - radius) / 2.0, middle.y)
 	_write(left + Vector2(0.0, -radius * 0.1), str(roundi(_speed)), radius * 0.66, WHITE)
-	_write(left + Vector2(0.0, radius * 0.38), "km/h", radius * 0.2, GREY)
+	_write(left + Vector2(0.0, radius * 0.38), TextFormat.speed_unit(), radius * 0.2, GREY)
 	var right := Vector2(size.x - left.x, middle.y)
 	_draw_pedals(right, radius)
 
@@ -93,7 +93,7 @@ func _draw_twin() -> void:
 	_draw_dial(left, radius, _revs, roundi(car.powertrain.redline_rpm / 1000.0), 1, RED_ZONE)
 	_write(left + Vector2(0.0, radius * 0.62), "rpm", radius * 0.2, GREY)
 	_draw_dial(right, radius, _speed / _dial_max, roundi(_dial_max / DIAL_STEP), roundi(DIAL_STEP), 2.0)
-	_write(right + Vector2(0.0, radius * 0.62), "km/h", radius * 0.2, GREY)
+	_write(right + Vector2(0.0, radius * 0.62), TextFormat.speed_unit(), radius * 0.2, GREY)
 	var middle := size / 2.0
 	_write(middle + Vector2(0.0, -radius * 0.25), _get_gear(), radius * 0.85, _get_gear_color())
 	_write(middle + Vector2(0.0, radius * 0.48), str(roundi(_speed)), radius * 0.46, WHITE)
@@ -122,14 +122,14 @@ func _draw_bars() -> void:
 			_write(middle + Vector2(side * (size.x * 0.345 + bend), tall * (0.47 - at * 0.94)), str(number),
 					size.y * 0.095, GREY)
 	_write(middle + Vector2(0.0, -size.y * 0.16), str(roundi(_speed)), size.y * 0.38, WHITE)
-	_write(middle + Vector2(0.0, size.y * 0.08), "km/h", size.y * 0.1, GREY)
+	_write(middle + Vector2(0.0, size.y * 0.08), TextFormat.speed_unit(), size.y * 0.1, GREY)
 	_write(middle + Vector2(0.0, size.y * 0.3), _get_gear(), size.y * 0.28, _get_gear_color())
 
 
 func _draw_strip() -> void:
 	var middle := size / 2.0
 	_write(middle, str(roundi(_speed)), size.y * 0.85, WHITE)
-	_write(Vector2(size.x * 0.62, size.y * 0.6), "km/h", size.y * 0.3, GREY)
+	_write(Vector2(size.x * 0.62, size.y * 0.6), TextFormat.speed_unit(), size.y * 0.3, GREY)
 	_write(Vector2(size.x * 0.36, size.y * 0.5), _get_gear(), size.y * 0.7, _get_gear_color())
 	var bar := Rect2(size.x * 0.05, size.y * 0.38, size.x * 0.24, size.y * 0.24)
 	_draw_bar(bar, _revs, RED if _revs > RED_ZONE else accent)
@@ -149,7 +149,7 @@ func _draw_race() -> void:
 	_write(middle + Vector2(0.0, -0.04) * unit, _get_gear(), unit * 0.5, _get_gear_color())
 	var left := Vector2((middle.x - 0.17 * unit) / 2.0, unit * 0.5)
 	_write(left + Vector2(0.0, -0.1) * unit, str(roundi(_speed)), unit * 0.24, WHITE)
-	_write(left + Vector2(0.0, 0.09) * unit, "km/h", unit * 0.09, GREY)
+	_write(left + Vector2(0.0, 0.09) * unit, TextFormat.speed_unit(), unit * 0.09, GREY)
 	var right := Vector2(size.x - left.x, unit * 0.5)
 	_write(right + Vector2(0.0, -0.1) * unit, str(roundi(_revs * car.powertrain.redline_rpm / 10.0) * 10), unit * 0.17, WHITE)
 	_write(right + Vector2(0.0, 0.09) * unit, "rpm", unit * 0.09, GREY)

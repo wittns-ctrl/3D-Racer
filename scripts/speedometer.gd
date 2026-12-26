@@ -22,22 +22,31 @@ const NEEDLE_COLOR := Color(0.95, 0.2, 0.15)
 var compact: bool = false
 var car: Car
 
+## The last number on the dial and the steps, for this car and unit.
+var _dial_end: float = 160.0
+var _spacing: float = 20.0
+var _is_in_miles: bool = false
 var _shown_speed: float = 0.0
 
 
 ## Faster cars get a dial with bigger numbers.
 func show_car(new_car: Car) -> void:
 	car = new_car
-	var fastest := car.top_speed
+	_is_in_miles = GameSettings.miles
+	var fastest := TextFormat.speed(car.top_speed)
+	_dial_end = dial_max
+	_spacing = number_spacing
 	if fastest > dial_max:
-		number_spacing = 40.0
-		dial_max = ceilf(fastest / number_spacing) * number_spacing
+		_spacing = 40.0
+		_dial_end = ceilf(fastest / _spacing) * _spacing
 
 
 func _process(delta: float) -> void:
 	if car == null:
 		return
-	var speed := car.linear_velocity.length() * 3.6
+	if _is_in_miles != GameSettings.miles:
+		show_car(car)
+	var speed := TextFormat.speed(car.linear_velocity.length() * 3.6)
 	_shown_speed = lerpf(_shown_speed, speed, 1.0 - exp(-needle_smoothing * delta))
 	queue_redraw()
 
@@ -63,7 +72,7 @@ func _draw() -> void:
 		var box := Rect2(size - COMPACT_SIZE, COMPACT_SIZE)
 		draw_rect(box, FACE_COLOR)
 		_draw_centred(font, box.position + Vector2(48.0, 28.0), str(roundi(_shown_speed)), 40, Color.WHITE)
-		_draw_centred(font, box.position + Vector2(112.0, 40.0), "km/h", 14, MARK_COLOR)
+		_draw_centred(font, box.position + Vector2(112.0, 40.0), TextFormat.speed_unit(), 14, MARK_COLOR)
 		_draw_centred(font, box.position + Vector2(112.0, 18.0), _get_gear(), 22, _get_gear_color())
 		_draw_lamp(box.position + Vector2(-24.0, 28.0))
 		return
@@ -73,19 +82,19 @@ func _draw() -> void:
 	draw_arc(centre, radius - 6.0, START_ANGLE, _get_angle(_shown_speed), 64, NEEDLE_COLOR, 4.0, true)
 
 	var mark := 0.0
-	while mark <= dial_max:
+	while mark <= _dial_end:
 		var direction := Vector2.from_angle(_get_angle(mark))
 		draw_line(centre + direction * (radius - 16.0), centre + direction * (radius - 7.0),
 				MARK_COLOR, 2.0, true)
 		_draw_centred(font, centre + direction * (radius - 32.0), str(roundi(mark)), 14, MARK_COLOR)
-		mark += number_spacing
+		mark += _spacing
 
 	var needle := Vector2.from_angle(_get_angle(_shown_speed))
 	draw_line(centre - needle * 10.0, centre + needle * (radius - 46.0), NEEDLE_COLOR, 4.0, true)
 	draw_circle(centre, 7.0, NEEDLE_COLOR, true, -1.0, true)
 
 	_draw_centred(font, centre + Vector2(0.0, radius * 0.48), str(roundi(_shown_speed)), 40, Color.WHITE)
-	_draw_centred(font, centre + Vector2(0.0, radius * 0.76), "km/h", 14, MARK_COLOR)
+	_draw_centred(font, centre + Vector2(0.0, radius * 0.76), TextFormat.speed_unit(), 14, MARK_COLOR)
 	_draw_centred(font, centre + Vector2(0.0, -radius * 0.3), _get_gear(), 26, _get_gear_color())
 	_draw_lamp(centre + Vector2(radius * 0.36, -radius * 0.3))
 
@@ -101,7 +110,7 @@ func _draw_lamp(middle: Vector2) -> void:
 
 
 func _get_angle(speed: float) -> float:
-	return lerpf(START_ANGLE, END_ANGLE, clampf(speed / dial_max, 0.0, 1.0))
+	return lerpf(START_ANGLE, END_ANGLE, clampf(speed / _dial_end, 0.0, 1.0))
 
 
 func _draw_centred(font: Font, middle: Vector2, text: String, font_size: int, color: Color) -> void:

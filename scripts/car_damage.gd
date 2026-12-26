@@ -126,7 +126,10 @@ func _physics_process(delta: float) -> void:
 	var was_moved := car.global_position.distance_to(_last_position) > expected_move + 0.3
 	_last_velocity = velocity
 	_last_position = car.global_position
-	if _row < 0 or car.freeze or was_moved or car.get_contact_count() == 0:
+	if not GameSettings.damage and not _dents.is_empty():
+		# It was switched off in the pause menu.
+		restart()
+	if not GameSettings.damage or _row < 0 or car.freeze or was_moved or car.get_contact_count() == 0:
 		return
 	var state := PhysicsServer3D.body_get_direct_state(car.get_rid())
 	var to_car := car.global_transform.affine_inverse()

@@ -167,6 +167,11 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   kerb). Those have empty slots in the Inspector: the owner has no sounds for them yet.
 - Audio buses (`default_bus_layout.tres`): Engine, Effects and Rivals -> World -> Master, and
   Music -> Master. A limiter on Master stops clipping. The settings change Master and Music.
+- Settings: `GameSettings.SETTINGS` lists every one with its range, and `PAGES` in `settings_screen.gd` shows
+  them on four pages. A new one needs both, and a variable in `GameSettings`. `apply()` changes sound,
+  screen and stick; everything else reads the settings itself. ABS, traction and stability control
+  are only for the player's car (`Car._follow_settings`), never for the rivals. Write speeds with
+  `TextFormat.speed()` and `speed_unit()`, because players can choose mph.
 - `MenuSounds` is an autoload that gives every button a sound.
 - `Progress` counts stars: medals (from the saved best laps and `TrackList.medal_times`),
   first wins and the championship. `CarList.stars_needed` says how many unlock each car (fewer in the
@@ -318,8 +323,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   keep those. After a release, also update the links, sizes and version in `index.html`: they are the
   fallback. New cars and tracks go in `data.js`.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
-  `TouchControls` (in the Hud) presses the ordinary actions; the gas is automatic unless the
-  setting Gas is Pedal. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
+  `TouchControls` (in the Hud) presses the ordinary actions; Auto accelerate starts switched
+  on there. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
   one mesh (so the home road is in pieces), and no `blend_mul`.
 - Day and night: `GameSettings.night` (race page; the championship is always by day).
   `DayAndNight` (in `daylight.tscn`) changes sky, sun (it becomes the moon) and fog, sets the
