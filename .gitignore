@@ -22,3 +22,6 @@ export_credentials.cfg
 /resources/cars/far/kia_k4.res
 /resources/cars/far/ferrari_296.res
 /resources/cars/far/mustang_gt3.res
+
+# Which Vercel project the website belongs to (only for this computer)
+.vercel
