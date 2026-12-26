@@ -329,7 +329,9 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   Edge and other Chromium browsers can show. Firefox and Safari show frosted glass.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
   `TouchControls` (in the Hud) presses the ordinary actions; Auto accelerate starts switched
-  on there. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
+  on there. `GameSettings.phone_steering` (only shown on phones): arrows, tilt, wheel or tap. Tilt needs
+  the two `input_devices/sensors` settings in `project.godot`. To the right is a positive x of the gravity.
+  Test it on a computer with `Input.set_gravity()`. Phones use the Mobile renderer: no SSAO or SSR, at most 8 spot lights on
   one mesh (so the home road is in pieces), and no `blend_mul`.
 - Day and night: `GameSettings.night` (race page; the championship is always by day).
   `DayAndNight` (in `daylight.tscn`) changes sky, sun (it becomes the moon) and fog, sets the

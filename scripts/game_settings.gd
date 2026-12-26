@@ -3,6 +3,8 @@ class_name GameSettings
 ## Use it from anywhere, for example GameSettings.laps.
 
 enum Difficulty { EASY, NORMAL, HARD }
+## The ways to steer on a phone. See touch_controls.gd.
+enum PhoneSteering { ARROWS, TILT, WHEEL, TAP }
 
 const SAVE_PATH: String = "user://settings.cfg"
 const MENU_SCENE: String = "res://scenes/main_menu.tscn"
@@ -57,7 +59,7 @@ const SETTINGS: Dictionary[StringName, Array] = {
 	&"driving_line": ["display", 0, 2], &"abs_brakes": ["driving", 0, 1],
 	&"traction_control": ["driving", 0, 1], &"stability_control": ["driving", 0, 1],
 	&"damage": ["driving", 0, 1],
-	&"steering_speed": ["controls", 50, 150], &"dead_zone": ["controls", 0, 40],
+	&"phone_steering": ["controls", 0, 3], &"steering_speed": ["controls", 50, 150], &"dead_zone": ["controls", 0, 40],
 	&"vibration": ["controls", 0, 1],
 	&"graphics": ["display", 0, 2], &"fullscreen": ["display", 0, 1],
 	&"frame_limit": ["display", 0, 3], &"vsync": ["display", 0, 1],
@@ -84,6 +86,7 @@ static var traction_control: bool = true
 static var stability_control: bool = true
 ## Crashes leave dents and scratches. They are only for looks.
 static var damage: bool = true
+static var phone_steering: PhoneSteering = PhoneSteering.ARROWS
 ## How quickly the wheels follow the keys or the stick, in percent.
 static var steering_speed: int = 100
 ## The part of the stick's way that does nothing, in percent.

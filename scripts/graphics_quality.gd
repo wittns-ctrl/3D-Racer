@@ -151,6 +151,8 @@ func _save_time(steps: int) -> void:
 		_set_cars(26.0, true)
 		_set_shadows(1024, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, false)
 		_sun.directional_shadow_max_distance = 45.0
+		# The sharp zone reaches past the player's car, or its shadow breaks just behind it.
+		_sun.directional_shadow_split_1 = 0.22
 		get_viewport().mesh_lod_threshold = 5.0
 	if steps >= 3:
 		_set_grass(0.0, 1.0)
@@ -211,6 +213,7 @@ func _set_shadows(size: int, filter: RenderingServer.ShadowQuality, detailed: bo
 	_sun.light_angular_distance = 0.5 if detailed else 0.0
 	_sun.shadow_blur = 1.0 if detailed else 1.6
 	_sun.directional_shadow_max_distance = 120.0 if detailed else 80.0
+	_sun.directional_shadow_split_1 = 0.1
 
 
 func _set_grass(amount: float, view_distance: float) -> void:

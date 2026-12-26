@@ -18,6 +18,7 @@ const SAMPLE_BUSES: Dictionary[StringName, StringName] = {
 ## These have no use on a phone, which is always fullscreen and has no gears or gamepad.
 const NOT_ON_PHONES: Array[StringName] = [
 	&"manual_gears", &"dead_zone", &"vibration", &"fullscreen", &"vsync"]
+const ONLY_ON_PHONES: Array[StringName] = [&"phone_steering"]
 
 ## The settings on each page. A list of words is a button with choices. Numbers are a slider: the
 ## lowest and highest value, the step and how it is written. The last text explains it.
@@ -32,6 +33,7 @@ const PAGES: Dictionary[String, Array] = {
 		[&"stability_control", "Stability control", ON_OFF, "Holds the car steady in corners and helps it out of a spin. Off is harder."],
 	],
 	"Controls": [
+		[&"phone_steering", "Steer with", ["Arrows", "Tilt", "Wheel", "Tap"], "Two arrows, tilting the phone, a steering wheel, or tapping the left or right half of the screen."],
 		[&"steering_speed", "Steering speed", [50, 150, 10, "%d%%"], "How quickly the wheels turn when you steer."],
 		[&"dead_zone", "Stick dead zone", [0, 40, 5, "%d%%"], "Raise this if the car steers by itself with a worn gamepad."],
 		[&"vibration", "Vibration", ON_OFF, "The gamepad shakes in crashes, in slides and on grass."],
@@ -126,7 +128,7 @@ func _show_page(page: String) -> void:
 	_rows.clear()
 	_help.text = ""
 	var settings := PAGES[page].filter(func(setting: Array) -> bool:
-		return not (Phone.is_on and setting[0] in NOT_ON_PHONES))
+		return not setting[0] in (NOT_ON_PHONES if Phone.is_on else ONLY_ON_PHONES))
 	for i in settings.size():
 		var is_left := i < ceili(settings.size() / 2.0)
 		_add_row(settings[i], _columns[0 if is_left else 1])

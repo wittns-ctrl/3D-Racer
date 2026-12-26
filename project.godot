@@ -160,6 +160,11 @@ pause={
 ]
 }
 
+[input_devices]
+
+sensors/enable_accelerometer=true
+sensors/enable_gravity=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
