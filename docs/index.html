@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=1.0.3">
+<link rel="stylesheet" href="style.css?v=1.0.3b">
 </head>
 <body>
 <header class="top glass" id="top">
@@ -127,14 +127,17 @@
 		</article>
 		<article class="glass" id="linux">
 			<h3>Linux</h3>
-			<a class="button" data-file="linux.zip" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.3/asphalt_redline_1.0.3_linux.zip">Download for Linux</a>
-			<p class="size"><span data-size="linux.zip">294 MB</span>, zip file</p>
+			<a class="button" data-file="ubuntu.deb" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.3/asphalt_redline_1.0.3_ubuntu.deb">Download for Ubuntu</a>
+			<p class="size"><span data-size="ubuntu.deb">262 MB</span>, deb file, also for Debian and Linux Mint</p>
 			<ol>
-				<li>Unzip everything into one folder.</li>
-				<li>Start <b>asphalt_redline.x86_64</b>.</li>
-				<li>If it doesn't open, right-click it, choose <b>Properties</b>, then <b>Permissions</b>, and allow it to run.</li>
+				<li>Open a terminal in the folder with the file.</li>
+				<li>Type <kbd>sudo apt install ./asphalt_redline*.deb</kbd></li>
+				<li>Start <b>Asphalt Redline</b> from your apps.</li>
 			</ol>
-			<p class="needs">Made on Fedora. Needs a 64-bit computer and graphics with Vulkan.</p>
+			<a class="button quiet" data-file="linux.zip" href="https://github.com/wittns-ctrl/3D-Racer/releases/download/v1.0.3/asphalt_redline_1.0.3_linux.zip">Download for other Linux</a>
+			<p class="size"><span data-size="linux.zip">293 MB</span>, zip file</p>
+			<p>Unzip everything into one folder and start <b>asphalt_redline.x86_64</b>. If it doesn't open, right-click it, choose <b>Properties</b>, then <b>Permissions</b>, and allow it to run.</p>
+			<p class="needs">Needs a 64-bit computer and graphics with Vulkan.</p>
 		</article>
 		<article class="glass" id="android">
 			<h3>Android</h3>
@@ -200,7 +203,7 @@
 	</ul>
 </footer>
 <script src="data.js?v=1.0.3"></script>
-<script src="site.js?v=1.0.3"></script>
+<script src="site.js?v=1.0.3b"></script>
 <script src="glass.js?v=1.0.3"></script>
 </body>
 </html>

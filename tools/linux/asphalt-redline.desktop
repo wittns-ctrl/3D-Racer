@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Asphalt Redline
+GenericName=Racing Game
+Comment=Race cars by day and by night
+Exec=/usr/games/asphalt-redline
+Icon=asphalt-redline
+Terminal=false
+Categories=Game;SportsGame;Simulation;
+Keywords=racing;cars;driving;drift;
+StartupWMClass=Asphalt Redline
+PrefersNonDefaultGPU=true

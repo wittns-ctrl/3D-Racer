@@ -43,5 +43,9 @@ for name in "${@:-Linux Windows}"; do for system in $name; do
 		rm -f "$zip"
 		(cd "$folder" && zip -q -r "$zip" .)
 		echo "Ready: $zip"
+		if [ "$system" = Linux ]; then
+			# The same game, as a package for Ubuntu.
+			tools/build_deb.sh
+		fi
 	fi
 done; done

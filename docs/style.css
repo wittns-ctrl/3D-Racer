@@ -117,6 +117,8 @@ dd { margin: 4px 0 0; color: var(--soft); }
 .files h3 { font-size: 34px; }
 .files .button { text-align: center; }
 .size { margin: 10px 0 16px; font-size: 15px; text-align: center; }
+.files kbd { line-height: 1.5; overflow-wrap: anywhere; }
+.files ol + .button { margin-top: 12px; }
 .slow { margin: 28px 0 0; }
 ol { margin: 0 0 16px; padding-left: 22px; }
 li + li { margin-top: 8px; }

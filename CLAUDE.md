@@ -298,6 +298,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   shared: Ferrari 296, Mustang GT3, Kia, Monaco, Nürburgring, Suzuka, Silverstone, Spa and Motor
   City. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
   files got in. Add new files that may not be shared to both, in every preset.
+- The Ubuntu package (.deb) is made by `tools/build_deb.sh` from the finished Linux version (`build_release.sh`
+  runs it). Its menu entry is in `tools/linux/`. Test it in a real Ubuntu: `podman run ubuntu:24.04`.
 - The Android version is signed with the key in `~/.local/share/godot/keystores/` (not in Git, and
   never to be shared or lost: updates need the same key). For each new Android version, raise
   `version/code` in `export_presets.cfg`. Google's emulator can't show Vulkan pictures on the
@@ -319,7 +321,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `credits_screen.gd` shows the authors in the game. Keep it the same as `CREDITS.md`.
 - The website only shows what the public version has: take its pictures from that version. Its files must
   stay out of LFS (end of `.gitattributes`), or the pictures don't show. The download buttons find the
-  newest GitHub release by the end of the file names (`_windows.zip`, `_linux.zip`, `_android.apk`), so
+  newest GitHub release by the end of the file names (`_windows.zip`, `_linux.zip`, `_ubuntu.deb`, `_android.apk`), so
   keep those. After a release, also update the links, sizes and version in `index.html`: they are the
   fallback. New cars and tracks go in `data.js`, and so do the changing pictures at the top (`HERO`). Every
   change of a `.css` or `.js` file needs a new number behind `?v=` in `index.html`, or visitors see old copies.

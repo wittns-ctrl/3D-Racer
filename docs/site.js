@@ -112,7 +112,8 @@
 		: /Linux|X11/i.test(system) && !/CrOS/i.test(system) ? "Linux" : "";
 	const setMain = () => {
 		if (mine) {
-			byId("main-download").href = document.querySelector(`#${mine.toLowerCase()} .button`).href;
+			// There are two files for Linux, so its button leads to both.
+			byId("main-download").href = mine === "Linux" ? "#linux" : document.querySelector(`#${mine.toLowerCase()} .button`).href;
 			byId("main-download").textContent = `Download for ${mine}`;
 		}
 	};
@@ -122,6 +123,7 @@
 	fetch(RELEASE).then((answer) => (answer.ok ? answer.json() : Promise.reject(answer.status))).then((release) => {
 		const files = [...document.querySelectorAll("[data-file]")].map((button) =>
 			[button, release.assets.find((asset) => asset.name.endsWith(`_${button.dataset.file}`))]);
+		// Never show the number of a version that some of the buttons don't lead to.
 		if (files.some(([, asset]) => !asset)) return;
 		for (const [button, asset] of files) {
 			button.href = asset.browser_download_url;
