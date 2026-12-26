@@ -115,6 +115,8 @@ owners. This project is not connected to or approved by any of them.
   ground filled, and Motor City's streets flattened, its lost pictures replaced and its side
   streets closed. Snow Pass and Highway Loop are whole new laps, built from the road, snow, rock,
   trees, mountain, grass and signs of a short piece of road.
+- **Changes made to all tracks**: new barriers and water, and small things beside the road (cones,
+  signs, bushes) left out.
 - **Monaco Coast** (`assets/tracks/monaco/`): "Asphalt 8 - Monaco/Azure Coast"
   (https://sketchfab.com/3d-models/asphalt-8-monacoazure-coast-234669ebbee74b2c8d5f5e5e5c47b796)
   by amogusstrikesback2, licensed under CC-BY-4.0 according to its page. The name
@@ -220,7 +222,7 @@ The Asphalt Redline logo (`assets/logo/`) was provided by the project owner.
 
 ## Made for this project
 
-The road, curbs, barriers, grass, cones, ramps, light crash, scraping and menu sounds,
+The road, curbs, barriers, water, grass, cones, ramps, light crash, scraping and menu sounds,
 shaders and scripts were made for
 this project and use no other downloaded assets. So were the people (`assets/people/`), and
 the trees, houses, stands and boards of the home circuit (`assets/scenery/`). The names on

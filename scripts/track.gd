@@ -32,7 +32,6 @@ extends Path3D
 @export_group("Barriers")
 ## Gap between the edge of the road and the barrier.
 @export_range(1.0, 20.0, 0.5, "suffix:m") var barrier_gap: float = 4.0
-@export var barrier_material: Material
 
 @export_group("Street lamps")
 ## Distance between lamps. They stand on both sides in turn. 0 = no lamps.
@@ -50,16 +49,10 @@ extends Path3D
 
 ## get_along remembers this many places.
 const MOST_ANSWERS: int = 64
-const POST_SPACING: int = 2
 const GRASS_CHUNK: int = 12
 ## Slices of road in one piece.
 const ROAD_CHUNK: int = 16
 const GRASS_CELL: float = 0.5
-## Cross-section of a metal guard rail: (towards the road, height).
-const RAIL_PROFILE: Array[Vector2] = [
-	Vector2(0.00, 0.42), Vector2(0.08, 0.47), Vector2(0.08, 0.53), Vector2(0.01, 0.58),
-	Vector2(0.08, 0.63), Vector2(0.08, 0.69), Vector2(0.00, 0.74),
-]
 
 var _points: PackedVector3Array
 var _rights: PackedVector3Array
@@ -147,8 +140,16 @@ func get_bend(along: float) -> float:
 ## The best way round, for opponents to follow. Worked out once, when first used.
 func get_racing_line() -> RacingLine:
 	if _racing_line == null:
-		_racing_line = RacingLine.new(_points, _rights, _slice_length, road_width / 2.0 - 1.4)
+		_racing_line = RacingLine.new(_points, _rights, _slice_length, _get_line_room(-1.0), _get_line_room(1.0))
 	return _racing_line
+
+
+## How far from the middle of the road the racing line may go to this side, at each slice.
+func _get_line_room(_side: float) -> PackedFloat32Array:
+	var room := PackedFloat32Array()
+	room.resize(_points.size())
+	room.fill(road_width / 2.0 - 1.4)
+	return room
 
 
 ## True if this wheel is on the asphalt or the curbs.
@@ -335,58 +336,12 @@ func _build_curbs() -> void:
 
 
 func _build_barriers() -> void:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var posts: Array[Transform3D] = []
-	var body := StaticBody3D.new()
-	body.name = "BarrierCollision"
-	var bounce := PhysicsMaterial.new()
-	bounce.friction = 0.2
-	body.physics_material_override = bounce
 	var distance := road_width / 2.0 + barrier_gap
-
 	for side: float in [-1.0, 1.0]:
+		var line := PackedVector3Array()
 		for i in _points.size():
-			for p in RAIL_PROFILE.size() - 1:
-				var low := Vector2(side * (distance - RAIL_PROFILE[p].x), RAIL_PROFILE[p].y)
-				var high := Vector2(side * (distance - RAIL_PROFILE[p + 1].x), RAIL_PROFILE[p + 1].y)
-				if side < 0.0:
-					_add_quad(tool, i, low, high, low, high)
-				else:
-					_add_quad(tool, i, high, low, high, low)
-
-			var here := _beside(i, side * distance, 0.0)
-			var next := _beside(i + 1, side * distance, 0.0)
-			var facing := Basis.looking_at(next - here, Vector3.UP)
-			if i % POST_SPACING == 0:
-				posts.append(Transform3D(facing, _beside(i, side * (distance + 0.08), 0.35)))
-
-			# A thick, simple box is more reliable to hit than the thin rail.
-			var box := BoxShape3D.new()
-			box.size = Vector3(1.0, 1.2, here.distance_to(next) + 0.1)
-			var collision := CollisionShape3D.new()
-			collision.shape = box
-			var middle := (here + next) / 2.0 + _rights[i] * side * 0.42 + Vector3.UP * 0.6
-			collision.transform = Transform3D(facing, middle)
-			body.add_child(collision)
-
-	tool.generate_normals()
-	_add_mesh("Rails", tool.commit(), barrier_material)
-	_generated.add_child(body)
-
-	var post_mesh := BoxMesh.new()
-	post_mesh.size = Vector3(0.1, 0.8, 0.12)
-	post_mesh.material = barrier_material
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = post_mesh
-	multimesh.instance_count = posts.size()
-	for i in posts.size():
-		multimesh.set_instance_transform(i, posts[i])
-	var instance := MultiMeshInstance3D.new()
-	instance.name = "Posts"
-	instance.multimesh = multimesh
-	_generated.add_child(instance)
+			line.append(_beside(i, side * distance, 0.0))
+		_generated.add_child(TrackBarrier.make(line, side > 0.0))
 
 
 ## Lamps behind the barriers, leaning over the road.

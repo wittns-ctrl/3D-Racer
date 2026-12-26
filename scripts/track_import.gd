@@ -19,7 +19,14 @@ const BARRIERS: Array[String] = [
 ]
 
 
+## The things in the way of the barriers, which are left out. See BarrierPlan.
+const PLANS: String = "res://resources/tracks/barriers/%s.tres"
+## A thing may be this much bigger than in the plan, in metres.
+const ROUNDING: float = 0.02
+
+
 func _post_import(scene: Node) -> Object:
+	_clear_the_way(scene)
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		var is_road := part.name.begins_with("Road")
 		var is_ground := part.name.begins_with("Ground")
@@ -30,6 +37,57 @@ func _post_import(scene: Node) -> Object:
 		if is_road or is_ground or part.name.begins_with("Decal"):
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return scene
+
+
+func _clear_the_way(scene: Node) -> void:
+	var path := PLANS % get_source_file().get_file().get_basename()
+	if not ResourceLoader.exists(path):
+		return
+	var plan := load(path) as BarrierPlan
+	var boxes: Dictionary[String, Array] = {}
+	for i in plan.taken_materials.size():
+		var low := plan.taken_places[i * 2]
+		var box := AABB(low, plan.taken_places[i * 2 + 1] - low).grow(ROUNDING)
+		boxes.get_or_add(plan.taken_materials[i], []).append(box)
+	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+		if part.name.begins_with("Solid") or part.name.begins_with("Decor"):
+			_leave_out(part, boxes)
+
+
+## Makes the model of a part again, without the triangles that are inside these boxes.
+func _leave_out(part: MeshInstance3D, boxes: Dictionary[String, Array]) -> void:
+	var better := ImporterMesh.new()
+	var is_changed := false
+	for surface in part.mesh.get_surface_count():
+		var arrays := part.mesh.surface_get_arrays(surface)
+		var material := part.mesh.surface_get_material(surface)
+		var its_name := material.resource_name if material != null else ""
+		if boxes.has(its_name) and arrays[Mesh.ARRAY_INDEX] != null:
+			var kept := _keep_outside(arrays, boxes[its_name], part.transform)
+			is_changed = is_changed or kept.size() < (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+			if kept.is_empty():
+				continue
+			arrays[Mesh.ARRAY_INDEX] = kept
+		better.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, material, its_name)
+	if is_changed:
+		# The simpler shapes for far away have to be made again too.
+		better.generate_lods(60.0, 25.0, [])
+		part.mesh = better.get_mesh()
+
+
+func _keep_outside(arrays: Array, boxes: Array, place: Transform3D) -> PackedInt32Array:
+	var spots: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var kept := PackedInt32Array()
+	for i in range(0, corners.size(), 3):
+		var a := place * spots[corners[i]]
+		var b := place * spots[corners[i + 1]]
+		var c := place * spots[corners[i + 2]]
+		var is_inside := func(box: AABB) -> bool:
+			return box.has_point(a) and box.has_point(b) and box.has_point(c)
+		if not boxes.any(is_inside):
+			kept.append_array([corners[i], corners[i + 1], corners[i + 2]])
+	return kept
 
 
 func _make_solid(scene: Node, part: MeshInstance3D, is_road: bool) -> void:

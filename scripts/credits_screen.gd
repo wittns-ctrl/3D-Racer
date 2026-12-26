@@ -80,7 +80,8 @@ const LICENSES: Dictionary[String, String] = {
 }
 const CHANGES: String = "Changes made: scaled to real size, wheels and brakes separated so they \
 can turn, models made simpler, pictures made smaller, and new paint, glass and road materials. \
-The tracks were sorted into parts, with holes filled. Snow Pass and Highway Loop are new laps \
+The tracks were sorted into parts, with holes filled, new barriers and water, \
+and small things beside the road left out. Snow Pass and Highway Loop are new laps \
 built from pieces of those models. Changed CC BY-NC-SA models keep that same license."
 const SOUNDS: Array[String] = [
 	"\"Car Acceleration Inside Car\", \"Car Engine Revving\" and \"Nissan Maxima Burnout\" by freesound_community",

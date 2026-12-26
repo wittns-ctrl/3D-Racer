@@ -28,6 +28,9 @@ const LAND_COLOR := Color(0.42, 0.5, 0.27)
 const BETTER: Dictionary[String, String] = {
 	"SNOW_LAND": "res://materials/track/snow_land.tres",
 	"SNOW_BANK": "res://materials/track/snow_bank.tres",
+	"mon_sidehills_tga.004_26": "res://materials/scenery/sea.tres",
+	"WATER": "res://materials/scenery/harbour.tres",
+	"092": "res://materials/scenery/pond.tres",
 	"trees_home_linden": "res://materials/scenery/linden_far.tres",
 	"trees_home_birch": "res://materials/scenery/birch_far.tres",
 	"trees_home_spruce": "res://materials/scenery/spruce_far.tres",

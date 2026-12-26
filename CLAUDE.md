@@ -48,7 +48,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   dark backgrounds
 - `materials/car/`: car paint, glass, metal and so on. The model uses these files
   through its import settings, so edit them here
-- `materials/track/`: road, curbs, barriers and grass
+- `materials/track/`: road, curbs, barriers (`barrier_paint`) and grass
 - `shaders/`: road (`road` for the home circuit, `track_road` for the others, both with
   `asphalt.gdshaderinc`), tyre rubber, car paint, car lamps, curbs, grass, sky and test grid
 - `tools/`: Blender scripts that make models
@@ -182,6 +182,18 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   gone, so change the built model with `python3 -I tools/build_tracks.py motor_city_again x`. That runs
   only `clear_city`, which takes everything off the street and builds the red and white barriers. The model
   from before that is in `build/backup/` (not in Git either).
+- Every track has one red and white barrier on each side, with nothing in front of it (the owner's
+  wish). `TrackBarrier` builds it when a track loads, from a line of points: the home circuit makes its
+  own (`barrier_gap`), Motor City has it in its model, and the other tracks have a `BarrierPlan` in
+  `resources/tracks/barriers/`. `python3 -I tools/build_barriers.py spa` (or other names) makes those: it
+  finds the last place where a car can stand (15 m at most), and lists the small things in the way, which
+  `track_import.gd` leaves out. Run it after changing a route or a model, then import the track again
+  (delete its `.md5`) and run `tools/place_people.gd`. The gravel of Spa has real holes in
+  it: the barrier has to stay in front of them.
+- Water: `water.gdshader`, with `sea`, `harbour` and `pond` in `materials/scenery/`, put on by
+  `Scenery.BETTER`. Its waves only bend the light. `tools/draw_water.py` draws them, and the barriers' paint.
+  Motor City's harbour is flat and just above its ground plane (`CITY_WATER`, `motor_city_water` in `build_tracks.py`).
+- `ModelTrack._get_line_room` keeps the racing line away from barriers that are close to the road.
 - Materials whose names start with `PAVE_` drive like a road but keep their own look
   (`ModelTrack.PAVEMENTS`). `Scenery.BETTER` swaps in the game's own materials by name, like the
   snow (`snow_ground.gdshader`: rock where the land is steep).

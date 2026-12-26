@@ -4,12 +4,14 @@
 [ext_resource type="PackedScene" path="res://assets/tracks/snow_pass/snow_pass.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/snow_pass.tres" id="route"]
 [ext_resource type="Resource" path="res://resources/tracks/people/snow_pass.res" id="people"]
+[ext_resource type="Resource" path="res://resources/tracks/barriers/snow_pass.tres" id="barriers"]
 
 [node name="SnowPass" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
 night_lamp_strength = 0.6
 people = ExtResource("people")
+barriers = ExtResource("barriers")
 wetness = 0.1
 cracks = 0.35
 road_width = 10.0

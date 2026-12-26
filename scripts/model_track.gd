@@ -24,6 +24,8 @@ const STONES: Dictionary[String, Texture2D] = {
 
 ## Where people stand and sit. Made by tools/place_people.gd.
 @export var people: CrowdPlan
+## Where the barriers stand. Made by tools/build_barriers.py. Motor City has them in its model.
+@export var barriers: BarrierPlan
 
 @export_group("Road surface")
 ## 0 = dry, 1 = flooded. Tyres grip less in puddles.
@@ -47,6 +49,8 @@ const LAMP_ROOM: float = 0.7
 const ROOF_HEIGHT: float = 12.0
 ## A barrier this close to the road gets the lamps behind it.
 const WALL_SEARCH: float = 12.0
+## The middle of a rival's car stays this far away from a barrier.
+const CAR_ROOM: float = 1.5
 
 var _blades: TrackGrass
 
@@ -57,6 +61,9 @@ func build() -> void:
 	if not Engine.is_editor_hint():
 		Scenery.improve(self)
 		_improve_road()
+		if barriers != null:
+			add_child(TrackBarrier.make(barriers.left, false))
+			add_child(TrackBarrier.make(barriers.right, true))
 		_blades = TrackGrass.new(self)
 		add_child(_blades)
 		if people != null:
@@ -97,6 +104,24 @@ func _add_rubber() -> void:
 
 
 ## Lamps on both sides in turns, and three times as many on the ceiling in tunnels.
+## Stays clear of barriers that are close to the road.
+func _get_line_room(side: float) -> PackedFloat32Array:
+	var room := super(side)
+	if barriers == null:
+		return room
+	var line := barriers.left if side < 0.0 else barriers.right
+	var count := _points.size()
+	for i in count:
+		var nearest := roundi(i * line.size() / float(count))
+		for n in range(nearest - 6, nearest + 7):
+			var away := line[posmod(n, line.size())] - _points[i]
+			away.y = 0.0
+			var aside := away.dot(_rights[i]) * side
+			if aside > 0.0 and away.length_squared() - aside * aside < 9.0:
+				room[i] = minf(room[i], maxf(aside - CAR_ROOM, 0.3))
+	return room
+
+
 func _add_night_lamps() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -138,7 +163,8 @@ func _add_night_lamps() -> void:
 	add_child(StreetLamps.make(ceilings, 0.0))
 
 
-## The first free place beside the road, or INF if there is none. Behind the barrier is best.
+## The first free place beside the road, or INF if there is none. Behind the barrier is best,
+## and on top of it is next.
 ## Without a barrier the lamp stands well away from the road.
 func _find_lamp_place(along: float, side: float) -> Vector3:
 	var edge := 2.0
@@ -157,7 +183,7 @@ func _find_lamp_place(along: float, side: float) -> Vector3:
 	var distance := INF
 	if not wall.is_empty():
 		distance = start.distance_to(wall.position) - edge
-		rooms = [distance + LAMP_ROOM, distance + LAMP_ROOM * 2.0, distance - 0.4]
+		rooms = [distance + LAMP_ROOM, distance + LAMP_ROOM * 2.0, distance + TrackBarrier.THICKNESS / 2.0]
 	for room in rooms:
 		var spot := get_spot(along, side * (edge + room))
 		var hit := _cast(spot + Vector3.UP * 2.5, spot + Vector3.DOWN * 2.5)

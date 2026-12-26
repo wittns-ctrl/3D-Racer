@@ -635,7 +635,7 @@ def build_motor_city(folder):
     walls = []
     for key, (t, n, uv) in parts.items():
         if key == "water":
-            m.add("Ground", "WATER", t + [0, 0, -0.6], uv)
+            m.add("Ground", "WATER", np.concatenate([t[..., :2], np.full_like(t[..., :1], CITY_WATER)], -1), uv)
             continue
         if key == 70:
             continue
@@ -698,6 +698,8 @@ def build_motor_city(folder):
 
 
 CITY_START = 150.0
+# The height of the water in the harbour. The big ground plane is at -0.9.
+CITY_WATER = -0.6
 
 
 def dots(tris, gap):
@@ -933,6 +935,22 @@ def barrier_picture():
     a *= (1.0 - 0.45 * np.clip((np.arange(128) - 70) / 58.0, 0, 1) ** 1.5)[:, None, None]
     a[:, x % 128 < 2] *= 0.45
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def flat_water(m):
+    """Brings the harbour up to just above the big ground plane, which would hide it."""
+    number = m.numbers["WATER"]
+    for pieces in m.cells.values():
+        for piece in pieces:
+            if piece[0] == number:
+                piece[1][..., 2] = CITY_WATER
+
+
+def build_motor_city_water(_folder):
+    """Only flat_water, on the finished model."""
+    m = read_model("motor_city")
+    flat_water(m)
+    m.save()
 
 
 def build_motor_city_again(_folder):
@@ -1264,4 +1282,4 @@ def highway_bridge(m, spot, right, road):
 
 if __name__ == "__main__":
     {"motegi": build_motegi, "motor_city": build_motor_city, "snow_pass": build_snow_pass, "highway": build_highway,
-     "motor_city_again": build_motor_city_again}[sys.argv[1]](sys.argv[2])
+     "motor_city_again": build_motor_city_again, "motor_city_water": build_motor_city_water}[sys.argv[1]](sys.argv[2])

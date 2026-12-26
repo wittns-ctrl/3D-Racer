@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" path="res://assets/tracks/motegi/motegi.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/motegi.tres" id="route"]
 [ext_resource type="Resource" path="res://resources/tracks/people/motegi.res" id="people"]
+[ext_resource type="Resource" path="res://resources/tracks/barriers/motegi.tres" id="barriers"]
 
 [node name="Motegi" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
 people = ExtResource("people")
+barriers = ExtResource("barriers")
 wetness = 0.15
 cracks = 0.5
 road_width = 12.0

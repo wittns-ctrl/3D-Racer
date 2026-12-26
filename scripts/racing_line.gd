@@ -19,7 +19,7 @@ var slice_length: float
 
 
 func _init(points: PackedVector3Array, rights: PackedVector3Array,
-		length: float, widest: float) -> void:
+		length: float, room_left: PackedFloat32Array, room_right: PackedFloat32Array) -> void:
 	slice_length = length
 	var count := points.size()
 	offsets.resize(count)
@@ -34,7 +34,7 @@ func _init(points: PackedVector3Array, rights: PackedVector3Array,
 				var far := line[i - 2 * gap] + line[(i + 2 * gap) % count]
 				var smooth := (near * 4.0 - far) / 6.0
 				var move := (smooth - line[i]).dot(rights[i]) * 0.6
-				offsets[i] = clampf(offsets[i] + move, -widest, widest)
+				offsets[i] = clampf(offsets[i] + move, -room_left[i], room_right[i])
 				line[i] = points[i] + rights[i] * offsets[i]
 	for i in count:
 		var before := line[i] - line[i - 3]

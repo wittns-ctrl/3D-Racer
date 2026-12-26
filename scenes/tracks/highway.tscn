@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" path="res://assets/tracks/highway/highway.gltf" id="model"]
 [ext_resource type="Curve3D" path="res://resources/tracks/highway.tres" id="route"]
 [ext_resource type="Resource" path="res://resources/tracks/people/highway.res" id="people"]
+[ext_resource type="Resource" path="res://resources/tracks/barriers/highway.tres" id="barriers"]
 
 [node name="Highway" type="Path3D"]
 curve = ExtResource("route")
 script = ExtResource("script")
 people = ExtResource("people")
+barriers = ExtResource("barriers")
 wetness = 0.12
 cracks = 0.6
 road_width = 10.0
