@@ -226,10 +226,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `passing_sound.gd` plays the whoosh when two cars pass each other.
 - Tar and rubber are only for looks. Puddles have less grip. `wetness` is on each big track's node, and in
   `materials/track/road.tres` for the home circuit.
-- `road_reflections.gd` places the reflection probes. They take their pictures one after another, from
-  the start line on, seen by a tiny helper camera. Never let two work at the same time: one of them can
-  turn everything round it black for good. The helper camera has its own empty `Environment`, because
-  with the real sky each frame takes 100 ms.
+- `road_reflections.gd` places the reflection probes. A tiny helper camera makes them take their
+  pictures one after another, from the start line on. The first picture of a probe is often broken and
+  turns everything round it black, so each takes two before anybody sees it (`layers`). The helper
+  camera has its own empty `Environment`, because with the real sky each frame takes 100 ms.
 - The player's car is on `CarLook.INSIDE_LAYER` in the driver's view, so the lamps of the cars behind
   don't light the inside. New parts of the cockpit need that layer too.
 - The light is golden hour: the tints are in the sky material and the Sun in `daylight.tscn`.

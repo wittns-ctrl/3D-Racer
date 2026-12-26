@@ -14,15 +14,14 @@ extends Node3D
 
 const HEIGHT: float = 2.5
 const ROOF_HEIGHT: float = 14.0
-## A probe takes its picture in about 9 drawn frames, and once more when it is switched on.
-## It gets this many frames each time. Until the first picture is ready, it would show random
-## colours. And when two probes work at the same time, one of them can turn everything round
-## it black for good. So the next probe is only made when the last one is ready.
+## A probe takes a picture in about 9 drawn frames, and gets this many. The first picture is often
+## broken and would turn everything round the probe black. So each probe takes two before
+## anybody sees it. Only one probe works at a time, or they can spoil each other's pictures.
 const PICTURE_FRAMES: int = 18
-## Every kind of object uses the probe's reflections.
-const EVERYTHING: int = 0xFFFFF
-## Only the probes are on this layer, so the helper camera draws nothing else.
-const PROBE_LAYER: int = 1 << 18
+## Only the probes are on this layer, and only the helper camera sees it: ordinary cameras stop
+## at layer 20.
+const PROBE_LAYER: int = 1 << 20
+const PICTURES: int = 2
 const HELPER_DISTANCE: float = 5.0
 
 ## The places that still need a probe, and whether they have a roof.
@@ -31,6 +30,7 @@ var _covered: Array[bool] = []
 ## The probe that is working, and how many frames it has had.
 var _probe: ReflectionProbe
 var _frames: int = 0
+var _pictures: int = 0
 var _last_drawn: int = 0
 ## A probe only works while a camera sees it. This one looks at each of them in turn.
 var _helper := SubViewport.new()
@@ -63,9 +63,16 @@ func _process(_delta: float) -> void:
 	if _probe != null and _frames <= PICTURE_FRAMES:
 		return
 	_frames = 0
-	if _probe != null and _probe.reflection_mask == 0:
-		_probe.reflection_mask = EVERYTHING
-	elif _spots.is_empty():
+	if _probe != null:
+		_pictures += 1
+		if _pictures < PICTURES:
+			# Any change of the probe makes it take a new picture.
+			_probe.max_distance += 1.0
+			return
+		# From now on, everybody sees it.
+		_probe.layers |= 1
+	_pictures = 0
+	if _spots.is_empty():
 		_helper.queue_free()
 		set_process(false)
 	else:
@@ -109,14 +116,13 @@ func _add_probe(along: float, is_covered: bool) -> ReflectionProbe:
 	probe.interior = is_covered
 	# Only reflections. The light from the sky stays the same everywhere.
 	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
-	probe.reflection_mask = 0
 	probe.size = Vector3(30.0, 14.0, tunnel_spacing + 14.0) if is_covered \
 			else Vector3(70.0, 40.0, spacing * 1.15)
 	probe.blend_distance = 5.0 if is_covered else 20.0
 	probe.max_distance = 120.0 if is_covered else 300.0
 	# Everything except the cars, which will have moved on.
 	probe.cull_mask = 1
-	probe.layers = 1 | PROBE_LAYER
+	probe.layers = PROBE_LAYER
 	add_child(probe)
 	var spot := track.get_spot(along, 0.0)
 	var ahead := track.get_spot(along + 5.0, 0.0) - spot
