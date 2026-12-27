@@ -140,6 +140,7 @@ kbd { font: 600 15px/1 Saira, system-ui, sans-serif; display: inline-block; back
 footer { display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: end; color: var(--soft); font-size: 15px; }
 footer img { width: 150px; margin-bottom: 16px; }
 footer p { margin: 0; }
+footer .maker { margin-bottom: 14px; color: #fff; font-size: 18px; line-height: 1.6; }
 footer li + li { margin: 0; }
 footer li a { display: inline-block; padding: 9px 0; }
 
