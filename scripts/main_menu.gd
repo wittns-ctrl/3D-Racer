@@ -399,7 +399,7 @@ func _place_car() -> void:
 func _show_bars() -> void:
 	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_fill_bar(tween, _speed_bar, _car.top_speed, CarList.SPEED_RANGE)
-	_fill_bar(tween, _power_bar, _car.engine_power, CarList.POWER_RANGE)
+	_fill_bar(tween, _power_bar, _car.spec.sprint_time, CarList.SPRINT_RANGE)
 	_fill_bar(tween, _grip_bar, (_car.front_grip + _car.rear_grip) / 2.0, CarList.GRIP_RANGE)
 	_fill_bar(tween, _brake_bar, _car.brake_strength, CarList.BRAKE_RANGE)
 

@@ -203,9 +203,11 @@ The circuits' and sponsors' names and logos are trademarks of their owners.
 
 CC0 doesn't require credit. It is given here as a thank you.
 
-## Engine sound
+## Engine sounds
 
-Made from a recording chosen by the project owner:
+The engines in `assets/audio/engines/` were made for this project by `tools/build_engine_sounds.py`, which
+works out how each engine sounds from its cylinders, pipes and turbos. No recording was used, except for the
+Kia K4. Its sound, and the example on the settings page, are made from a recording chosen by the project owner:
 
 - "Car Acceleration Inside Car" by freesound_community
   (`freesound_community-car-acceleration-inside-car-7087.mp3`)
@@ -214,7 +216,7 @@ Made from a recording chosen by the project owner:
 
 - **Source and license:** the file name matches the style used by Pixabay
   (https://pixabay.com/service/license-summary/). To be confirmed.
-- **Files:** `assets/audio/`
+- **Files:** `assets/audio/engine_*.wav` and `assets/audio/engines/kia_k4/`
 - **Changes made:** short parts were cut out, brought to a steady pitch and made
   into loops.
 

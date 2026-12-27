@@ -15,8 +15,15 @@ const LAP_CHOICES: Array[int] = [1, 3, 5, 10]
 const CHAMPIONSHIP_OPPONENTS: int = 3
 const MOST_OPPONENTS: int = 7
 
-## How the rivals drive at each difficulty. Their cars are always as fast as the player's:
-## only the drivers get better.
+## Rivals drive cars of about the same pace as the player's: their cars are picked from the most similar
+## ones. This is how many more of those there are to choose from than there are rivals.
+const SPARE_RIVALS: int = 4
+## Every rival's car has its own speed and acceleration, but it can't be better or worse than the
+## player's by more than this. So a race can be won in a slow car, and is not too easy in a fast one.
+const MOST_SPEED_DIFFERENCE: float = 0.03
+const MOST_SPRINT_DIFFERENCE: float = 0.1
+
+## How the rivals drive at each difficulty. Their cars stay the same: only the drivers get better.
 ## Added to every rival's pace.
 const RIVAL_PACE: Dictionary[Difficulty, float] = {
 	Difficulty.EASY: -0.14, Difficulty.NORMAL: -0.04, Difficulty.HARD: 0.025,
@@ -215,13 +222,18 @@ static func get_opponent_count() -> int:
 	return CHAMPIONSHIP_OPPONENTS if Championship.is_racing else opponents
 
 
-## Picks a different car for every rival. The menu does this for each race.
+## Picks a different car for every rival, from those most like the player's. The menu does this for each race.
 static func pick_rivals() -> void:
 	_rivals.clear()
 	for index in CarList.get_count():
 		if index != car:
 			_rivals.append(index)
-	_rivals.shuffle()
+	_rivals.sort_custom(func(a: int, b: int) -> bool:
+		return absi(CarList.paces[a] - CarList.paces[car]) < absi(CarList.paces[b] - CarList.paces[car]))
+	var likely := _rivals.slice(0, get_opponent_count() + SPARE_RIVALS)
+	likely.shuffle()
+	for i in likely.size():
+		_rivals[i] = likely[i]
 
 
 ## The cars for a championship.

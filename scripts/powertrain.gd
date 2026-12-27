@@ -1,20 +1,31 @@
 class_name Powertrain
 extends Node
-## The engine, clutch, gearbox, differential and nitrous. It gives each driven wheel
+## The engine, clutch, gearbox, differential and nitrous. Each car has its own (see set_up). It gives each driven wheel
 ## its turning force. The engine sound and the rev counter read the revs from here.
 
 signal shifted(new_gear: int)
 
 enum Drive { REAR, FRONT, ALL }
+## Where in its revs an engine is strong.
+enum Torque {
+	## An ordinary sports car engine.
+	USUAL,
+	## A big engine that pulls hard from low revs, like an American V8.
+	LOW,
+	## A racing engine that only wakes up at high revs.
+	HIGH,
+	## Weak at first. Then the turbo pushes.
+	TURBO,
+	## An electric motor: all its force at once, and less the faster it turns.
+	ELECTRIC,
+}
 
 @export var car: Car
 
 @export_group("Engine")
 @export_range(500.0, 2000.0, 50.0, "suffix:rpm") var idle_rpm: float = 1000.0
 @export_range(4000.0, 12000.0, 100.0, "suffix:rpm") var redline_rpm: float = 8000.0
-## Torque from idle (left) to the redline (right). 1 = the peak. Leave empty for a
-## usual sports car engine.
-@export var torque_curve: Curve
+@export var torque: Torque = Torque.USUAL
 ## The engine's power comes from the car's engine_power, which is its push at this speed.
 @export_range(40.0, 250.0, 1.0, "suffix:km/h") var power_speed: float = 165.0
 ## How strongly the engine slows the car when you let go, compared with its peak torque.
@@ -52,6 +63,25 @@ enum Drive { REAR, FRONT, ALL }
 const RPM_TO_RADIANS: float = TAU / 60.0
 ## The clutch slips below these revs, so the car can set off.
 const LAUNCH_REVS: float = 0.42
+## Torque at a share of the way from idle to the redline. 1 = the peak of an ordinary engine.
+## All are about 1 at 0.8, where an engine gives its engine_power.
+const CURVES: Dictionary[Torque, Array] = {
+	Torque.USUAL: [Vector2(0.0, 0.55), Vector2(0.25, 0.8), Vector2(0.55, 1.0), Vector2(0.8, 0.98), Vector2(1.0, 0.82)],
+	Torque.LOW: [Vector2(0.0, 0.85), Vector2(0.2, 1.02), Vector2(0.45, 1.1), Vector2(0.8, 0.98), Vector2(1.0, 0.7)],
+	Torque.HIGH: [Vector2(0.0, 0.42), Vector2(0.25, 0.65), Vector2(0.55, 0.9), Vector2(0.8, 0.98), Vector2(1.0, 0.92)],
+	Torque.TURBO: [Vector2(0.0, 0.4), Vector2(0.2, 0.6), Vector2(0.38, 1.06), Vector2(0.8, 0.98), Vector2(1.0, 0.76)],
+	Torque.ELECTRIC: [Vector2(0.0, 2.9), Vector2(0.3, 2.7), Vector2(0.5, 1.65), Vector2(0.8, 0.98), Vector2(1.0, 0.8)],
+}
+const MOST_TORQUE: float = 3.0
+## From the first gear to the last, the gears of a car with six reach this many times as far.
+## Each gear more or less changes that by GEAR_SPREAD_STEP.
+const GEAR_SPREAD: float = 3.2
+const GEAR_SPREAD_STEP: float = 0.08
+const TOP_GEAR: float = 0.97
+## Higher = the low gears are further apart than the high ones.
+const GEAR_BEND: float = 1.4
+## The engine_inertia was chosen for an engine with this redline.
+const USUAL_REDLINE: float = 8000.0
 ## How far above the top speed top gear reaches.
 const TOP_GEAR_ROOM: float = 1.03
 ## The limited-slip differential's push for each rad/s of difference.
@@ -75,12 +105,46 @@ var _curve := Curve.new()
 
 
 func _ready() -> void:
-	if torque_curve != null:
-		_curve = torque_curve
-	else:
-		for point: Vector2 in [Vector2(0.0, 0.55), Vector2(0.25, 0.8), Vector2(0.55, 1.0),
-				Vector2(0.8, 0.98), Vector2(1.0, 0.82)]:
-			_curve.add_point(point)
+	_make_curve()
+
+
+## Puts the engine and the gearbox of this car in.
+func set_up(spec: CarSpec) -> void:
+	drive = spec.drive
+	idle_rpm = spec.idle_rpm
+	redline_rpm = spec.redline_rpm
+	torque = spec.torque
+	shift_time = spec.shift_time
+	if spec.gears != gear_ratios.size():
+		gear_ratios = _make_gears(spec.gears)
+	_make_curve()
+	restart()
+
+
+func is_electric() -> bool:
+	return torque == Torque.ELECTRIC
+
+
+func _make_curve() -> void:
+	_curve.clear_points()
+	_curve.max_value = MOST_TORQUE
+	for point: Vector2 in CURVES[torque]:
+		_curve.add_point(point)
+
+
+## Ratios for a gearbox with this many gears.
+func _make_gears(count: int) -> Array[float]:
+	var ratios: Array[float] = []
+	var spread := GEAR_SPREAD * (1.0 + (count - 6) * GEAR_SPREAD_STEP)
+	for i in count:
+		var left := 1.0 - i / (count - 1.0) if count > 1 else 0.0
+		ratios.append(TOP_GEAR * pow(spread, pow(left, GEAR_BEND)))
+	return ratios
+
+
+## The clutch keeps the revs up here while the car sets off. An electric car has no clutch.
+func _get_launch_revs() -> float:
+	return 0.0 if is_electric() else LAUNCH_REVS
 
 
 func restart() -> void:
@@ -90,6 +154,15 @@ func restart() -> void:
 	is_shifting = false
 	nitrous = 1.0
 	nitrous_active = false
+
+
+## What the instruments show. An electric car only has D, for driving.
+func get_gear_name() -> String:
+	if gear < 0:
+		return "R"
+	if car.held or gear == 0:
+		return "N"
+	return "D" if is_electric() else str(gear)
 
 
 ## From 0 at idle to 1 at the redline.
@@ -129,7 +202,7 @@ func update(delta: float, wanted_throttle: float, wants_reverse: bool) -> void:
 
 	# The revs follow the driven wheels. When setting off, the clutch slips.
 	var wheels_rpm := absf(_get_driven_speed() * get_ratio()) / RPM_TO_RADIANS
-	var launch := lerpf(idle_rpm, redline_rpm * LAUNCH_REVS, throttle)
+	var launch := lerpf(idle_rpm, maxf(redline_rpm * _get_launch_revs(), idle_rpm), throttle)
 	var wanted := clampf(maxf(wheels_rpm, launch), idle_rpm, redline_rpm)
 	# While changing gear, the engine is already brought to the revs of the new gear.
 	rpm = lerpf(rpm, wanted, 1.0 - exp(-delta * (32.0 if is_shifting else 22.0)))
@@ -143,7 +216,7 @@ func get_wheel_torque(wheel_speed: float) -> float:
 	var ratio := get_ratio()
 	var revs := absf(wheel_speed * ratio) / RPM_TO_RADIANS
 	var share := clampf(inverse_lerp(idle_rpm, redline_rpm, revs), 0.0, 1.0)
-	var launch := LAUNCH_REVS * throttle
+	var launch := _get_launch_revs() * throttle
 	var push := _curve.sample_baked(maxf(share, launch)) * throttle
 	# The rev limiter.
 	push *= clampf((1.0 - revs / redline_rpm) / 0.02, 0.0, 1.0)
@@ -161,7 +234,7 @@ func get_wheel_torque(wheel_speed: float) -> float:
 func get_inertia() -> float:
 	if is_shifting or gear == 0:
 		return 0.0
-	var ratio := get_ratio()
+	var ratio := get_ratio() * USUAL_REDLINE / redline_rpm
 	return minf(engine_inertia * ratio * ratio, 12.0)
 
 

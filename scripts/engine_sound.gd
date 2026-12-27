@@ -1,42 +1,47 @@
 class_name EngineSound
 extends CarSound
-## Plays the engine from parts of a real recording of a car accelerating, and the
-## idle of another. Each part was recorded at certain revs. They are blended together, and sped up or
-## slowed down to match the engine. One part is for letting go of the
-## accelerator. The revs come from the Powertrain.
+## Plays the engine. Every car has six loops of its own: standing still, four with the accelerator
+## down at different revs, and one after letting go. They are blended together, and sped up or
+## slowed down to match the engine. The revs come from the Powertrain.
+## tools/build_engine_sounds.py makes the loops.
 
 @export var car: Car
 ## Overall loudness.
 @export_range(-40.0, 6.0, 0.5, "suffix:dB") var volume: float = -4.0
 ## How much quieter the engine is when you let go of the accelerator.
 @export_range(0.0, 20.0, 0.5, "suffix:dB") var coasting_drop: float = 5.0
+## How loud the engine is at low revs, compared with the redline.
+@export_range(0.1, 1.0, 0.05) var low_revs_volume: float = 0.5
 
-@export_group("Revs")
-@export_range(500.0, 3000.0, 50.0, "suffix:rpm") var idle_rpm: float = 1300.0
-## Higher = a higher-pitched scream at full speed.
-@export_range(3000.0, 12000.0, 100.0, "suffix:rpm") var top_rpm: float = 5600.0
+const FOLDER: String = "res://assets/audio/engines/"
+const DEFAULT_CAR: String = "la_ferrari"
+## The revs of each loop, as a share of the redline. The tool that makes them uses the same shares.
+const POWER_REVS: Dictionary[String, float] = {
+	"PowerLow": 0.35, "PowerMid": 0.55, "PowerHigh": 0.78, "PowerTop": 1.0,
+}
+const COAST_REVS: float = 0.6
 
-const IDLE_RECORDED_RPM: float = 1440.0
-
-## The revs of the sound. The real engine revs higher than the one in the recording.
+## The revs you hear.
 var rpm: float = 0.0
 
 var _load: float = 0.0
 
-## Each player, and the revs of its recording, from low to high.
+## Each player, and the revs of its loop, from low to high.
 var _power: Dictionary[Node, float]
 var _coast: Dictionary[Node, float]
 
 
 func _ready() -> void:
+	if car.is_on_show:
+		# A car in the menu makes no sound.
+		set_physics_process(false)
+		return
+	var car_name := DEFAULT_CAR
+	if car.spec != null:
+		car_name = car.spec.resource_path.get_file().get_basename()
+	for player: AudioStreamPlayer in get_children():
+		player.stream = load("%s%s/%s.wav" % [FOLDER, car_name, player.name.to_snake_case()])
 	_set_up_players()
-	_power = {
-		$Idle: IDLE_RECORDED_RPM, $PowerLow: 2100.0, $PowerMid: 2850.0, $PowerHigh: 3450.0, $PowerTop: 3960.0,
-	}
-	_coast = {
-		$Idle: IDLE_RECORDED_RPM, $PowerLow: 2100.0, $Coast: 3600.0,
-	}
-	rpm = idle_rpm
 	for player in get_children():
 		player.volume_db = -80.0
 		player.play()
@@ -44,7 +49,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var engine := car.powertrain
-	rpm = lerpf(idle_rpm, top_rpm, engine.get_revs())
+	if _power.is_empty():
+		# Not in _ready, because the car puts its engine in after that.
+		_find_loop_revs(engine)
+	rpm = engine.rpm
 	var wanted_load := 0.0 if engine.is_shifting else engine.throttle
 	_load = move_toward(_load, wanted_load, delta * 12.0)
 	# Every second step is enough for the others.
@@ -53,10 +61,18 @@ func _physics_process(delta: float) -> void:
 	_blend_sounds()
 
 
+func _find_loop_revs(engine: Powertrain) -> void:
+	_power[$Idle] = engine.idle_rpm
+	for player_name in POWER_REVS:
+		_power[get_node(player_name)] = POWER_REVS[player_name] * engine.redline_rpm
+	_coast = {
+		$Idle: engine.idle_rpm, $PowerLow: _power[$PowerLow], $Coast: COAST_REVS * engine.redline_rpm,
+	}
+
+
 func _blend_sounds() -> void:
-	var pitch := car.spec.engine_pitch if car.spec != null else 1.0
 	var loudness := db_to_linear(volume - coasting_drop * (1.0 - _load))
-	loudness *= lerpf(0.5, 1.0, rpm / top_rpm)
+	loudness *= lerpf(low_revs_volume, 1.0, car.powertrain.get_revs())
 
 	# Add up power rather than loudness, so blends don't get louder or quieter.
 	var energy: Dictionary[Node, float] = {}
@@ -65,14 +81,14 @@ func _blend_sounds() -> void:
 	for player in energy:
 		var recorded_rpm: float = _power.get(player, _coast.get(player))
 		player.volume_db = linear_to_db(maxf(sqrt(energy[player]) * loudness, 0.0001))
-		player.pitch_scale = clampf(rpm / recorded_rpm * pitch, 0.2, 4.0)
+		player.pitch_scale = clampf(rpm / recorded_rpm, 0.2, 4.0)
 
 
-## Shares the sound between the two recordings nearest to the current revs.
+## Shares the sound between the two loops nearest to the current revs.
 func _add_energy(energy: Dictionary[Node, float],
-		recordings: Dictionary[Node, float], amount: float) -> void:
-	var players := recordings.keys()
-	var revs := recordings.values()
+		loops: Dictionary[Node, float], amount: float) -> void:
+	var players := loops.keys()
+	var revs := loops.values()
 	for i in players.size():
 		var share := 1.0
 		if i > 0 and rpm < revs[i]:

@@ -98,7 +98,14 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `CarSpec`. New models need nodes named Body, WheelFL, WheelFR, WheelRL, WheelRR
   and optionally CaliperFL and so on, with the front towards +Z, the ground at
   height 0, and the middle of the wheelbase at the origin.
-- Rivals drive other cars but get the performance of the player's car.
+- Every car has its own speed and engine (the owner's wish): `top_speed`, `engine_power` and the Engine group of its
+  `CarSpec` (redline, gears, `torque` = where in its revs it is strong). Electric cars have one gear and no clutch.
+  Below about 100 km/h grip limits the start, so more `engine_power` than about 4800 changes little.
+  After changing a car, run `tools/measure_cars.gd`: it gives the `sprint_time` for the `CarSpec` (the menu's
+  Acceleration bar) and the pace for `CarList.ALL`. LaFerrari is the reference for the medal times: leave it as it is.
+- Rivals drive their own cars at their own speed, with the brakes and grip of the player's car. `GameSettings.pick_rivals()` takes
+  cars of about the same pace, and `MOST_SPEED_DIFFERENCE` and `MOST_SPRINT_DIFFERENCE` keep them close enough
+  to the player's car for a fair race.
 - `follow_camera.gd` has five views, changed with the `change_camera` action (C).
 - `cockpit.gd` (added by the camera, on only in the driver's view) brings the live gauges
   (`gauges.gd`, five styles), a soft light and, for some cars, a whole
@@ -145,13 +152,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   values. Remove it from normal and roughness maps.
 - `Track.is_on_road()` tells road from grass on the home circuit.
   A car with no Track set has full grip everywhere, as in the test area.
-- The engine loops in `assets/audio/` were cut from one real recording and brought
-  to a steady pitch. The revs of each one are listed in `engine_sound.gd`. It follows the
-  revs of the `Powertrain`.
+- Every car has its own six engine loops in `assets/audio/engines/<car>/`, made by `tools/build_engine_sounds.py` from
+  how the real engine is built (cylinders, firing order, pipes, turbo). Change the script, not the files:
+  `python3 -I tools/build_engine_sounds.py supra`, then import. Run it too after changing `idle_rpm` or `redline_rpm`. The shares of the
+  redline in it and in `engine_sound.gd` must be the same. A new car needs an entry there. The Kia uses the owner's
+  real recording (`assets/audio/engine_*.wav`). `balance()` keeps one tone from drowning the others.
 - `opponent_car.gd` extends `car.gd` and only replaces `_read_controls()`, so
   opponents have the same physics as the player. They follow `RacingLine`, which
   `Track` works out from its path. Set each one's `pace` in `main.tscn`. The
-  opponents lap in 28.8, 29.7 and 31.0 s on Medium without traffic (34.4 on Easy, 26.9 on Hard). The owner's best lap of 26.79 s is
+  opponents lap in 29.2, 30.3 and 30.9 s on Medium without traffic, against LaFerrari (33.5 on Easy, 27.1 on Hard). The owner's best lap of 26.79 s is
   from the older arcade driving.
 - R (`reset_to_road()`) puts the player back on the nearest free part of the road, facing
   forwards. On maps without a track it only turns the car upright.
@@ -311,7 +320,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - The version for everyone (`export_presets.cfg`, feature `public`) leaves out what may not be
   shared: Ferrari 296, Mustang GT3, Kia, FXX K, Leaf Nismo, Viper, RX-7, DB12, P1, Huracan, GT-R GT1, Monaco, Nürburgring, Suzuka, Silverstone, Spa, Motor
   City, Yas Marina, Fuji, Circuit of the Americas and Monza. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
-  files got in. Add new files that may not be shared to both, in every preset.
+  files got in. Add new files that may not be shared to both, in every preset (also the car's engine sounds).
 - The Ubuntu package (.deb) is made by `tools/build_deb.sh` from the finished Linux version (`build_release.sh`
   runs it). Its menu entry is in `tools/linux/`. Test it in a real Ubuntu: `podman run ubuntu:24.04`.
 - The Android version is signed with the key in `~/.local/share/godot/keystores/` (not in Git, and

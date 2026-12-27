@@ -7,12 +7,6 @@
 [ext_resource type="Script" path="res://scripts/car_model.gd" id="2"]
 [ext_resource type="PackedScene" path="res://assets/cars/la_ferrari/scene.gltf" id="3"]
 [ext_resource type="Script" path="res://scripts/engine_sound.gd" id="4"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_low.wav" id="s0"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_idle.wav" id="idle"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_mid.wav" id="s1"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_high.wav" id="s2"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_power_top.wav" id="s3"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_coast.wav" id="s4"]
 [ext_resource type="Script" path="res://scripts/crash_sound.gd" id="c"]
 [ext_resource type="Script" path="res://scripts/driver_assists.gd" id="assists"]
 [ext_resource type="Script" path="res://scripts/car_dynamics.gd" id="dynamics"]
@@ -122,27 +116,21 @@ script = ExtResource("4")
 car = NodePath("..")
 
 [node name="Idle" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("idle")
 bus = &"Engine"
 
 [node name="PowerLow" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s0")
 bus = &"Engine"
 
 [node name="PowerMid" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s1")
 bus = &"Engine"
 
 [node name="PowerHigh" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s2")
 bus = &"Engine"
 
 [node name="PowerTop" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s3")
 bus = &"Engine"
 
 [node name="Coast" type="AudioStreamPlayer" parent="EngineSound"]
-stream = ExtResource("s4")
 bus = &"Engine"
 
 [node name="CrashSound" type="Node3D" parent="." node_paths=PackedStringArray("car")]

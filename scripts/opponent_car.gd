@@ -1,7 +1,7 @@
 class_name OpponentCar
 extends Car
-## A car driven by the computer. It has the same engine, brakes and grip as
-## the player's car. It follows the racing line, brakes for corners, and steers
+## A car driven by the computer. It has its own engine and top speed, and the same brakes and
+## grip as the player's car. It follows the racing line, brakes for corners, and steers
 ## round other cars.
 
 @export_group("Opponent")
@@ -52,13 +52,18 @@ func _enter_tree() -> void:
 	spec = CarList.get_car(GameSettings.get_rival_car(rival_number))
 	driver_name = spec.car_name
 	super()
-	# To be fair, every rival is as fast as the car the player chose.
+	# Every car has its own speed and acceleration, but to be fair, not far from the player's.
 	var player_spec := CarList.get_car(GameSettings.car)
-	engine_power = player_spec.engine_power
-	top_speed = player_spec.top_speed
+	top_speed = _limit(spec.top_speed, player_spec.top_speed, GameSettings.MOST_SPEED_DIFFERENCE)
+	engine_power = spec.engine_power * spec.sprint_time \
+			/ _limit(spec.sprint_time, player_spec.sprint_time, GameSettings.MOST_SPRINT_DIFFERENCE)
 	brake_strength = player_spec.brake_strength
 	front_grip = player_spec.front_grip
 	rear_grip = player_spec.rear_grip
+
+
+func _limit(value: float, middle: float, most: float) -> float:
+	return clampf(value, middle * (1.0 - most), middle * (1.0 + most))
 
 
 func _ready() -> void:

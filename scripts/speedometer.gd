@@ -52,14 +52,13 @@ func _process(delta: float) -> void:
 
 
 func _get_gear() -> String:
-	if car.powertrain.gear < 0:
-		return "R"
-	return "N" if car.held or car.powertrain.gear == 0 else str(car.powertrain.gear)
+	return car.powertrain.get_gear_name()
 
 
 ## Red means: time to change up.
 func _get_gear_color() -> Color:
-	return NEEDLE_COLOR if car.powertrain.get_revs() > SHIFT_LIGHT else GEAR_COLOR
+	return NEEDLE_COLOR if car.powertrain.get_revs() > SHIFT_LIGHT \
+			and not car.powertrain.is_electric() else GEAR_COLOR
 
 
 func _draw() -> void:

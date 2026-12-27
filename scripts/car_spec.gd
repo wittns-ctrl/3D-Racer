@@ -12,15 +12,26 @@ extends Resource
 
 @export_group("Speed")
 ## Push of the engine, in newtons for each of two wheels at 165 km/h.
-@export_range(0.0, 12000.0, 50.0) var engine_power: float = 4200.0
+@export_range(0.0, 12000.0, 10.0) var engine_power: float = 4200.0
 @export_range(10.0, 300.0, 1.0, "suffix:km/h") var top_speed: float = 130.0
 @export_range(0.0, 200.0, 1.0) var brake_strength: float = 60.0
 @export_range(0.1, 10.0, 0.05) var front_grip: float = 2.2
 @export_range(0.1, 10.0, 0.05) var rear_grip: float = 2.3
 ## Which wheels the engine turns.
 @export var drive: Powertrain.Drive = Powertrain.Drive.REAR
-## Changes the pitch of the engine sound. Lower = a deeper engine.
-@export_range(0.5, 1.5, 0.01) var engine_pitch: float = 1.0
+## From 0 to 100 km/h in seconds, as measured by tools/measure_cars.gd. It is only shown in the menu and
+## used to choose fair rivals. Measure it again after changing the engine, grip or top speed.
+@export_range(1.0, 15.0, 0.01, "suffix:s") var sprint_time: float = 3.0
+
+@export_group("Engine")
+## The sounds of this engine are in assets/audio/engines/, made by tools/build_engine_sounds.py. It has the
+## same idle and redline: change both together.
+@export_range(500.0, 3000.0, 50.0, "suffix:rpm") var idle_rpm: float = 1000.0
+@export_range(4000.0, 20000.0, 50.0, "suffix:rpm") var redline_rpm: float = 8000.0
+@export var torque: Powertrain.Torque = Powertrain.Torque.USUAL
+@export_range(1, 8, 1) var gears: int = 6
+## How long the push stops while changing gear.
+@export_range(0.0, 0.6, 0.01, "suffix:s") var shift_time: float = 0.11
 
 @export_group("Wheels")
 ## Middle of the left front wheel.

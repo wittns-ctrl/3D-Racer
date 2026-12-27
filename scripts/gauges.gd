@@ -76,7 +76,7 @@ func _draw() -> void:
 func _draw_centre() -> void:
 	var middle := size / 2.0
 	var radius := size.y * 0.47
-	_draw_dial(middle, radius, _revs, roundi(car.powertrain.redline_rpm / 1000.0), 1, RED_ZONE)
+	_draw_rev_dial(middle, radius)
 	_write(middle + Vector2(0.0, radius * 0.06), _get_gear(), radius * 0.72, _get_gear_color())
 	_write(middle + Vector2(0.0, radius * 0.72), "x1000 rpm", radius * 0.13, GREY)
 	var left := Vector2((middle.x - radius) / 2.0, middle.y)
@@ -90,7 +90,7 @@ func _draw_twin() -> void:
 	var radius := minf(size.y * 0.47, size.x * 0.21)
 	var left := Vector2(size.x * 0.22, size.y / 2.0)
 	var right := Vector2(size.x * 0.78, size.y / 2.0)
-	_draw_dial(left, radius, _revs, roundi(car.powertrain.redline_rpm / 1000.0), 1, RED_ZONE)
+	_draw_rev_dial(left, radius)
 	_write(left + Vector2(0.0, radius * 0.62), "rpm", radius * 0.2, GREY)
 	_draw_dial(right, radius, _speed / _dial_max, roundi(_dial_max / DIAL_STEP), roundi(DIAL_STEP), 2.0)
 	_write(right + Vector2(0.0, radius * 0.62), TextFormat.speed_unit(), radius * 0.2, GREY)
@@ -158,6 +158,13 @@ func _draw_race() -> void:
 	_draw_bar(Rect2(size.x * 0.53, unit * 0.84, wide, unit * 0.07), car.accelerate_input, GREEN)
 
 
+## The rev counter goes on a little after the redline, up to a whole thousand.
+func _draw_rev_dial(middle: Vector2, radius: float) -> void:
+	var redline := car.powertrain.redline_rpm / 1000.0
+	var last := ceili(redline)
+	_draw_dial(middle, radius, _revs * redline / last, last, 1, RED_ZONE * redline / last)
+
+
 ## A round dial. Its numbers go up to steps x step.
 func _draw_dial(middle: Vector2, radius: float, share: float, steps: int, step: int, red_from: float) -> void:
 	draw_circle(middle, radius, Color(0.03, 0.034, 0.042), true, -1.0, true)
@@ -196,14 +203,12 @@ func _draw_bar(bar: Rect2, share: float, color: Color) -> void:
 
 
 func _get_gear() -> String:
-	if car.powertrain.gear < 0:
-		return "R"
-	return "N" if car.held or car.powertrain.gear == 0 else str(car.powertrain.gear)
+	return car.powertrain.get_gear_name()
 
 
 ## Red means: time to change up.
 func _get_gear_color() -> Color:
-	return RED if _revs > RED_ZONE else accent
+	return RED if _revs > RED_ZONE and not car.powertrain.is_electric() else accent
 
 
 func _write(middle: Vector2, text: String, height: float, color: Color) -> void:

@@ -129,7 +129,7 @@ func _ready() -> void:
 	for wheel in wheels:
 		wheel.set_home(wheel.position, wheel.wheel_radius)
 	if spec != null:
-		powertrain.drive = spec.drive
+		powertrain.set_up(spec)
 
 
 func _physics_process(delta: float) -> void:

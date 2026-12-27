@@ -123,6 +123,7 @@ The tracks were sorted into parts, with holes filled, new barriers and water, \
 and small things beside the road left out. Snow Pass and Highway Loop are new laps \
 built from pieces of those models. Changed CC BY-NC-SA models keep that same license."
 const SOUNDS: Array[String] = [
+	"The engines were made for this game. The recordings are:",
 	"\"Car Acceleration Inside Car\", \"Car Engine Revving\" and \"Nissan Maxima Burnout\" by freesound_community",
 	"\"Podcast Music Intro Version 6\", \"Upbeat Background Music Logo Version Rise\" and \"Upbeat Advertising Version 7\" by BombinSound",
 	"\"Car Car Music\" by Alex Morgan",
