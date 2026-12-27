@@ -119,7 +119,9 @@ The roof linings and door linings of the Challenger, Audi, Skyline, Cutlass, Gal
 Cybertruck are made from the bodies of the models above, so their CC-BY-4.0 credits apply there too. In the other models the steering wheel is
 cut out when Godot imports them, so it can turn. The downloaded files are unchanged by this.
 
-**Driver made for this project:** `assets/driver/` (by `tools/build_driver.py`).
+**Driver made for this project:** `assets/driver/` (by `tools/build_driver.py`). The shape of the hand in
+the glove comes from the MakeHuman base mesh (https://github.com/makehumancommunity/makehuman), by the
+MakeHuman community, CC0 1.0. The glove, its pictures and the suit were made for this project.
 
 The car makers' and sponsors' names and logos on these cars are trademarks of their
 owners. This project is not connected to or approved by any of them.

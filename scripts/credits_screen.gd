@@ -133,6 +133,7 @@ const SOUNDS: Array[String] = [
 const PICTURES: Array[String] = [
 	"Sky: \"German Town Street\" by Alexander Scholten, Poly Haven, CC0 1.0",
 	"Road: \"Asphalt Track\" by Dimitrios Savva, Poly Haven, CC0 1.0",
+	"Shape of the driver's hands: MakeHuman base mesh by the MakeHuman community, CC0 1.0",
 ]
 const MARKS: String = "The names and logos of cars, circuits and sponsors belong to their owners. \
 This free fan game is not connected to or approved by any of them."

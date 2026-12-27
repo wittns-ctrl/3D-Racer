@@ -112,7 +112,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   ignores). Their `names`, `paths` and so on hold only what this copy has.
 - `driver.gd` is the driver you see in that view: gloved hands on the wheel, arms, body and
   legs. It bends the arms itself, and finds the rim by looking at the wheel's model. In tight
-  turns the hands let the wheel slide through. The model is made by `tools/build_driver.py`.
+  turns the hands let the wheel slide through. The model is made by `tools/build_driver.py`: a real hand
+  (`tools/driver_hand.json`, from MakeHuman, CC0) that `driver_grip.py` bends around the rim, with a glove whose
+  leather, seams and stitches are drawn into pictures. Its `WRIST` has to be the same in `driver.gd`. The
+  pictures next to the model come out of the `.glb` at import: change the script, not them.
 - `steering_wheel_cutter.gd` cuts the steering wheel out of the other models at import. A new
   car needs its wheel's place there. After changing it, delete the cars' `.md5` files in
   `.godot/imported` and touch the `.gltf` files. `CarModel.steering_ratio` sets how far it turns.

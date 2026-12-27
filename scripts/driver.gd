@@ -7,7 +7,7 @@ extends Node3D
 const MODEL: PackedScene = preload("res://assets/driver/driver.glb")
 ## These three are the same in tools/build_driver.py. The wrist is measured from the point
 ## where the right hand holds the rim.
-const WRIST := Vector3(0.044, -0.004, 0.1)
+const WRIST := Vector3(0.0325, -0.0411, 0.0972)
 const FOREARM: float = 0.27
 const UPPER_ARM: float = 0.31
 ## The shoulders, from the eyes. Left is +X.
@@ -173,14 +173,15 @@ func _measure_rim() -> void:
 	for i in RIM_STEPS:
 		# Between two corners of a simple model there may be no points at all.
 		var size := maxf(far[i], maxf(far[i - 1], far[(i + 1) % RIM_STEPS]) * 0.94)
-		var depth := 0.0
-		var count := 0
+		# The side that faces the driver, where the thumbs lie. Spokes and the back of the wheel are further away.
+		var top := -INF
 		for near: int in [i - 1, i, (i + 1) % RIM_STEPS]:
 			for point in points[near]:
 				if Vector2(point.x, point.y).length() > size - RIM_RADIUS * 2.0:
-					depth += point.z
-					count += 1
-		_rim.append(Vector2(size - RIM_RADIUS, depth / maxi(count, 1)))
+					top = maxf(top, point.z)
+		if top == -INF:
+			top = RIM_RADIUS
+		_rim.append(Vector2(size - RIM_RADIUS, top - RIM_RADIUS))
 
 
 func _get_rim(angle: float) -> Vector2:

@@ -46,3 +46,6 @@ export_credentials.cfg
 
 # Which Vercel project the website belongs to (only for this computer)
 .vercel
+
+# Python
+__pycache__/
