@@ -336,8 +336,10 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   keep those. After a release, also update the links, sizes and version in `index.html`: they are the
   fallback. New cars and tracks go in `data.js`, and so do the changing pictures at the top (`HERO`). Every
   change of a `.css` or `.js` file needs a new number behind `?v=` in `index.html`, or visitors see old copies.
-- The website is on Vercel: https://asphalt-redline.vercel.app (project `asphalt-redline`). It does not follow
-  Git: after a change, upload `docs/` again (see Commands). GitHub Pages shows a second copy after each push.
+- The website is on Vercel: https://asphalt-redline.vercel.app (project `asphalt-redline`). It follows
+  Git: each push to `main` puts `docs/` online, and `vercel.json` tells Vercel to show only that folder (without
+  it, the address gives a 404). So push new download links only after their release is public. GitHub Pages shows
+  a second copy after each push.
 - Glass on the website: the class `glass`. `glass.js` bends the picture at its edges, which only Chrome,
   Edge and other Chromium browsers can show. Firefox and Safari show frosted glass.
 - Phones: `Phone.is_on` (try it with `godot --rendering-method mobile --path . -- --phone`).
@@ -368,5 +370,5 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - Import and check for errors: `godot --headless --path . --import`
 - Build the version for everyone: `tools/build_release.sh` (or with `Android`)
 - Look at the website: `python3 -m http.server 8000 -d docs`, then open http://localhost:8000
-- Put the website online (Vercel): `cd docs && npx vercel deploy --prod`, only when the owner asks
+- Put the website online: push to `main`, only when the owner asks
 - Short run without a window: `godot --headless --path . --quit-after 300`
