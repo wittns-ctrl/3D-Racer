@@ -40,7 +40,7 @@ Recommends: mesa-vulkan-drivers, libasound2t64 | libasound2, libwayland-client0,
 Homepage: https://asphalt-redline.vercel.app
 Description: free 3D racing game
  Race up to seven rivals on a circuit, a snowy mountain pass or a motorway,
- by day or by night. With 14 cars, a championship, medals and crashes that
+ by day or by night. With 15 cars, a championship, medals and crashes that
  leave dents.
  .
  Needs graphics with Vulkan. This is a non-commercial fan game.
