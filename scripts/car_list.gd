@@ -22,11 +22,28 @@ const ALL: Array[Array] = [
 	["cybertruck", "Cybertruck", 9],
 	["zonda", "Zonda Cinque", 20],
 	["kia_k4", "Kia K4", 0],
+	["ferrari_fxxk", "Ferrari FXX K", 22],
+	["leaf_nismo", "Leaf Nismo RC", 6],
+	["viper_acr", "Viper ACR", 14],
+	["rx7_bn", "RX-7 BN Sports", 11],
+	["aston_db12", "Aston DB12", 9],
+	["mclaren_p1", "McLaren P1", 21],
+	["huracan", "Huracan", 15],
+	["supra", "Toyota Supra", 6],
+	["gtr_gt1", "GT-R GT1", 17],
 ]
 const FOLDER: String = "res://resources/cars/"
 ## Models that Git ignores, because they may not be shared.
 const NOT_ON_GITHUB: Dictionary[String, String] = {
 	"kia_k4": "res://assets/cars/kia_k4/kia_k4.gltf",
+	"ferrari_fxxk": "res://assets/cars/ferrari_fxxk/ferrari_fxxk.gltf",
+	"leaf_nismo": "res://assets/cars/leaf_nismo/leaf_nismo.gltf",
+	"viper_acr": "res://assets/cars/viper_acr/viper_acr.gltf",
+	"rx7_bn": "res://assets/cars/rx7_bn/rx7_bn.gltf",
+	"aston_db12": "res://assets/cars/aston_db12/aston_db12.gltf",
+	"mclaren_p1": "res://assets/cars/mclaren_p1/mclaren_p1.gltf",
+	"huracan": "res://assets/cars/huracan/huracan.gltf",
+	"gtr_gt1": "res://assets/cars/gtr_gt1/gtr_gt1.gltf",
 }
 ## With fewer stars to earn than this, the cars need fewer too.
 const ENOUGH_STARS: float = 28.0

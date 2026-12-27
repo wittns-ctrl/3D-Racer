@@ -75,6 +75,38 @@ covers the 3D model, not these trademarks.
   by geyges (https://sketchfab.com/geyges), licensed under SKETCHFAB Standard (https://sketchfab.com/licenses)
   This license allows using the model, but not giving the file away. It is not Creative
   Commons, so Git ignores the file and it isn't on GitHub. Without it the game leaves out the Kia.
+- **Ferrari FXX K** (`assets/cars/ferrari_fxxk/`, not in the repository): "2015 Ferrari FXX K"
+  (https://sketchfab.com/3d-models/2015-ferrari-fxx-k-8508899a06754aee90286c9bceabe63c)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 according to its page.
+- **Nissan Leaf Nismo RC** (`assets/cars/leaf_nismo/`, not in the repository): "2018 Nissan Leaf Nismo RC Concept"
+  (https://sketchfab.com/3d-models/2018-nissan-leaf-nismo-rc-concept-7536c5ec58b84e63ada6e4953f5c9f35)
+  by Ddiaz Design, licensed under CC-BY-NC-SA-4.0 according to its page.
+  Its number plate says "Asphalt 8" and "Gameloft", and the materials of the Ferrari are named like
+  those of a mobile game. So the original rights probably belong to the makers of those games, and
+  Git ignores both. The game works without them.
+- **Dodge Viper ACR** (`assets/cars/viper_acr/`, not in the repository): "2016 Dodge Viper ACR"
+  (https://sketchfab.com/3d-models/2016-dodge-viper-acr-f9849ec2069343f4a7fafbc94f5e80c0)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/) according to its page.
+- **Mazda RX-7 BN Sports** (`assets/cars/rx7_bn/`, not in the repository): "2018 BN Sports BLS FD RX7"
+  (https://sketchfab.com/3d-models/2018-bn-sports-bls-fd-rx7-5bc518f3c2664ae2ad7b0a0783759b09)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/) according to its page.
+- **Aston Martin DB12** (`assets/cars/aston_db12/`, not in the repository): "2024 Aston Martin DB12"
+  (https://sketchfab.com/3d-models/2024-aston-martin-db12-8c4ca9512b5344b394df814642be2f3d)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/) according to its page.
+- **McLaren P1** (`assets/cars/mclaren_p1/`, not in the repository): "Mclaren P1 | www.vecarz.com"
+  (https://sketchfab.com/3d-models/mclaren-p1-wwwvecarzcom-adae2edc721e4ce7b31c1d06a581e30a)
+  by vecarz (https://sketchfab.com/heynic), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) according to its page.
+- **Lamborghini Huracan** (`assets/cars/huracan/`, not in the repository): "Lamborghini Huracan"
+  (https://sketchfab.com/3d-models/lamborghini-huracan-f4004ef10bd44845b3cece359e6a6b2e)
+  by Outlaw Games™ (https://sketchfab.com/Outlaw_Games), licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/) according to its page.
+- **Toyota GR Supra** (`assets/cars/supra/`): "Toyota Supra"
+  (https://sketchfab.com/3d-models/toyota-supra-b7616ec43ecf4ffd8ed810d94f15eea6)
+  by Jiaxing (https://sketchfab.com/saitoyang), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- **Nissan GT-R GT1** (`assets/cars/gtr_gt1/`, not in the repository): "2011 Nissan GT-R GT1 Sumo Power GT 21"
+  (https://sketchfab.com/3d-models/2011-nissan-gt-r-gt1-sumo-power-gt-21-716989511228413d92d30301da144f24)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design), licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/) according to its page.
+  The materials and pictures of these cars, except the Supra, are also named like those of commercial
+  games, so Git ignores those six for the same reason.
 
 **Changes made to all of these:** scaled to real size, wheels and brakes separated
 so they can turn, heavy meshes simplified, textures made smaller, and paint and
@@ -117,6 +149,23 @@ owners. This project is not connected to or approved by any of them.
   trees, mountain, grass and signs of a short piece of road.
 - **Changes made to all tracks**: new barriers and water, and small things beside the road (cones,
   signs, bushes) left out.
+- **Yas Marina** (`assets/tracks/yas_marina/`, not in the repository): "Yas Marina Circuit Abu Dhabi 2021 layout"
+  (https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af)
+  by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave), licensed under CC-BY-4.0 according to its page.
+- **Monza 1998** (`assets/tracks/monza/`, not in the repository): "Monza Circuit 1998 layout"
+  (https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c)
+  by Dave Bored SketchFab (https://sketchfab.com/Tyler_Dave), licensed under CC-BY-4.0 according to its page.
+- **Fuji Speedway** (`assets/tracks/fuji/`, not in the repository): "race driver grid ds - fuji speedway"
+  (https://sketchfab.com/3d-models/race-driver-grid-ds-fuji-speedway-209ea0c14eba416690b73b5841800708)
+  by amogusstrikesback2, licensed under CC-BY-4.0 according to its page.
+- **Circuit of the Americas** (`assets/tracks/cota/`, not in the repository): "circuit of the americas"
+  (https://sketchfab.com/3d-models/circuit-of-the-americas-e1e94a86bba442309816bb7eb7fa1cb6)
+  by amogusstrikesback2, licensed under CC-BY-4.0 according to its page.
+- **These four** look like tracks from commercial games and racing simulators (Fuji's title names the game
+  Race Driver: GRID), so the original rights probably belong to others. That is why Git ignores them.
+  The game works without them. **Changes** (`tools/build_circuits.py`): scaled to real size, sorted into
+  parts, simplified, holes in the ground filled, and new grass, trees and water. Painted spectators and
+  cigarette adverts were taken out.
 - **Monaco Coast** (`assets/tracks/monaco/`): "Asphalt 8 - Monaco/Azure Coast"
   (https://sketchfab.com/3d-models/asphalt-8-monacoazure-coast-234669ebbee74b2c8d5f5e5e5c47b796)
   by amogusstrikesback2, licensed under CC-BY-4.0 according to its page. The name
@@ -236,8 +285,10 @@ Made with Godot Engine (https://godotengine.org), which uses the MIT license
 ## The version for everyone
 
 The downloads leave out every car and track above whose license is unknown or doesn't allow
-sharing: Ferrari 296, Mustang GT3, Kia K4, Monaco Coast, Nürburgring, Suzuka, Silverstone, Spa
-and Motor City.
+sharing: Ferrari 296, Mustang GT3, Kia K4, Monaco Coast, Nürburgring, Suzuka, Silverstone, Spa,
+Motor City, Ferrari FXX K, Nissan Leaf Nismo RC, Dodge Viper ACR, Mazda RX-7, Aston Martin DB12,
+McLaren P1, Lamborghini Huracan, Nissan GT-R GT1, Yas Marina, Fuji Speedway, Circuit of the Americas
+and Monza.
 
 ## Simple car models
 

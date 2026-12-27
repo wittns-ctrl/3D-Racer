@@ -115,8 +115,16 @@ def soft_dots(street, tris, gap):
     # Only pieces near the road: big circuits have far more scenery than that.
     c = np.clip(((low + high)[:, :2] / 2 - street.start) / Street.CELL, 0, np.array(street.layers[0][0].shape) - 1).astype(int)
     near = np.maximum(*(x[0][tuple(c.T)] for x in street.layers)) >= 0
+    # Bigger ones count when the box around them has a place near the road in it.
+    if not hasattr(street, "places"):
+        some = (street.layers[0][0] >= 0) | (street.layers[1][0] >= 0)
+        street.places = np.pad(some.astype(np.int64).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    shape = np.array(street.layers[0][0].shape)
+    a = np.clip(np.floor((low[:, :2] - street.start) / Street.CELL), 0, shape).astype(int)
+    b = np.clip(np.floor((high[:, :2] - street.start) / Street.CELL) + 1, 0, shape).astype(int)
+    count = street.places[b[:, 0], b[:, 1]] - street.places[a[:, 0], b[:, 1]] - street.places[b[:, 0], a[:, 1]] + street.places[a[:, 0], a[:, 1]]
     wide = (high - low)[:, :2].max(1)
-    return np.where(use & (near | (wide > 6.0)))[0]
+    return np.where(use & (near | ((wide > 6.0) & (count > 0))))[0]
 
 
 def points(street, tris, number, gap=0.35):

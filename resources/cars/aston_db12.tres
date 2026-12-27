@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/aston_db12/aston_db12.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Aston Martin DB12"
+model = ExtResource("2")
+map_color = Color(0.1, 0.4, 0.25, 1)
+engine_power = 4300.0
+top_speed = 129.0
+brake_strength = 62.0
+front_grip = 2.15
+rear_grip = 2.25
+engine_pitch = 0.94
+drive = 0
+front_wheel = Vector3(0.8357, 0.3651, 1.4025)
+rear_wheel = Vector3(0.8297, 0.3673, -1.4025)
+front_radius = 0.3651
+rear_radius = 0.3673
+body_low = Vector3(-0.99, 0.1, -2.403)
+body_high = Vector3(0.99, 1.29, 2.326)
+bumper_view = Vector3(0, 0.55, 2.376)
+cockpit_view = Vector3(0.38, 1.141, -0.407)
+bonnet_view = Vector3(0, 1.12, 0.9)
+gauges_style = 0
+gauges_color = Color(1, 0.35, 0.2, 1)
+gauges_place = Vector3(0.38, 0.921, 0.298)
+gauges_size = Vector2(0.235, 0.085)
+gauges_tilt = 15.0
+rim_edge = 0.76
+rims = Array[String](["db12_wheel"])
+calipers = Array[String](["db12_caliper"])
+headlight = Vector3(0.7128, 0.7329, 2.04)

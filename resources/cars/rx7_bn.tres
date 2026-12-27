@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/rx7_bn/rx7_bn.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Mazda RX-7 BN Sports"
+model = ExtResource("2")
+map_color = Color(0.95, 0.3, 0.05, 1)
+engine_power = 4250.0
+top_speed = 127.0
+brake_strength = 62.0
+front_grip = 2.3
+rear_grip = 2.35
+engine_pitch = 1.14
+drive = 0
+front_wheel = Vector3(0.8612, 0.3187, 1.2125)
+rear_wheel = Vector3(0.826, 0.319, -1.2125)
+front_radius = 0.3187
+rear_radius = 0.319
+body_low = Vector3(-1, 0.1, -2.285)
+body_high = Vector3(1, 1.2, 2.223)
+bumper_view = Vector3(0, 0.55, 2.273)
+cockpit_view = Vector3(0.385, 0.986, -0.366)
+bonnet_view = Vector3(0, 1.1, 0.9)
+gauges_style = 1
+gauges_color = Color(1, 0.6, 0.2, 1)
+gauges_place = Vector3(0.385, 0.757, 0.288)
+gauges_size = Vector2(0.29, 0.1)
+gauges_tilt = 0.0
+rims = Array[String](["rx7_rim", "rx7_rim_edge"])
+calipers = Array[String](["rx7_caliper"])
+headlight = Vector3(0.62, 0.62, 1.75)

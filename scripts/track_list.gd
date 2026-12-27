@@ -17,11 +17,19 @@ const ALL: Array[Array] = [
 	["res://scenes/tracks/snow_pass.tscn", "snow_pass", "Snow Pass", [89.0, 80.0, 74.0]],
 	["res://scenes/tracks/highway.tscn", "highway", "Highway Loop", [86.0, 77.5, 71.5]],
 	["res://scenes/tracks/motor_city.tscn", "motor_city", "Motor City", [112.0, 101.0, 93.0]],
+	["res://scenes/tracks/yas_marina.tscn", "yas_marina", "Yas Marina", [157.5, 142.5, 131.5]],
+	["res://scenes/tracks/fuji.tscn", "fuji", "Fuji Speedway", [125.0, 113.5, 104.5]],
+	["res://scenes/tracks/cota.tscn", "cota", "Circuit of the Americas", [154.5, 140.0, 129.0]],
+	["res://scenes/tracks/monza.tscn", "monza", "Monza 1998", [138.0, 125.0, 115.0]],
 ]
 const ROUTE_FOLDER: String = "res://resources/tracks/"
 ## Models that Git ignores, because they may not be shared.
 const NOT_ON_GITHUB: Dictionary[String, String] = {
 	"motor_city": "res://assets/tracks/motor_city/motor_city.gltf",
+	"yas_marina": "res://assets/tracks/yas_marina/yas_marina.gltf",
+	"fuji": "res://assets/tracks/fuji/fuji.gltf",
+	"cota": "res://assets/tracks/cota/cota.gltf",
+	"monza": "res://assets/tracks/monza/monza.gltf",
 }
 
 ## The tracks this copy of the game has. The version for everyone is made without the tracks

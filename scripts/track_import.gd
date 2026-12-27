@@ -7,9 +7,10 @@ extends EditorScenePostImport
 ## Kerbs and gravel are inside the Road parts, and are found by their material. They get
 ## their own collision, because they feel different under the wheels.
 
-## The start of the material names, for Nürburgring, Suzuka, Silverstone and Spa.
+## The start of the material names, for Nürburgring, Suzuka, Silverstone, Spa and the tracks of
+## tools/build_circuits.py.
 const KERBS: Array[String] = [
-	"Object6321", "Object3521", "RMBL", "Curb_new", "Meshesroadrmbl", "Meshesgbrmrmbl",
+	"Object6321", "Object3521", "RMBL", "Curb_new", "Meshesroadrmbl", "Meshesgbrmrmbl", "KERB_",
 ]
 ## Rails and fences inside the Decor parts. Cars hit these, but not the rest of the decor:
 ## Monaco, Nürburgring, Suzuka, Silverstone and Spa.

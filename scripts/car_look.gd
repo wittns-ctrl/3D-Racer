@@ -23,13 +23,16 @@ const CHROME: Array[String] = ["Chrome", "Chrom"]
 const WHOLE_LAMPS: Array[String] = [
 	"GlassRed", "Tail_Lights_Red_Cover", "Tail_Lights_Red_Cover_2", "Main_Headlight_Lens",
 	"red_glass", "wmit_red", "emit", "rearlight", "light", "Material.006", "Light_RED",
-	"Material.003", "mat_306", "AR3DMat_PBR_Light_Cool_White",
+	"Material.003", "mat_306", "AR3DMat_PBR_Light_Cool_White", "huracan_headlight", "huracan_tail",
+	"supra_headlight",
 ]
 ## Materials with a picture of all the lamps, both red and white.
 const LAMP_PICTURES: Array[String] = [
 	"lights", "LightA", "bBMW_M4CompetitionG82TNR0_2021LightA_Material1", "lMAT_Lights1",
 	"MI_Mercedes_AMG_GT3_Evo_Lights", "audi_details", "rally_tail", "rally_headlight", "rally_fog",
-	"cutlass_lamps", "kia_tail", "kia_tail_middle",
+	"cutlass_lamps", "kia_tail", "kia_tail_middle", "fxx_lamps", "leaf_lamps",
+	"viper_lamps", "rx7_lamps", "db12_lamps", "db12_glow",
+	"p1_headlights", "p1_taillights", "supra_tail", "gtr_lamps",
 ]
 
 ## Cars are drawn on this layer.

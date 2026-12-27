@@ -17,10 +17,11 @@ const GRASS: Array[String] = [
 ]
 ## Wire fences. Far away, a wire is thinner than a pixel.
 const FENCES: Array[String] = [
-	"Meshesfncpostsfbxtexturedmaterialfencea", "TIESIWANG01", "fences1", "Object5021",
+	"Meshesfncpostsfbxtexturedmaterialfencea", "TIESIWANG01", "fences1", "Object5021", "FENCE_",
 ]
-## Stands of Suzuka that came with the picture of a test sign on them.
-const CONCRETE: Array[String] = ["NODE.001"]
+## Stands of Suzuka that came with the picture of a test sign on them, and walls of Fuji whose
+## pictures are tiny.
+const CONCRETE: Array[String] = ["NODE.001", "CONCRETE_FUJI"]
 ## The land around Silverstone is a pale picture from the air. This makes it look like grass.
 const LAND: Array[String] = ["top2."]
 const LAND_COLOR := Color(0.42, 0.5, 0.27)

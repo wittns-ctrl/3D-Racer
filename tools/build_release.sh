@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
-forbidden='ferrari_296|mustang_gt3|kia_k4|monaco|nurburgring|suzuka|silverstone|tracks/spa|motor_city'
+forbidden='ferrari_296|mustang_gt3|kia_k4|monaco|nurburgring|suzuka|silverstone|tracks/spa|motor_city|ferrari_fxxk|leaf_nismo|viper_acr|rx7_bn|aston_db12|mclaren_p1|huracan|gtr_gt1|yas_marina|fuji|cota|monza'
 
 for name in "${@:-Linux Windows}"; do for system in $name; do
 	folder=build/${system,,}

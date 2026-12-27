@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/ferrari_fxxk/ferrari_fxxk.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Ferrari FXX K"
+model = ExtResource("2")
+map_color = Color(0.8, 0.1, 0.1, 1)
+engine_power = 4500.0
+top_speed = 130.0
+brake_strength = 68.0
+front_grip = 2.4
+rear_grip = 2.45
+engine_pitch = 1.08
+drive = 0
+front_wheel = Vector3(0.8652, 0.3264, 1.3249)
+rear_wheel = Vector3(0.8165, 0.3568, -1.3249)
+front_radius = 0.3264
+rear_radius = 0.3568
+body_low = Vector3(-1.03, 0.1, -2.298)
+body_high = Vector3(1.03, 1.113, 2.561)
+bumper_view = Vector3(0, 0.55, 2.611)
+cockpit_view = Vector3(0.323, 0.95, 0.09)
+bonnet_view = Vector3(0, 0.98, 0.9)
+gauges_style = 0
+gauges_color = Color(1, 0.25, 0.15, 1)
+gauges_place = Vector3(0.323, 0.775, 0.72)
+gauges_size = Vector2(0.24, 0.085)
+gauges_tilt = 12.0
+paint_key = Color(0.133, 0.133, 0.133, 1)
+rims = Array[String](["fxx_wheel"])
+calipers = Array[String](["fxx_caliper"])
+rim_edge = 0.7
+rim_depth = 0
+headlight = Vector3(0.72, 0.62, 2)

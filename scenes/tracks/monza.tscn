@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_track.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/tracks/monza/monza.gltf" id="model"]
+[ext_resource type="Curve3D" path="res://resources/tracks/monza.tres" id="route"]
+[ext_resource type="Resource" path="res://resources/tracks/people/monza.res" id="people"]
+[ext_resource type="Resource" path="res://resources/tracks/barriers/monza.tres" id="barriers"]
+
+[node name="Monza" type="Path3D"]
+curve = ExtResource("route")
+script = ExtResource("script")
+people = ExtResource("people")
+barriers = ExtResource("barriers")
+wetness = 0.15
+cracks = 0.5
+road_width = 11.0
+start_line = 450.0
+speed_boost = 1.7
+rival_corner_grip = 15.0
+rival_braking = 9.0
+fall_limit = -45.0
+
+[node name="Model" parent="." instance=ExtResource("model")]

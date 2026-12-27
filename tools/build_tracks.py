@@ -409,8 +409,9 @@ def crossed(spots, tall, wide, rects, turn):
     return np.concatenate(tris), np.concatenate(uvs)
 
 
-def add_start(model, route, line, half, tall=6.2):
-    """A chequered line, and a banner with the game's logo over it."""
+def add_start(model, route, line, half, tall=6.2, height=None):
+    """A chequered line, and a banner with the game's logo over it. height gives the height of the road
+    at some spots, where it isn't level."""
     side = rights(route)
     i = int(line / 2.0)
     squares = Image.new("L", (64, 16), 235)
@@ -422,6 +423,8 @@ def add_start(model, route, line, half, tall=6.2):
     model.material("START_SQUARES", squares, "BLEND", rough=0.8)
     rows = np.stack([beside(route[i:i + 2], side[i:i + 2], 0.03, o) for o in np.linspace(-half, half, 7)], 1)
     rows[1] = rows[0] + (rows[1] - rows[0]) * 0.45
+    if height is not None:
+        rows[..., 2] = height(rows) + 0.03
     t, uv, n = ribbon(rows, [0, 1], np.linspace(0, half / 1.6, 7), closed=False)
     model.add("Decal", "START_SQUARES", t, uv[..., ::-1], n)
     banner = Image.new("RGB", (1024, 128), (14, 14, 17))

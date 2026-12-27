@@ -18,8 +18,10 @@ const SURFACES: int = 8
 ## The start of the material names of real stands. Tents and roofs rise like a stand too.
 const SEATS: Array[String] = [
 	"Object2121", "Object11Mtl", "NODE.001", "GSTANDBASE", "328", "346", "352", "367", "gstands1",
-	"Meshesbldgtexturedmaterialbldgpf", "Meshesbldgtexturedmaterialconcrtb", "gstand",
+	"Meshesbldgtexturedmaterialbldgpf", "Meshesbldgtexturedmaterialconcrtb", "gstand", "SEAT_", "CONCRETE_FUJI",
 ]
+## Roofs over stands. The stands below them count, so these are left out here.
+const ROOFS: Array[String] = ["ROOF_"]
 ## Seats and railings of Silverstone. People may touch these.
 const FURNITURE: Array[String] = ["objects1", "metals1", "misc.", "structures"]
 ## The start of the material names of banks without seats, beside the grass in Scenery.GRASS.
@@ -84,7 +86,7 @@ func _add_surfaces() -> void:
 		for surface in part.mesh.get_surface_count():
 			var material := part.mesh.surface_get_material(surface)
 			var its_name := material.resource_name if material != null else ""
-			if Scenery.starts_with_any(its_name, Scenery.FOLIAGE + FURNITURE):
+			if Scenery.starts_with_any(its_name, Scenery.FOLIAGE + FURNITURE + ROOFS):
 				continue
 			var arrays := part.mesh.surface_get_arrays(surface)
 			# Physics bodies ignore the scale of the model.

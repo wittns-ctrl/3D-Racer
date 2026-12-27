@@ -8,7 +8,7 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   engine and crash sounds, slippery grass, a pause menu, three opponents, a race
   with countdown, places, laps, results and a map, a main menu, and the first
   test area.
-- Done: seventeen cars, ten tracks and five camera views.
+- Done: twenty-six cars, fourteen tracks and five camera views.
 - Done: settings, controls, a championship, medals and cars to unlock.
 - Done: spectators, scenery on every track, believable crashes, and customizing cars.
 - Done: day and night, with street lamps and headlights.
@@ -116,6 +116,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
 - `steering_wheel_cutter.gd` cuts the steering wheel out of the other models at import. A new
   car needs its wheel's place there. After changing it, delete the cars' `.md5` files in
   `.godot/imported` and touch the `.gltf` files. `CarModel.steering_ratio` sets how far it turns.
+- Names of parts in a model may not end in `col`: Godot makes those solid, and the car then stands on them
+  and can't drive (the RX-7's `Calip_Col`). Name each mesh like its node.
 - A car that is only looked at (the menu) must have `freeze` on, or it sinks into the road.
 - `car_model.gd` moves the visible wheels to match the physics wheels. It is
   only for looks; collision shapes and handling live in `car.tscn` and `car.gd`.
@@ -187,6 +189,15 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   gone, so change the built model with `python3 -I tools/build_tracks.py motor_city_again x`. That runs
   only `clear_city`, which takes everything off the street and builds the red and white barriers. The model
   from before that is in `build/backup/` (not in Git either).
+- Yas Marina, Fuji, the Circuit of the Americas (`cota`) and Monza are made by `tools/build_circuits.py` from the
+  downloaded models: `python3 -I tools/build_circuits.py monza <folder>`. It finds the route by itself
+  (`trace_circuits.py`), from rough points in the `Plan` of each track. The first word of a material's new name
+  says what it is: `ROAD_`, `PAVE_`, `KERB_`, `GRAVEL_`, `GRASS_`, `FENCE_`, `SEAT_` (people sit there), `ROOF_`.
+  Holes in the model's road go in `holes` of its `Plan`, and materials that mix road with other
+  things in `mixed`. After it: `build_barriers.py`, import, `place_people.gd`. The models are in the zips in the owner's
+  Downloads folder. They look like tracks from commercial games, so Git ignores them, and also the Ferrari FXX K,
+  the Leaf Nismo, and six of the seven cars added after them (only the Supra may be shared).
+- Saved stars and best laps go by the place in `CarList.ALL` and `TrackList.ALL`: add new ones at the end.
 - Every track has one red and white barrier on each side, with nothing in front of it (the owner's
   wish). `TrackBarrier` builds it when a track loads, from a line of points: the home circuit makes its
   own (`barrier_gap`), Motor City has it in its model, and the other tracks have a `BarrierPlan` in
@@ -295,8 +306,8 @@ on Fedora KDE Plasma, so explain things simply and give exact steps.
   `race_scene.gd` takes away the ones that aren't wanted, before the scene is on screen.
   Don't add cars later: `Race` counts them when it is ready. The championship always has 3.
 - The version for everyone (`export_presets.cfg`, feature `public`) leaves out what may not be
-  shared: Ferrari 296, Mustang GT3, Kia, Monaco, Nürburgring, Suzuka, Silverstone, Spa and Motor
-  City. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
+  shared: Ferrari 296, Mustang GT3, Kia, FXX K, Leaf Nismo, Viper, RX-7, DB12, P1, Huracan, GT-R GT1, Monaco, Nürburgring, Suzuka, Silverstone, Spa, Motor
+  City, Yas Marina, Fuji, Circuit of the Americas and Monza. It has its own save folder. `tools/build_release.sh` builds it and stops if one of those
   files got in. Add new files that may not be shared to both, in every preset.
 - The Ubuntu package (.deb) is made by `tools/build_deb.sh` from the finished Linux version (`build_release.sh`
   runs it). Its menu entry is in `tools/linux/`. Test it in a real Ubuntu: `podman run ubuntu:24.04`.

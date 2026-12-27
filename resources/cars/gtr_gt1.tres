@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://scripts/car_spec.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/cars/gtr_gt1/gtr_gt1.gltf" id="2"]
+
+[resource]
+script = ExtResource("1")
+car_name = "Nissan GT-R GT1"
+model = ExtResource("2")
+map_color = Color(0.85, 0.85, 0.88, 1)
+engine_power = 4200.0
+top_speed = 128.0
+brake_strength = 68.0
+front_grip = 2.4
+rear_grip = 2.45
+engine_pitch = 0.96
+drive = 0
+front_wheel = Vector3(0.8573, 0.3501, 1.39)
+rear_wheel = Vector3(0.8573, 0.3501, -1.39)
+front_radius = 0.3501
+rear_radius = 0.3501
+body_low = Vector3(-1.02, 0.1, -2.341)
+body_high = Vector3(1.02, 1.3, 2.403)
+bumper_view = Vector3(0, 0.55, 2.453)
+cockpit_view = Vector3(-0.366, 1.123, -0.347)
+bonnet_view = Vector3(0, 1.12, 0.9)
+gauges_style = 4
+gauges_color = Color(0.6, 0.85, 1, 1)
+gauges_place = Vector3(-0.366, 0.965, 0.343)
+gauges_size = Vector2(0.2, 0.075)
+gauges_tilt = 8.0
+paint_key = Color(0.784, 0.784, 0.784, 1)
+rims = Array[String](["gtr_rim"])
+calipers = Array[String](["gtr_caliper"])
+headlight = Vector3(0.577, 0.5986, 2.1902)

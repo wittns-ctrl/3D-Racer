@@ -10,7 +10,7 @@ const ROAD_GROUP: StringName = &"road_surface"
 ## Those that are kerbs are in this one too.
 const KERB_GROUP: StringName = &"kerb_surface"
 ## The start of the names of gravel materials. Gravel is no road, so it has no puddles.
-const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl", "GRVL_MOTEGI"]
+const GRAVEL: Array[String] = ["Object821", "Meshesblyatcatimport2grvl", "GRVL_MOTEGI", "GRAVEL_"]
 ## The start of the names of pavements. They feel like a road, but keep their own look.
 const PAVEMENTS: Array[String] = ["PAVE_"]
 ## Ground where grass blades grow.

@@ -18,10 +18,31 @@ export_credentials.cfg
 # May not be shared: the license of this model only allows using it, not giving the file away
 /assets/cars/kia_k4/
 /assets/tracks/motor_city/
+# These seem to come out of commercial games and racing simulators, whatever their license file says
+/assets/cars/ferrari_fxxk/
+/assets/cars/leaf_nismo/
+/assets/cars/viper_acr/
+/assets/cars/rx7_bn/
+/assets/cars/aston_db12/
+/assets/cars/mclaren_p1/
+/assets/cars/huracan/
+/assets/cars/gtr_gt1/
+/assets/tracks/yas_marina/
+/assets/tracks/fuji/
+/assets/tracks/cota/
+/assets/tracks/monza/
 # The simple versions of cars that may not be shared (tools/build_far_cars.gd makes them)
 /resources/cars/far/kia_k4.res
 /resources/cars/far/ferrari_296.res
 /resources/cars/far/mustang_gt3.res
+/resources/cars/far/ferrari_fxxk.res
+/resources/cars/far/leaf_nismo.res
+/resources/cars/far/viper_acr.res
+/resources/cars/far/rx7_bn.res
+/resources/cars/far/aston_db12.res
+/resources/cars/far/mclaren_p1.res
+/resources/cars/far/huracan.res
+/resources/cars/far/gtr_gt1.res
 
 # Which Vercel project the website belongs to (only for this computer)
 .vercel
