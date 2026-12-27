@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Asphalt Redline"
 config/description="A free 3D racing game."
-config/version="1.0.4"
+config/version="1.0.5"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Racing Game"
 config/custom_user_dir_name.public="Asphalt Redline"

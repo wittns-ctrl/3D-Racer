@@ -1,4 +1,4 @@
-ASPHALT REDLINE  1.0.4
+ASPHALT REDLINE  1.0.5
 A free 3D racing game.
 
 START
